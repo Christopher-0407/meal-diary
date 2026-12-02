@@ -14,14 +14,13 @@
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
     body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.45;padding-bottom:96px}
     header{position:sticky;top:0;z-index:20;background:rgba(13,17,14,.96);border-bottom:1px solid var(--border);padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
-    .brand{font-weight:800;font-size:1rem;display:flex;align-items:center;gap:7px;justify-self:start;white-space:nowrap;overflow:hidden}
+    .brand{font-weight:800;font-size:1rem;display:flex;align-items:center;gap:7px;justify-self:start;white-space:nowrap}
     .brand-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex-shrink:0}
     .date-nav{display:flex;align-items:center;justify-content:center;gap:2px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:2px 6px;justify-self:center;height:40px}
     .icon-btn{background:transparent;border:none;color:var(--text);cursor:pointer;width:34px;height:34px;border-radius:50%;font-size:1.1rem;line-height:1;padding:0;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;touch-action:manipulation}
     .icon-btn svg{pointer-events:none;display:block}
-    .icon-btn:active{background:var(--surface-2)}
     .settings-btn{justify-self:end;width:40px;height:40px;background:var(--surface);border:1px solid var(--border)}
-    .date-label{font-size:.84rem;font-weight:600;min-width:70px;text-align:center;cursor:pointer;line-height:1}
+    .date-label{font-size:.84rem;font-weight:600;min-width:70px;text-align:center;cursor:pointer}
     main{max-width:560px;margin:0 auto;padding:12px 14px}
     .card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px;margin-bottom:12px}
     .cal-hero{display:flex;align-items:center;justify-content:space-between;gap:14px}
@@ -38,8 +37,7 @@
     .bar-bg{height:4px;background:rgba(255,255,255,.08);border-radius:99px;margin-top:5px;overflow:hidden}
     .bar-fill{height:100%;border-radius:99px}
     .tracker-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-    .check-pill{background:var(--surface-2);border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:6px 11px;font-size:.78rem;font-weight:600}
-    .check-pill.active{background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}
+    .check-pill{background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:5px 11px;font-size:.78rem;font-weight:600}
     .mini-btn{background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:6px 11px;font-size:.76rem;font-weight:700;cursor:pointer;touch-action:manipulation}
     .section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 2px 8px;font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase}
     .slot-header{display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;color:var(--muted);margin:12px 2px 6px;text-transform:uppercase}
@@ -52,9 +50,9 @@
     .meal-macros{font-size:.76rem;color:var(--muted);margin-top:2px}
     .empty-state{text-align:center;padding:28px 14px;color:var(--muted);font-size:.88rem}
     .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:25;background:rgba(13,17,14,.97);border-top:1px solid var(--border);padding:8px 10px calc(12px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-around;gap:6px}
-    .nav-tab{background:transparent;border:none;color:var(--muted);font-size:.78rem;font-weight:700;padding:7px 12px;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+    .nav-tab{background:transparent;border:none;color:var(--muted);font-size:.78rem;font-weight:700;padding:7px 12px;border-radius:12px;cursor:pointer;touch-action:manipulation}
     .nav-tab.active{color:var(--accent);background:var(--accent-dim)}
-    .nav-log-btn{background:var(--accent);color:#062112;border:none;border-radius:999px;font-weight:800;font-size:.88rem;padding:11px 18px;cursor:pointer}
+    .nav-log-btn{background:var(--accent);color:#062112;border:none;border-radius:999px;font-weight:800;font-size:.88rem;padding:11px 18px;cursor:pointer;touch-action:manipulation}
     .btn{border:none;border-radius:999px;font-weight:700;font-size:.9rem;padding:11px 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation}
     .btn-primary{background:var(--accent);color:#062112}
     .btn-secondary{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
@@ -79,7 +77,7 @@
     .ing-row{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--border);font-size:.84rem}
     .ing-row:last-child{border-bottom:none}
     .ing-sub{font-size:.73rem;color:var(--muted)}
-    .src-badge{display:inline-block;font-size:.65rem;font-weight:700;padding:1px 6px;border-radius:999px;margin-left:5px;vertical-align:middle;background:var(--accent-dim);color:var(--accent)}
+    .src-badge{display:inline-block;font-size:.65rem;font-weight:700;padding:1px 6px;border-radius:999px;margin-left:5px;background:var(--accent-dim);color:var(--accent)}
     .src-badge.ai{background:rgba(249,199,79,.16);color:var(--carbs)}
     .src-badge.off{background:rgba(76,201,240,.16);color:var(--protein)}
     .gram-input{width:64px!important;padding:5px 6px!important;font-size:.82rem!important;text-align:right;border-radius:8px!important;background:var(--surface)!important}
@@ -100,21 +98,17 @@
 <header>
   <div class="brand"><span class="brand-dot"></span>PlantLog</div>
   <div class="date-nav" id="headerDateNav">
-    <button type="button" class="icon-btn" id="prevDayBtn" aria-label="Previous day">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-    </button>
-    <div class="date-label" id="dateLabel">Today</div>
-    <button type="button" class="icon-btn" id="nextDayBtn" aria-label="Next day">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-    </button>
+    <button type="button" class="icon-btn" onclick="shiftDay(-1)" aria-label="Previous day">&#8249;</button>
+    <div class="date-label" id="dateLabel" onclick="resetDay()">Today</div>
+    <button type="button" class="icon-btn" onclick="shiftDay(1)" aria-label="Next day">&#8250;</button>
   </div>
-  <button type="button" class="icon-btn settings-btn" id="settingsBtn" aria-label="Settings">
+  <button type="button" class="icon-btn settings-btn" onclick="openModal('settingsModal')" aria-label="Settings">
     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
   </button>
 </header>
 
 <main>
-  <div id="bootWarn" class="card" style="display:none;border-color:var(--danger);color:var(--danger);font-size:.85rem;"></div>
+  <div id="bootWarn" class="card" style="display:block;border-color:var(--danger);color:var(--danger);font-size:.85rem;">Scripts did not finish loading — index.html was cut off during paste. Re-paste the full file ending with &lt;/html&gt;.</div>
 
   <div id="viewToday">
     <div id="apiKeyBanner" class="card" style="display:none;border-color:var(--accent);">
@@ -153,7 +147,7 @@
         <button type="button" class="mini-btn" onclick="openModal('settingsModal')">Settings</button>
       </div>
     </div>
-    <div id="mealList"></div>
+    <div id="mealList" onclick="handleMealListClick(event)"></div>
   </div>
 
   <div id="viewTrends" style="display:none;">
@@ -166,7 +160,7 @@
         </div>
       </div>
       <div class="stat-grid" id="trendSummaryGrid"></div>
-      <div style="font-size:.78rem;color:var(--muted);margin-top:12px;">Daily Kilocalories (dashed line = daily target)</div>
+      <div style="font-size:.78rem;color:var(--muted);margin-top:12px;">Daily Kilocalories (dashed line = target)</div>
       <div class="chart-box" id="calChartBox"></div>
     </div>
     <div class="card">
@@ -192,7 +186,7 @@
         <button type="button" class="btn btn-primary" style="padding:8px 13px;font-size:.82rem;" onclick="openLogModal('label')">+ Scan Label</button>
       </div>
     </div>
-    <div id="staplesList"></div>
+    <div id="staplesList" onclick="handleStapleClick(event)"></div>
   </div>
 </main>
 
@@ -205,41 +199,38 @@
 
 <div class="backdrop" id="logModal" onclick="if(event.target===this)closeModal('logModal')">
   <div class="sheet">
-    <div class="sheet-head"><div class="sheet-title" id="logModalTitle">Log Meal</div><button type="button" class="icon-btn" onclick="closeModal('logModal')">✕</button></div>
+    <div class="sheet-head"><div class="sheet-title" id="logModalTitle">Log Meal</div><button type="button" class="icon-btn" onclick="closeModal('logModal')">&#10005;</button></div>
     <div class="mode-switch">
       <button type="button" class="mode-btn active" id="modeMealBtn" onclick="setLogMode('meal')">Meal Photo / Text</button>
       <button type="button" class="mode-btn" id="modeLabelBtn" onclick="setLogMode('label')">Nutrition Label</button>
     </div>
-    <div class="photo-box" onclick="document.getElementById('galleryInput').click()">
+    <div class="photo-box" onclick="pickFile('galleryInput')">
       <img id="photoPreview" class="photo-preview" alt="" />
       <div id="photoPlaceholder">
         <div style="font-weight:600;font-size:.88rem;" id="photoPromptTitle">Add a meal photo (optional)</div>
         <div style="font-size:.75rem;color:var(--muted);" id="photoPromptSub">Or describe your meal below</div>
       </div>
     </div>
-    <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" />
-    <input type="file" id="galleryInput" accept="image/*" style="display:none" />
+    <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="handleImageSelect(this.files[0])" />
+    <input type="file" id="galleryInput" accept="image/*" style="display:none" onchange="handleImageSelect(this.files[0])" />
     <div class="photo-actions">
-      <button type="button" class="btn btn-secondary" onclick="document.getElementById('cameraInput').click()">Take Photo</button>
-      <button type="button" class="btn btn-secondary" onclick="document.getElementById('galleryInput').click()">Choose Photo</button>
+      <button type="button" class="btn btn-secondary" onclick="pickFile('cameraInput')">Take Photo</button>
+      <button type="button" class="btn btn-secondary" onclick="pickFile('galleryInput')">Choose Photo</button>
       <button type="button" class="btn btn-secondary" id="clearPhotoBtn" style="display:none;flex:.6;" onclick="clearSelectedPhoto()">Clear</button>
     </div>
     <div id="labelPortionWrap" style="display:none;">
-      <label for="labelGramsInput">Portion weight you ate (grams) - leave blank for 1 serving / 100g</label>
+      <label for="labelGramsInput">Portion weight eaten (grams) - blank for 1 serving / 100g</label>
       <input type="number" id="labelGramsInput" placeholder="e.g. 75" />
     </div>
     <label for="mealNoteInput" id="noteLabel">Meal description / weights / cooking oils</label>
     <textarea id="mealNoteInput" placeholder="e.g. 55g dried pasta, 115g seitan, 1 tsp rapeseed oil"></textarea>
-    <button type="button" class="btn btn-primary" id="analyzeBtn" style="width:100%;margin-top:12px;">Analyse Meal</button>
+    <button type="button" class="btn btn-primary" id="analyzeBtn" style="width:100%;margin-top:12px;" onclick="runAnalysis()">Analyse Meal</button>
     <div id="analyzeStatus" class="status-msg"></div>
 
     <div id="reviewSection" style="display:none;margin-top:14px;border-top:1px solid var(--border);padding-top:12px;">
       <div class="edit-grid">
         <div><label for="revName">Meal Name</label><input type="text" id="revName" /></div>
-        <div>
-          <label for="revSlot">Meal Slot</label>
-          <select id="revSlot"><option value="Breakfast">Breakfast</option><option value="Lunch">Lunch</option><option value="Dinner">Dinner</option><option value="Snacks">Snacks</option></select>
-        </div>
+        <div><label for="revSlot">Meal Slot</label><select id="revSlot"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snacks</option></select></div>
       </div>
       <div class="edit-grid-3">
         <div><label for="revCal">Kilocalories</label><input type="number" id="revCal" /></div>
@@ -249,7 +240,7 @@
         <div><label for="revFib">Fibre (g)</label><input type="number" step="0.1" id="revFib" /></div>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
-        <label style="margin:0;">Ingredients (edit grams to scale or X to remove)</label>
+        <label style="margin:0;">Ingredients (edit grams or X to remove)</label>
         <button type="button" class="mini-btn" onclick="toggleAddIngForm()">+ Add Item</button>
       </div>
       <div id="addIngForm" style="display:none;background:var(--surface-2);padding:10px;border-radius:12px;margin-top:6px;">
@@ -263,7 +254,7 @@
         </div>
         <button type="button" class="btn btn-primary" style="width:100%;margin-top:8px;padding:8px;font-size:.84rem;" onclick="addCustomIngredient()">Add to Breakdown</button>
       </div>
-      <div class="ing-list" id="revIngredients"></div>
+      <div class="ing-list" id="revIngredients" onchange="handleIngGramChange(event)" onclick="handleIngDelClick(event)"></div>
       <label for="refineInput">Quick AI correction (optional)</label>
       <div style="display:flex;gap:6px;">
         <input type="text" id="refineInput" placeholder="e.g. only 1 tsp oil used, or no oil" />
@@ -279,12 +270,12 @@
 
 <div class="backdrop" id="detailModal" onclick="if(event.target===this)closeModal('detailModal')">
   <div class="sheet">
-    <div class="sheet-head"><div class="sheet-title" id="detTitle">Meal Details</div><button type="button" class="icon-btn" onclick="closeModal('detailModal')">✕</button></div>
+    <div class="sheet-head"><div class="sheet-title" id="detTitle">Meal Details</div><button type="button" class="icon-btn" onclick="closeModal('detailModal')">&#10005;</button></div>
     <img id="detPhoto" style="width:100%;max-height:230px;object-fit:cover;border-radius:14px;display:none;margin-bottom:10px;" />
     <div class="card" style="background:var(--surface-2);margin-bottom:10px;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <div style="font-size:1.25rem;font-weight:800;color:var(--accent);" id="detCal">0 kcal</div>
-        <span class="check-pill active" id="detSlotBadge">Lunch</span>
+        <span class="check-pill" id="detSlotBadge">Lunch</span>
       </div>
       <div style="font-size:.84rem;color:var(--muted);margin-top:4px;" id="detMacros"></div>
       <div style="font-size:.78rem;color:var(--muted);margin-top:6px;" id="detNote"></div>
@@ -301,10 +292,10 @@
 
 <div class="backdrop" id="settingsModal" onclick="if(event.target===this)closeModal('settingsModal')">
   <div class="sheet">
-    <div class="sheet-head"><div class="sheet-title">Settings</div><button type="button" class="icon-btn" onclick="closeModal('settingsModal')">✕</button></div>
+    <div class="sheet-head"><div class="sheet-title">Settings</div><button type="button" class="icon-btn" onclick="closeModal('settingsModal')">&#10005;</button></div>
     <label for="setApiKey">OpenRouter API Key</label>
     <input type="password" id="setApiKey" placeholder="sk-or-v1-..." />
-    <label for="setModel">Ingredient & Vision Model</label>
+    <label for="setModel">Ingredient &amp; Vision Model</label>
     <select id="setModel">
       <option value="nvidia/nemotron-3.5-super-vl:free">nvidia/nemotron-3.5-super-vl:free (120B Vision · Free)</option>
       <option value="nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free">nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free (30B Omni · Free)</option>
@@ -324,10 +315,10 @@
       </div>
       <div class="edit-grid-3" style="margin-top:4px;">
         <div><label style="margin-top:2px;">Sex</label><select id="calcSex"><option value="m">Male</option><option value="f">Female</option></select></div>
-        <div><label style="margin-top:2px;">Activity</label><select id="calcAct"><option value="1.375">Light (1-3x)</option><option value="1.55" selected>Moderate (3-5x)</option><option value="1.725">Active (6-7x)</option></select></div>
-        <div><label style="margin-top:2px;">Goal</label><select id="calcGoal"><option value="-400">Cut (-400)</option><option value="0" selected>Maintain</option><option value="300">Lean Bulk (+300)</option></select></div>
+        <div><label style="margin-top:2px;">Activity</label><select id="calcAct"><option value="1.375">Light</option><option value="1.55" selected>Moderate</option><option value="1.725">Active</option></select></div>
+        <div><label style="margin-top:2px;">Goal</label><select id="calcGoal"><option value="-400">Cut</option><option value="0" selected>Maintain</option><option value="300">Bulk</option></select></div>
       </div>
-      <button type="button" class="btn btn-secondary" style="width:100%;margin-top:8px;padding:8px;font-size:.82rem;" onclick="calculateMacros()">Calculate & Fill Targets</button>
+      <button type="button" class="btn btn-secondary" style="width:100%;margin-top:8px;padding:8px;font-size:.82rem;" onclick="calculateMacros()">Calculate &amp; Fill Targets</button>
     </div>
     <div class="edit-grid">
       <div><label for="setCal">Daily Kilocalories</label><input type="number" id="setCal" /></div>
@@ -339,34 +330,22 @@
     <button type="button" class="btn btn-primary" style="width:100%;margin-top:14px;" onclick="saveSettings()">Save Settings</button>
     <div style="display:flex;gap:8px;margin-top:10px;">
       <button type="button" class="btn btn-secondary" style="flex:1;font-size:.82rem;" onclick="exportBackup()">Export Backup</button>
-      <button type="button" class="btn btn-secondary" style="flex:1;font-size:.82rem;" onclick="document.getElementById('importFile').click()">Import Backup</button>
-      <input type="file" id="importFile" accept="application/json" style="display:none" />
+      <button type="button" class="btn btn-secondary" style="flex:1;font-size:.82rem;" onclick="pickFile('importFile')">Import Backup</button>
+      <input type="file" id="importFile" accept="application/json" style="display:none" onchange="handleImportBackup(this.files[0])" />
     </div>
   </div>
 </div>
 
 <script>
-  window.onerror = function(msg, src, line) {
-    var b = document.getElementById("bootWarn");
-    if (b) { b.style.display = "block"; b.textContent = "Script error on line " + line + ": " + msg; }
-  };
-  if ("serviceWorker" in navigator) { navigator.serviceWorker.getRegistrations().then(function(r) { r.forEach(function(x) { x.unregister(); }); }).catch(function() {}); }
-  if ("caches" in window) { caches.keys().then(function(k) { k.forEach(function(x) { caches.delete(x); }); }).catch(function() {}); }
+  if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(function(r) { r.forEach(function(x) { x.unregister(); }); }).catch(function() {});
+  if ("caches" in window) caches.keys().then(function(k) { k.forEach(function(x) { caches.delete(x); }); }).catch(function() {});
+
+  var DEFAULT_SETTINGS = { apiKey: "", model: "nvidia/nemotron-3.5-super-vl:free", cal: 2100, p: 130, c: 240, f: 65, fib: 35 };
+  var VALID_MODELS = ["nvidia/nemotron-3.5-super-vl:free","nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","google/gemma-4-26b-a4b-it:free","google/gemma-4-31b-it:free","google/gemma-4-31b-it","deepseek/deepseek-v4.1-flash","openai/gpt-6-luna","anthropic/claude-sonnet-5.5"];
+  var selectedDate = new Date(), currentPhotoDataUrl = null, draftAnalysis = null, logMode = "meal", trendDays = 7;
 
   function safeArr(k) { try { var v = JSON.parse(localStorage.getItem(k) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   function safeObj(k) { try { var v = JSON.parse(localStorage.getItem(k) || "{}"); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch (e) { return {}; } }
-
-  var DEFAULT_SETTINGS = { apiKey: "", model: "nvidia/nemotron-3.5-super-vl:free", cal: 2100, p: 130, c: 240, f: 65, fib: 35 };
-  var VALID_MODELS = [
-    "nvidia/nemotron-3.5-super-vl:free",
-    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-    "google/gemma-4-26b-a4b-it:free",
-    "google/gemma-4-31b-it:free",
-    "google/gemma-4-31b-it",
-    "deepseek/deepseek-v4.1-flash",
-    "openai/gpt-6-luna",
-    "anthropic/claude-sonnet-5.5"
-  ];
   function getSettings() {
     var cfg = Object.assign({}, DEFAULT_SETTINGS, safeObj("pl_settings"));
     if (cfg.apiKey && cfg.apiKey.indexOf("sk-or-") !== 0) cfg.apiKey = "";
@@ -379,7 +358,7 @@
   function setStaples(l) { localStorage.setItem("pl_staples", JSON.stringify(l)); }
   function getAllDaily() { return safeObj("pl_daily"); }
   function getDaily(k) { return Object.assign({ weightKg: null }, getAllDaily()[k] || {}); }
-  function setDaily(k, obj) { var all = getAllDaily(); all[k] = obj; localStorage.setItem("pl_daily", JSON.stringify(all)); }
+  function setDaily(k, o) { var all = getAllDaily(); all[k] = o; localStorage.setItem("pl_daily", JSON.stringify(all)); }
 
   function openDB() {
     return new Promise(function(res, rej) {
@@ -397,14 +376,10 @@
     if (!id) return Promise.resolve(null);
     return openDB().then(function(db) { return new Promise(function(r) { var q = db.transaction("photos", "readonly").objectStore("photos").get(id); q.onsuccess = function() { r(q.result || null); }; q.onerror = function() { r(null); }; }); });
   }
-  function deletePhoto(id) {
-    if (!id) return Promise.resolve();
-    return openDB().then(function(db) { db.transaction("photos", "readwrite").objectStore("photos").delete(id); });
-  }
+  function deletePhoto(id) { if (id) openDB().then(function(db) { db.transaction("photos", "readwrite").objectStore("photos").delete(id); }); }
 
-  var selectedDate = new Date(), currentPhotoDataUrl = null, draftAnalysis = null, logMode = "meal", trendDays = 7;
   function round1(n) { return Math.round((Number(n) || 0) * 10) / 10; }
-  function esc(s) { return String(s || "").replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">").replace(/"/g, """); }
+  function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function dateKey(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function defaultMealSlot() { var h = new Date().getHours(); return h < 11 ? "Breakfast" : h < 15 ? "Lunch" : h < 21 ? "Dinner" : "Snacks"; }
   function formatDateLabel(d) {
@@ -413,6 +388,7 @@
     if (k === dateKey(new Date(Date.now() - 86400000))) return "Yesterday";
     return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
   }
+  function pickFile(id) { var el = document.getElementById(id); if (el) el.click(); }
   function setStatus(msg, isError, showSettingsBtn) {
     var el = document.getElementById("analyzeStatus");
     el.className = isError ? "status-msg error" : "status-msg";
@@ -436,7 +412,8 @@
     if (target) target.classList.add("open");
   }
   function closeModal(id) { var target = document.getElementById(id); if (target) target.classList.remove("open"); }
-  document.getElementById("settingsBtn").addEventListener("click", function(e) { e.preventDefault(); e.stopPropagation(); openModal("settingsModal"); });
+  function shiftDay(delta) { selectedDate = new Date(selectedDate.getTime() + delta * 86400000); render(); }
+  function resetDay() { selectedDate = new Date(); render(); }
 
   function clearSelectedPhoto() {
     currentPhotoDataUrl = null;
@@ -479,97 +456,86 @@
     if (tab === "trends") renderTrends();
     if (tab === "staples") renderStaples();
   }
-  document.getElementById("prevDayBtn").onclick = function() { selectedDate = new Date(selectedDate.getTime() - 86400000); render(); };
-  document.getElementById("nextDayBtn").onclick = function() { selectedDate = new Date(selectedDate.getTime() + 86400000); render(); };
-  document.getElementById("dateLabel").onclick = function() { selectedDate = new Date(); render(); };
-</script>
 
-<script>
   var UK_DB = [
-    { keys: ["seitan", "wheat gluten", "vital wheat gluten"], p: 25.0, c: 6.0, f: 1.5, fib: 1.0 },
-    { keys: ["smoked tofu"], p: 15.5, c: 1.5, f: 8.5, fib: 1.0 },
-    { keys: ["silken tofu", "soft tofu"], p: 5.0, c: 1.5, f: 2.7, fib: 0.2 },
-    { keys: ["tofu", "firm tofu", "plain tofu", "naked tofu", "tofoo"], p: 12.6, c: 0.7, f: 6.8, fib: 0.9 },
-    { keys: ["tempeh"], p: 19.0, c: 7.6, f: 11.0, fib: 5.0 },
-    { keys: ["reduced fat hummus", "low fat hummus", "reduced fat houmous"], p: 7.5, c: 15.0, f: 9.5, fib: 5.5 },
-    { keys: ["hummus", "houmous"], p: 7.6, c: 13.5, f: 17.5, fib: 5.5 },
-    { keys: ["tvp", "soya mince dried", "textured vegetable protein"], p: 50.0, c: 30.0, f: 1.2, fib: 16.0 },
-    { keys: ["soya mince cooked", "vegan mince cooked", "soya mince"], p: 17.5, c: 6.0, f: 4.5, fib: 5.0 },
-    { keys: ["wholewheat pasta dried", "wholemeal pasta dried", "brown pasta dried"], p: 13.0, c: 65.0, f: 2.5, fib: 8.5 },
-    { keys: ["wholewheat pasta cooked", "wholemeal pasta cooked", "brown pasta cooked"], p: 5.0, c: 24.0, f: 1.0, fib: 3.5 },
-    { keys: ["pasta dried", "fusilli dried", "penne dried", "spaghetti dried", "macaroni dried", "dried pasta"], p: 12.0, c: 72.0, f: 1.8, fib: 3.2 },
-    { keys: ["pasta cooked", "fusilli cooked", "penne cooked", "spaghetti cooked", "boiled pasta", "cooked pasta", "pasta"], p: 4.5, c: 26.5, f: 0.7, fib: 1.4 },
-    { keys: ["brown rice dried", "brown rice raw", "wholegrain rice dried"], p: 7.5, c: 74.0, f: 2.8, fib: 3.5 },
-    { keys: ["brown rice cooked", "wholegrain rice cooked", "brown rice"], p: 2.8, c: 27.0, f: 1.1, fib: 1.5 },
-    { keys: ["white rice dried", "basmati rice dried", "jasmine rice dried", "rice dried", "white rice raw", "rice raw"], p: 7.4, c: 79.0, f: 0.9, fib: 1.0 },
-    { keys: ["white rice cooked", "basmati rice cooked", "jasmine rice cooked", "boiled rice", "cooked rice", "white rice", "rice"], p: 2.6, c: 28.0, f: 0.4, fib: 0.4 },
-    { keys: ["oats", "porridge oats", "rolled oats", "oatmeal dried"], p: 11.2, c: 60.5, f: 8.0, fib: 8.5 },
-    { keys: ["quinoa dried", "quinoa raw"], p: 14.1, c: 64.2, f: 6.1, fib: 7.0 },
-    { keys: ["quinoa cooked", "quinoa"], p: 4.4, c: 21.3, f: 1.9, fib: 2.8 },
-    { keys: ["lentils dried", "red lentils dried", "green lentils dried", "puy lentils dried"], p: 24.5, c: 52.0, f: 1.4, fib: 10.5 },
-    { keys: ["lentils cooked", "red lentils cooked", "green lentils cooked", "puy lentils cooked", "lentils"], p: 8.8, c: 17.5, f: 0.6, fib: 4.5 },
-    { keys: ["chickpeas dried", "chickpeas raw"], p: 20.5, c: 50.0, f: 5.5, fib: 12.0 },
-    { keys: ["chickpeas cooked", "tinned chickpeas", "canned chickpeas", "chickpeas"], p: 8.4, c: 18.0, f: 2.9, fib: 6.5 },
-    { keys: ["black beans cooked", "tinned black beans", "black beans"], p: 8.5, c: 16.5, f: 0.6, fib: 7.5 },
-    { keys: ["kidney beans cooked", "red kidney beans", "kidney beans"], p: 8.2, c: 16.0, f: 0.6, fib: 7.0 },
-    { keys: ["baked beans"], p: 4.7, c: 13.5, f: 0.4, fib: 4.2 },
-    { keys: ["edamame", "edamame beans", "soya beans cooked"], p: 11.5, c: 7.5, f: 5.2, fib: 5.0 },
-    { keys: ["soya milk", "soy milk", "unsweetened soya milk"], p: 3.3, c: 0.5, f: 1.8, fib: 0.5 },
-    { keys: ["oat milk", "barista oat milk"], p: 1.0, c: 6.7, f: 1.5, fib: 0.8 },
-    { keys: ["almond milk", "unsweetened almond milk"], p: 0.5, c: 0.2, f: 1.1, fib: 0.3 },
-    { keys: ["rapeseed oil", "olive oil", "vegetable oil", "sunflower oil", "coconut oil", "sesame oil", "cooking oil", "oil"], p: 0.0, c: 0.0, f: 99.9, fib: 0.0 },
-    { keys: ["peanut butter"], p: 25.0, c: 12.0, f: 50.0, fib: 7.5 },
-    { keys: ["almond butter"], p: 21.0, c: 9.0, f: 55.0, fib: 9.5 },
-    { keys: ["tahini", "sesame paste"], p: 18.0, c: 12.0, f: 56.0, fib: 7.0 },
-    { keys: ["nutritional yeast", "nooch"], p: 48.0, c: 16.0, f: 5.0, fib: 20.0 },
-    { keys: ["wholemeal bread", "wholewheat bread", "brown bread", "wholemeal toast"], p: 9.5, c: 42.0, f: 2.5, fib: 6.5 },
-    { keys: ["white bread", "white toast", "sourdough bread", "bread"], p: 8.5, c: 47.0, f: 2.0, fib: 2.5 },
-    { keys: ["tortilla wrap", "flour tortilla", "wrap"], p: 8.0, c: 50.0, f: 6.5, fib: 3.0 },
-    { keys: ["sweet potato cooked", "sweet potatoes", "sweet potato"], p: 1.6, c: 20.0, f: 0.2, fib: 3.0 },
-    { keys: ["potato cooked", "boiled potato", "baked potato", "jacket potato", "potatoes", "potato"], p: 2.0, c: 17.5, f: 0.2, fib: 1.8 },
-    { keys: ["avocado"], p: 1.9, c: 1.9, f: 19.5, fib: 4.5 },
-    { keys: ["banana"], p: 1.2, c: 20.3, f: 0.3, fib: 1.4 },
-    { keys: ["apple"], p: 0.4, c: 11.8, f: 0.1, fib: 1.8 },
-    { keys: ["blueberries", "strawberries", "raspberries", "mixed berries", "berries"], p: 0.8, c: 9.5, f: 0.3, fib: 2.5 },
-    { keys: ["broccoli"], p: 3.2, c: 2.8, f: 0.5, fib: 3.0 },
-    { keys: ["spinach", "baby spinach"], p: 2.8, c: 1.6, f: 0.8, fib: 2.2 },
-    { keys: ["tomatoes", "tomato", "cherry tomatoes", "chopped tomatoes", "tinned tomatoes"], p: 0.9, c: 3.5, f: 0.2, fib: 1.2 },
-    { keys: ["onion", "red onion", "white onion"], p: 1.2, c: 7.5, f: 0.2, fib: 1.7 },
-    { keys: ["mushrooms", "chestnut mushrooms", "button mushrooms"], p: 2.5, c: 0.5, f: 0.4, fib: 1.5 },
-    { keys: ["bell pepper", "red pepper", "green pepper", "yellow pepper", "peppers"], p: 0.9, c: 4.8, f: 0.3, fib: 1.8 },
-    { keys: ["carrots", "carrot"], p: 0.6, c: 7.5, f: 0.3, fib: 2.6 },
-    { keys: ["peas", "garden peas", "frozen peas"], p: 5.5, c: 10.0, f: 0.7, fib: 5.0 },
-    { keys: ["chia seeds", "flaxseed", "flaxseeds", "linseed"], p: 18.0, c: 8.0, f: 32.0, fib: 34.0 },
-    { keys: ["walnuts", "almonds", "cashews", "mixed nuts"], p: 18.0, c: 12.0, f: 54.0, fib: 7.0 },
-    { keys: ["vegan protein powder", "pea protein", "soy protein isolate", "protein powder"], p: 76.0, c: 6.0, f: 5.5, fib: 3.0 },
-    { keys: ["dark chocolate", "vegan dark chocolate"], p: 7.8, c: 34.0, f: 42.0, fib: 10.5 }
+    { keys: ["seitan","wheat gluten","vital wheat gluten"], p:25, c:6, f:1.5, fib:1 },
+    { keys: ["smoked tofu"], p:15.5, c:1.5, f:8.5, fib:1 },
+    { keys: ["silken tofu","soft tofu"], p:5, c:1.5, f:2.7, fib:0.2 },
+    { keys: ["tofu","firm tofu","plain tofu","naked tofu","tofoo"], p:12.6, c:0.7, f:6.8, fib:0.9 },
+    { keys: ["tempeh"], p:19, c:7.6, f:11, fib:5 },
+    { keys: ["reduced fat hummus","low fat hummus","reduced fat houmous"], p:7.5, c:15, f:9.5, fib:5.5 },
+    { keys: ["hummus","houmous"], p:7.6, c:13.5, f:17.5, fib:5.5 },
+    { keys: ["tvp","soya mince dried","textured vegetable protein"], p:50, c:30, f:1.2, fib:16 },
+    { keys: ["soya mince cooked","vegan mince cooked","soya mince"], p:17.5, c:6, f:4.5, fib:5 },
+    { keys: ["wholewheat pasta dried","wholemeal pasta dried","brown pasta dried"], p:13, c:65, f:2.5, fib:8.5 },
+    { keys: ["wholewheat pasta cooked","wholemeal pasta cooked","brown pasta cooked"], p:5, c:24, f:1, fib:3.5 },
+    { keys: ["pasta dried","fusilli dried","penne dried","spaghetti dried","macaroni dried","dried pasta"], p:12, c:72, f:1.8, fib:3.2 },
+    { keys: ["pasta cooked","fusilli cooked","penne cooked","spaghetti cooked","boiled pasta","cooked pasta","pasta"], p:4.5, c:26.5, f:0.7, fib:1.4 },
+    { keys: ["brown rice dried","brown rice raw","wholegrain rice dried"], p:7.5, c:74, f:2.8, fib:3.5 },
+    { keys: ["brown rice cooked","wholegrain rice cooked","brown rice"], p:2.8, c:27, f:1.1, fib:1.5 },
+    { keys: ["white rice dried","basmati rice dried","jasmine rice dried","rice dried","white rice raw","rice raw"], p:7.4, c:79, f:0.9, fib:1 },
+    { keys: ["white rice cooked","basmati rice cooked","jasmine rice cooked","boiled rice","cooked rice","white rice","rice"], p:2.6, c:28, f:0.4, fib:0.4 },
+    { keys: ["oats","porridge oats","rolled oats","oatmeal dried"], p:11.2, c:60.5, f:8, fib:8.5 },
+    { keys: ["quinoa dried","quinoa raw"], p:14.1, c:64.2, f:6.1, fib:7 },
+    { keys: ["quinoa cooked","quinoa"], p:4.4, c:21.3, f:1.9, fib:2.8 },
+    { keys: ["lentils dried","red lentils dried","green lentils dried","puy lentils dried"], p:24.5, c:52, f:1.4, fib:10.5 },
+    { keys: ["lentils cooked","red lentils cooked","green lentils cooked","puy lentils cooked","lentils"], p:8.8, c:17.5, f:0.6, fib:4.5 },
+    { keys: ["chickpeas dried","chickpeas raw"], p:20.5, c:50, f:5.5, fib:12 },
+    { keys: ["chickpeas cooked","tinned chickpeas","canned chickpeas","chickpeas"], p:8.4, c:18, f:2.9, fib:6.5 },
+    { keys: ["black beans cooked","tinned black beans","black beans"], p:8.5, c:16.5, f:0.6, fib:7.5 },
+    { keys: ["kidney beans cooked","red kidney beans","kidney beans"], p:8.2, c:16, f:0.6, fib:7 },
+    { keys: ["baked beans"], p:4.7, c:13.5, f:0.4, fib:4.2 },
+    { keys: ["edamame","edamame beans","soya beans cooked"], p:11.5, c:7.5, f:5.2, fib:5 },
+    { keys: ["soya milk","soy milk","unsweetened soya milk"], p:3.3, c:0.5, f:1.8, fib:0.5 },
+    { keys: ["oat milk","barista oat milk"], p:1, c:6.7, f:1.5, fib:0.8 },
+    { keys: ["almond milk","unsweetened almond milk"], p:0.5, c:0.2, f:1.1, fib:0.3 },
+    { keys: ["rapeseed oil","olive oil","vegetable oil","sunflower oil","coconut oil","sesame oil","cooking oil","oil"], p:0, c:0, f:99.9, fib:0 },
+    { keys: ["peanut butter"], p:25, c:12, f:50, fib:7.5 },
+    { keys: ["almond butter"], p:21, c:9, f:55, fib:9.5 },
+    { keys: ["tahini","sesame paste"], p:18, c:12, f:56, fib:7 },
+    { keys: ["nutritional yeast","nooch"], p:48, c:16, f:5, fib:20 },
+    { keys: ["wholemeal bread","wholewheat bread","brown bread","wholemeal toast"], p:9.5, c:42, f:2.5, fib:6.5 },
+    { keys: ["white bread","white toast","sourdough bread","bread"], p:8.5, c:47, f:2, fib:2.5 },
+    { keys: ["tortilla wrap","flour tortilla","wrap"], p:8, c:50, f:6.5, fib:3 },
+    { keys: ["sweet potato cooked","sweet potatoes","sweet potato"], p:1.6, c:20, f:0.2, fib:3 },
+    { keys: ["potato cooked","boiled potato","baked potato","jacket potato","potatoes","potato"], p:2, c:17.5, f:0.2, fib:1.8 },
+    { keys: ["avocado"], p:1.9, c:1.9, f:19.5, fib:4.5 },
+    { keys: ["banana"], p:1.2, c:20.3, f:0.3, fib:1.4 },
+    { keys: ["apple"], p:0.4, c:11.8, f:0.1, fib:1.8 },
+    { keys: ["blueberries","strawberries","raspberries","mixed berries","berries"], p:0.8, c:9.5, f:0.3, fib:2.5 },
+    { keys: ["broccoli"], p:3.2, c:2.8, f:0.5, fib:3 },
+    { keys: ["spinach","baby spinach"], p:2.8, c:1.6, f:0.8, fib:2.2 },
+    { keys: ["tomatoes","tomato","cherry tomatoes","chopped tomatoes","tinned tomatoes"], p:0.9, c:3.5, f:0.2, fib:1.2 },
+    { keys: ["onion","red onion","white onion"], p:1.2, c:7.5, f:0.2, fib:1.7 },
+    { keys: ["mushrooms","chestnut mushrooms","button mushrooms"], p:2.5, c:0.5, f:0.4, fib:1.5 },
+    { keys: ["bell pepper","red pepper","green pepper","yellow pepper","peppers"], p:0.9, c:4.8, f:0.3, fib:1.8 },
+    { keys: ["carrots","carrot"], p:0.6, c:7.5, f:0.3, fib:2.6 },
+    { keys: ["peas","garden peas","frozen peas"], p:5.5, c:10, f:0.7, fib:5 },
+    { keys: ["chia seeds","flaxseed","flaxseeds","linseed"], p:18, c:8, f:32, fib:34 },
+    { keys: ["walnuts","almonds","cashews","mixed nuts"], p:18, c:12, f:54, fib:7 },
+    { keys: ["vegan protein powder","pea protein","soy protein isolate","protein powder"], p:76, c:6, f:5.5, fib:3 },
+    { keys: ["dark chocolate","vegan dark chocolate"], p:7.8, c:34, f:42, fib:10.5 }
   ];
 
-  function normFood(s) {
-    return String(s || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
-  }
-
+  function normFood(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim(); }
   function matchStaple(q) {
     var staples = getStaples();
     for (var i = 0; i < staples.length; i++) {
       var st = staples[i], sn = normFood(st.name);
-      if (!sn) continue;
-      if (sn === q || (q.length >= 4 && (sn.indexOf(q) !== -1 || q.indexOf(sn) !== -1))) {
+      if (sn && (sn === q || (q.length >= 4 && (sn.indexOf(q) !== -1 || q.indexOf(sn) !== -1)))) {
         var g = Math.max(1, Number(st.grams) || 100);
         return { p100: ((Number(st.protein) || 0) / g) * 100, c100: ((Number(st.carbs) || 0) / g) * 100, f100: ((Number(st.fat) || 0) / g) * 100, fib100: ((Number(st.fiber) || 0) / g) * 100, source: "Staple" };
       }
     }
     return null;
   }
-
   function matchUkDb(q) {
     var wantsDry = q.indexOf("dried") !== -1 || q.indexOf("raw") !== -1 || q.indexOf("uncooked") !== -1;
     var best = null, bestScore = 0;
     for (var i = 0; i < UK_DB.length; i++) {
       var row = UK_DB[i];
       for (var j = 0; j < row.keys.length; j++) {
-        var k = row.keys[j];
-        var keyIsDry = k.indexOf("dried") !== -1 || k.indexOf("raw") !== -1;
+        var k = row.keys[j], keyIsDry = k.indexOf("dried") !== -1 || k.indexOf("raw") !== -1;
         if (keyIsDry && !wantsDry) continue;
         if (q === k) return { p100: row.p, c100: row.c, f100: row.f, fib100: row.fib, source: "UK DB" };
         if (q.indexOf(k) !== -1 || k.indexOf(q) !== -1) {
@@ -580,188 +546,49 @@
     }
     return best ? { p100: best.p, c100: best.c, f100: best.f, fib100: best.fib, source: "UK DB" } : null;
   }
-
   function parseLocalTextExact(note) {
     var parts = String(note || "").split(/[,+;&\n]|\b(?:and|with)\b/i).map(function(s) { return s.trim(); }).filter(Boolean);
     if (!parts.length) return { items: [], allMatched: false };
     var items = [], allMatched = true;
     for (var i = 0; i < parts.length; i++) {
-      var seg = parts[i];
-      var m = seg.match(/^(\d+(?:\.\d+)?)\s*(g|ml|tsp|tbsp)\b\s*(.+)$/i) || seg.match(/^(.+?)\s*(\d+(?:\.\d+)?)\s*(g|ml|tsp|tbsp)\b$/i);
+      var m = parts[i].match(/^(\d+(?:\.\d+)?)\s*(g|ml|tsp|tbsp)\b\s*(.+)$/i) || parts[i].match(/^(.+?)\s*(\d+(?:\.\d+)?)\s*(g|ml|tsp|tbsp)\b$/i);
       if (!m) { allMatched = false; continue; }
-      var numFirst = /^\d/.test(m[1].trim());
-      var qty = parseFloat(numFirst ? m[1] : m[2]);
-      var unit = (numFirst ? m[2] : m[3]).toLowerCase();
+      var numFirst = /^\d/.test(m[1].trim()), qty = parseFloat(numFirst ? m[1] : m[2]), unit = (numFirst ? m[2] : m[3]).toLowerCase();
       var fname = (numFirst ? m[3] : m[1]).replace(/^of\s+/i, "").trim();
-      var mult = unit === "tsp" ? 5 : (unit === "tbsp" ? 14 : 1);
-      var g = Math.round(qty * mult);
-      var q = normFood(fname);
-      var hit = matchStaple(q) || matchUkDb(q);
+      var g = Math.round(qty * (unit === "tsp" ? 5 : (unit === "tbsp" ? 14 : 1)));
+      var hit = matchStaple(normFood(fname)) || matchUkDb(normFood(fname));
       if (hit && g > 0) {
         var p = round1((hit.p100 * g) / 100), c = round1((hit.c100 * g) / 100), f = round1((hit.f100 * g) / 100), fib = round1((hit.fib100 * g) / 100);
         items.push({ name: fname.charAt(0).toUpperCase() + fname.slice(1), grams: g, protein: p, carbs: c, fat: f, fiber: fib, calories: Math.round(4 * p + 4 * c + 9 * f), baseP: hit.p100 / 100, baseC: hit.c100 / 100, baseF: hit.f100 / 100, baseFib: hit.fib100 / 100, source: hit.source });
-      } else {
-        allMatched = false;
-      }
+      } else { allMatched = false; }
     }
     return { items: items, allMatched: allMatched && items.length > 0 };
   }
-
   async function lookupOff(q) {
     var ctrl = new AbortController(), timer = setTimeout(function() { ctrl.abort(); }, 6000);
     try {
-      var url = "https://world.openfoodfacts.org/cgi/search.pl?search_terms=" + encodeURIComponent(q) + "&search_simple=1&action=process&json=1&page_size=5&fields=product_name,nutriments";
-      var res = await fetch(url, { signal: ctrl.signal });
+      var res = await fetch("https://world.openfoodfacts.org/cgi/search.pl?search_terms=" + encodeURIComponent(q) + "&search_simple=1&action=process&json=1&page_size=5&fields=product_name,nutriments", { signal: ctrl.signal });
       clearTimeout(timer);
       if (!res.ok) return null;
-      var data = await res.json();
-      var list = (data && data.products) || [];
+      var data = await res.json(), list = (data && data.products) || [];
       for (var i = 0; i < list.length; i++) {
         var nu = list[i] && list[i].nutriments;
         if (!nu) continue;
         var p100 = Number(nu.proteins_100g), c100 = Number(nu.carbohydrates_100g), f100 = Number(nu.fat_100g), fib100 = Number(nu.fiber_100g) || 0;
-        if (!isNaN(p100) && !isNaN(c100) && !isNaN(f100) && (p100 + c100 + f100 > 0)) {
-          return { p100: p100, c100: c100, f100: f100, fib100: fib100, source: "OFF" };
-        }
+        if (!isNaN(p100) && !isNaN(c100) && !isNaN(f100) && (p100 + c100 + f100 > 0)) return { p100: p100, c100: c100, f100: f100, fib100: fib100, source: "OFF" };
       }
       return null;
     } catch (e) { clearTimeout(timer); return null; }
   }
-
   async function resolveIngredientMacros(rawItem) {
-    var name = String(rawItem.name || "Ingredient").trim();
-    var g = Math.max(1, Math.round(+rawItem.grams || 0));
-    var q = normFood(name);
+    var name = String(rawItem.name || "Ingredient").trim(), g = Math.max(1, Math.round(+rawItem.grams || 0)), q = normFood(name);
     var hit = matchStaple(q) || matchUkDb(q);
     if (!hit && q.length >= 3) hit = await lookupOff(q);
-    if (!hit) {
-      var fp = round1(rawItem.protein), fc = round1(rawItem.carbs), ff = round1(rawItem.fat), ffib = round1(rawItem.fiber);
-      hit = { p100: (fp / g) * 100, c100: (fc / g) * 100, f100: (ff / g) * 100, fib100: (ffib / g) * 100, source: "AI" };
-    }
-    var p = round1((hit.p100 * g) / 100);
-    var c = round1((hit.c100 * g) / 100);
-    var f = round1((hit.f100 * g) / 100);
-    var fib = round1((hit.fib100 * g) / 100);
-    var cal = Math.round(4 * p + 4 * c + 9 * f);
-    return { name: name, grams: g, protein: p, carbs: c, fat: f, fiber: fib, calories: cal, baseP: hit.p100 / 100, baseC: hit.c100 / 100, baseF: hit.f100 / 100, baseFib: hit.fib100 / 100, source: hit.source };
-  }
-</script>
-
-<script>
-  function saveDailyWeight() {
-    var k = dateKey(selectedDate), d = getDaily(k), v = parseFloat(document.getElementById("dailyWeightInput").value);
-    d.weightKg = !isNaN(v) && v > 20 ? round1(v) : null;
-    setDaily(k, d); renderTrends();
-  }
-  function copyYesterdayMeals() {
-    var yKey = dateKey(new Date(selectedDate.getTime() - 86400000)), tKey = dateKey(selectedDate);
-    var yEntries = getEntries().filter(function(e) { return e.date === yKey; });
-    if (!yEntries.length) return;
-    var all = getEntries();
-    yEntries.slice().reverse().forEach(function(e, i) { all.unshift(Object.assign({}, e, { id: "m_" + (Date.now() + i), date: tKey, time: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) })); });
-    setEntries(all); render();
-  }
-  async function render() {
-    var cfg = getSettings(), k = dateKey(selectedDate);
-    document.getElementById("apiKeyBanner").style.display = cfg.apiKey ? "none" : "block";
-    document.getElementById("dateLabel").textContent = formatDateLabel(selectedDate);
-    var allEntries = getEntries(), entries = allEntries.filter(function(e) { return e.date === k; });
-    var yKey = dateKey(new Date(selectedDate.getTime() - 86400000));
-    document.getElementById("copyYesterdayBtn").style.display = allEntries.some(function(e) { return e.date === yKey; }) ? "inline-block" : "none";
-
-    var cal = 0, p = 0, c = 0, f = 0, fib = 0;
-    entries.forEach(function(e) { cal += +e.calories || 0; p += +e.protein || 0; c += +e.carbs || 0; f += +e.fat || 0; fib += +e.fiber || 0; });
-    document.getElementById("totCal").textContent = Math.round(cal);
-    var rem = Math.round(cfg.cal - cal);
-    document.getElementById("calRemaining").textContent = rem >= 0 ? (rem + " kcal remaining of " + cfg.cal) : (Math.abs(rem) + " kcal over " + cfg.cal);
-    var pct = cfg.cal > 0 ? Math.min(100, Math.round((cal / cfg.cal) * 100)) : 0;
-    document.getElementById("calPct").textContent = pct + "%";
-    document.getElementById("calRing").style.strokeDashoffset = 194.8 - (194.8 * pct) / 100;
-
-    [["P", p, cfg.p], ["C", c, cfg.c], ["F", f, cfg.f], ["Fib", fib, cfg.fib]].forEach(function(row) {
-      document.getElementById("tot" + row[0]).textContent = round1(row[1]) + "g";
-      document.getElementById("goal" + row[0]).textContent = "/ " + row[2] + "g";
-      document.getElementById("bar" + row[0]).style.width = (row[2] > 0 ? Math.min(100, (row[1] / row[2]) * 100) : 0) + "%";
-    });
-
-    document.getElementById("mealCountLabel").textContent = "Meals (" + entries.length + ")";
-    var listEl = document.getElementById("mealList");
-    if (!entries.length) { listEl.innerHTML = '<div class="empty-state">No meals logged for this day.<br/>Tap <b>+ Log Meal</b> or <b>Scan Label</b> below.</div>'; return; }
-    listEl.innerHTML = "";
-    var slots = ["Breakfast", "Lunch", "Dinner", "Snacks"];
-    for (var sIdx = 0; sIdx < slots.length; sIdx++) {
-      var slot = slots[sIdx];
-      var group = entries.filter(function(e) { return (e.slot || "Lunch") === slot; });
-      if (!group.length) continue;
-      var sh = document.createElement("div"); sh.className = "slot-header";
-      sh.innerHTML = "<span>" + slot + "</span><span>" + Math.round(group.reduce(function(s, x) { return s + (+x.calories || 0); }, 0)) + " kcal</span>";
-      listEl.appendChild(sh);
-      for (var mIdx = 0; mIdx < group.length; mIdx++) {
-        var entry = group[mIdx];
-        var card = document.createElement("div"); card.className = "meal-card";
-        card.setAttribute("data-entry-id", entry.id);
-        var photo = entry.photoId ? await getPhoto(entry.photoId) : null;
-        card.innerHTML = (photo ? '<img class="meal-thumb" src="' + photo + '" alt="" />' : '<div class="meal-thumb">Meal</div>') +
-          '<div class="meal-info"><div class="meal-top"><div class="meal-name">' + esc(entry.name) + '</div><div class="meal-kcal">' + Math.round(entry.calories) + ' kcal</div></div>' +
-          '<div class="meal-macros">P ' + round1(entry.protein) + 'g \u00b7 C ' + round1(entry.carbs) + 'g \u00b7 F ' + round1(entry.fat) + 'g \u00b7 Fib ' + round1(entry.fiber) + 'g</div></div>';
-        listEl.appendChild(card);
-      }
-    }
-  }
-  document.getElementById("mealList").addEventListener("click", function(e) {
-    var card = e.target.closest("[data-entry-id]");
-    if (card) openDetailModal(card.getAttribute("data-entry-id"));
-  });
-
-  function setTrendDays(days) { trendDays = days; document.getElementById("trBtn7").classList.toggle("active", days === 7); document.getElementById("trBtn30").classList.toggle("active", days === 30); renderTrends(); }
-  function renderTrends() {
-    var cfg = getSettings(), entries = getEntries(), allDaily = getAllDaily(), k = dateKey(selectedDate), days = [];
-    document.getElementById("weightDateLbl").textContent = formatDateLabel(selectedDate) + ":";
-    document.getElementById("dailyWeightInput").value = getDaily(k).weightKg || "";
-    for (var i = trendDays - 1; i >= 0; i--) {
-      var d = new Date(Date.now() - i * 86400000), dk = dateKey(d), de = entries.filter(function(e) { return e.date === dk; });
-      days.push({ label: d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }), cal: de.reduce(function(s, x) { return s + (+x.calories || 0); }, 0), p: de.reduce(function(s, x) { return s + (+x.protein || 0); }, 0), fib: de.reduce(function(s, x) { return s + (+x.fiber || 0); }, 0), weight: allDaily[dk] ? allDaily[dk].weightKg : null });
-    }
-    var active = days.filter(function(d) { return d.cal > 0; }), n = active.length || 1;
-    document.getElementById("trendSummaryGrid").innerHTML =
-      '<div class="stat-tile"><div class="stat-num">' + Math.round(active.reduce(function(s, d) { return s + d.cal; }, 0) / n) + '</div><div class="stat-lbl">Avg kcal/day</div></div>' +
-      '<div class="stat-tile"><div class="stat-num" style="color:var(--protein);">' + round1(active.reduce(function(s, d) { return s + d.p; }, 0) / n) + 'g</div><div class="stat-lbl">Avg Protein</div></div>' +
-      '<div class="stat-tile"><div class="stat-num" style="color:var(--fibre);">' + round1(active.reduce(function(s, d) { return s + d.fib; }, 0) / n) + 'g</div><div class="stat-lbl">Avg Fibre</div></div>';
-
-    var maxCal = Math.max(cfg.cal * 1.15, Math.max.apply(null, days.map(function(d) { return d.cal; })), 500), w = Math.max(320, trendDays * 22), h = 150, chartH = h - 22, goalY = chartH - (cfg.cal / maxCal) * chartH, barW = Math.max(6, Math.floor((w - 16) / trendDays) - 4);
-    var svg = '<svg width="100%" viewBox="0 0 ' + w + ' ' + h + '"><line x1="0" y1="' + goalY.toFixed(1) + '" x2="' + w + '" y2="' + goalY.toFixed(1) + '" stroke="#8fa393" stroke-dasharray="4 4" stroke-width="1" />';
-    days.forEach(function(d, idx) {
-      var bh = (d.cal / maxCal) * chartH, x = 8 + idx * ((w - 16) / trendDays), y = chartH - bh, fill = d.cal === 0 ? "#263329" : (d.cal > cfg.cal * 1.08 ? "#f9844a" : "#3ddc84");
-      svg += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW + '" height="' + Math.max(2, bh).toFixed(1) + '" rx="3" fill="' + fill + '" />';
-      if (trendDays === 7 || idx % 5 === 0) svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (h - 5) + '" fill="#8fa393" font-size="9" text-anchor="middle">' + d.label.split(" ")[0] + '</text>';
-    });
-    document.getElementById("calChartBox").innerHTML = svg + '</svg>';
-
-    var wPoints = days.filter(function(x) { return x.weight !== null; }), wBox = document.getElementById("weightChartBox");
-    if (wPoints.length < 2) { document.getElementById("weightTrendSubtitle").textContent = wPoints.length === 1 ? ("Latest logged: " + wPoints[0].weight + " kg (log 2+ days for trendline)") : "Enter your weight above to track your trend."; wBox.innerHTML = ""; return; }
-    var latest = wPoints[wPoints.length - 1].weight, diff = round1(latest - wPoints[0].weight);
-    document.getElementById("weightTrendSubtitle").textContent = "Latest: " + latest + " kg (" + (diff > 0 ? "+" + diff : diff) + " kg over period)";
-    var minW = Math.min.apply(null, wPoints.map(function(p) { return p.weight; })) - 0.5, maxW = Math.max.apply(null, wPoints.map(function(p) { return p.weight; })) + 0.5, wW = 340, wH = 130;
-    var coords = wPoints.map(function(pt, idx) { return { x: 20 + (idx / (wPoints.length - 1)) * (wW - 40), y: 16 + ((maxW - pt.weight) / (maxW - minW || 1)) * (wH - 36), w: pt.weight }; });
-    var wSvg = '<svg width="100%" viewBox="0 0 ' + wW + ' ' + wH + '"><polyline fill="none" stroke="#4cc9f0" stroke-width="2.5" points="' + coords.map(function(c) { return c.x.toFixed(1) + "," + c.y.toFixed(1); }).join(" ") + '" />';
-    coords.forEach(function(c) { wSvg += '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="3.5" fill="#4cc9f0" /><text x="' + c.x.toFixed(1) + '" y="' + (c.y - 7).toFixed(1) + '" fill="#eef4ef" font-size="9" text-anchor="middle">' + c.w + '</text>'; });
-    wBox.innerHTML = wSvg + '</svg>';
+    if (!hit) hit = { p100: (round1(rawItem.protein) / g) * 100, c100: (round1(rawItem.carbs) / g) * 100, f100: (round1(rawItem.fat) / g) * 100, fib100: (round1(rawItem.fiber) / g) * 100, source: "AI" };
+    var p = round1((hit.p100 * g) / 100), c = round1((hit.c100 * g) / 100), f = round1((hit.f100 * g) / 100), fib = round1((hit.fib100 * g) / 100);
+    return { name: name, grams: g, protein: p, carbs: c, fat: f, fiber: fib, calories: Math.round(4 * p + 4 * c + 9 * f), baseP: hit.p100 / 100, baseC: hit.c100 / 100, baseF: hit.f100 / 100, baseFib: hit.fib100 / 100, source: hit.source };
   }
 
-  function renderStaples() {
-    var list = getStaples(), box = document.getElementById("staplesList");
-    box.innerHTML = !list.length ? '<div class="empty-state">No saved staples yet.<br/>Scan a nutrition label or save any analysed meal with <b>Save Staple</b>.</div>'
-      : list.map(function(s) { return '<div class="staple-chip"><div style="min-width:0;flex:1;"><div style="font-weight:700;">' + esc(s.name) + '</div><div class="ing-sub">' + Math.round(s.calories) + ' kcal \u00b7 P ' + round1(s.protein) + 'g \u00b7 C ' + round1(s.carbs) + 'g \u00b7 F ' + round1(s.fat) + 'g</div></div><button type="button" class="btn btn-danger" style="padding:7px 11px;" data-del-staple="' + s.id + '">X</button><button type="button" class="btn btn-primary" style="padding:8px 13px;" data-log-staple="' + s.id + '">+ Log</button></div>'; }).join("");
-  }
-  document.getElementById("staplesList").addEventListener("click", function(e) {
-    var lb = e.target.closest("[data-log-staple]");
-    if (lb) { var s = getStaples().find(function(x) { return x.id === lb.getAttribute("data-log-staple"); }); if (!s) return; var en = getEntries(); en.unshift(Object.assign({}, s, { id: "m_" + Date.now(), photoId: null, slot: defaultMealSlot(), date: dateKey(selectedDate), time: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) })); setEntries(en); switchTab("today"); return; }
-    var db = e.target.closest("[data-del-staple]");
-    if (db) { setStaples(getStaples().filter(function(x) { return x.id !== db.getAttribute("data-del-staple"); })); renderStaples(); }
-  });
-</script>
-
-<script>
   function handleImageSelect(file) {
     if (!file) return;
     var reader = new FileReader();
@@ -780,9 +607,6 @@
     };
     reader.readAsDataURL(file);
   }
-  document.getElementById("cameraInput").addEventListener("change", function(e) { handleImageSelect(e.target.files[0]); });
-  document.getElementById("galleryInput").addEventListener("change", function(e) { handleImageSelect(e.target.files[0]); });
-
   function extractJsonObject(raw) {
     var cleaned = String(raw || "").replace(/<think>[\s\S]*?<\/think>/gi, "").replace(/```json|```/gi, "").trim();
     var s = cleaned.indexOf("{"), e = cleaned.lastIndexOf("}");
@@ -792,15 +616,14 @@
   function buildPrompt(note, isRef) {
     if (isRef) {
       var curList = (draftAnalysis.ingredients || []).map(function(x) { return { name: x.name, grams: x.grams }; });
-      return "Update this vegan ingredient list for the correction. Use standard lowercase food names with 'dried' or 'cooked' where relevant, plus fallback macros if obscure.\nCurrent: " + JSON.stringify(curList) + "\nCorrection: " + note + '\nReply ONLY with JSON:\n{"name":"Title","reasoning_summary":"What changed","ingredients":[{"name":"food name","grams":0,"protein":0.0,"carbs":0.0,"fat":0.0,"fiber":0.0}]}';
+      return "Update this vegan ingredient list for the correction. Use standard lowercase food names with 'dried' or 'cooked' where relevant.\nCurrent: " + JSON.stringify(curList) + "\nCorrection: " + note + '\nReply ONLY with JSON:\n{"name":"Title","reasoning_summary":"What changed","ingredients":[{"name":"food name","grams":0,"protein":0.0,"carbs":0.0,"fat":0.0,"fiber":0.0}]}';
     }
     if (logMode === "label") {
       var g = parseFloat(document.getElementById("labelGramsInput").value);
-      return "Precision UK nutrition label reader. Read the nutrition table" + (g > 0 ? (" and scale per-100g values to " + g + "g.") : " (use per-serving if shown, else 100g).") + ' Reply ONLY with JSON:\n{"name":"Product + portion","reasoning_summary":"Label note","ingredients":[{"name":"Product","grams":' + (g > 0 ? g : 100) + ',"calories":0,"protein":0.0,"carbs":0.0,"fat":0.0,"fiber":0.0}]}' + (note ? "\nNote: " + note : "");
+      return "Read the UK nutrition label" + (g > 0 ? (" and scale per-100g values to " + g + "g.") : " (use per-serving if shown, else 100g).") + ' Reply ONLY with JSON:\n{"name":"Product + portion","reasoning_summary":"Label note","ingredients":[{"name":"Product","grams":' + (g > 0 ? g : 100) + ',"calories":0,"protein":0.0,"carbs":0.0,"fat":0.0,"fiber":0.0}]}' + (note ? "\nNote: " + note : "");
     }
-    return 'Identify all vegan ingredients and gram weights (including cooking oils/sauces if present). Use clean generic names with "dried", "raw", or "cooked" where relevant (e.g. "pasta dried", "white rice cooked", "seitan", "hummus", "rapeseed oil"), and provide fallback macros only in case a food is missing from our database. Reply ONLY with JSON:\n{"name":"Meal title","reasoning_summary":"1-sentence portion & oil note","ingredients":[{"name":"food name","grams":0,"protein":0.0,"carbs":0.0,"fat":0.0,"fiber":0.0}]}\n' + (note ? "Meal: " + note : "Analyse the attached meal photo.");
+    return 'Identify all vegan ingredients and gram weights (including cooking oils/sauces). Use clean generic names with "dried", "raw", or "cooked" where relevant. Reply ONLY with JSON:\n{"name":"Meal title","reasoning_summary":"1-sentence note","ingredients":[{"name":"food name","grams":0,"protein":0.0,"carbs":0.0,"fat":0.0,"fiber":0.0}]}\n' + (note ? "Meal: " + note : "Analyse the attached meal photo.");
   }
-
   async function callOpenRouter(promptText, includeImage) {
     var cfg = getSettings(), model = cfg.model;
     var userContent = includeImage && currentPhotoDataUrl ? [{ type: "text", text: promptText }, { type: "image_url", image_url: { url: currentPhotoDataUrl } }] : promptText;
@@ -820,8 +643,7 @@
       }
       var msgObj = (data.choices && data.choices[0] && data.choices[0].message) || {};
       var parsed = extractJsonObject(msgObj.content || msgObj.reasoning || "");
-      var rawList = Array.isArray(parsed.ingredients) ? parsed.ingredients : [];
-      var ings = [];
+      var rawList = Array.isArray(parsed.ingredients) ? parsed.ingredients : [], ings = [];
       if (logMode === "label") {
         ings = rawList.map(function(x) {
           var g = Math.max(1, Math.round(+x.grams || 0)), p = round1(x.protein), c = round1(x.carbs), f = round1(x.fat), fib = round1(x.fiber), cal = Math.round(4 * p + 4 * c + 9 * f);
@@ -829,37 +651,29 @@
         });
       } else {
         setStatus("Looking up macros in UK DB / Open Food Facts...", false, false);
-        for (var i = 0; i < rawList.length; i++) {
-          ings.push(await resolveIngredientMacros(rawList[i]));
-        }
+        for (var i = 0; i < rawList.length; i++) ings.push(await resolveIngredientMacros(rawList[i]));
       }
       return { parsed: parsed, ings: ings, usedModel: data.model || model };
-    } catch (e) {
-      clearTimeout(timer);
-      throw (e.name === "AbortError" ? new Error(model + " timed out after 60s") : e);
-    }
+    } catch (e) { clearTimeout(timer); throw (e.name === "AbortError" ? new Error(model + " timed out after 60s") : e); }
   }
-
   async function runAnalysis() {
     var noteEl = document.getElementById("mealNoteInput");
     noteEl.blur();
     var note = noteEl.value.trim();
     if (!currentPhotoDataUrl && !note) { setStatus("Add a photo or enter details first.", true, false); return; }
     document.getElementById("reviewSection").style.display = "none";
-
     var localParsed = (!currentPhotoDataUrl && logMode === "meal") ? parseLocalTextExact(note) : { items: [], allMatched: false };
     if (localParsed.allMatched) {
-      draftAnalysis = { name: note, note: "Matched directly from UK DB / Staples (no API call used)", ingredients: localParsed.items };
+      draftAnalysis = { name: note, note: "Matched directly from UK DB / Staples", ingredients: localParsed.items };
       recalcFromIngredients(true);
-      var totKcal = Math.round(localParsed.items.reduce(function(s, x) { return s + x.calories; }, 0));
-      setStatus("Resolved from UK DB / Staples: " + totKcal + " kcal (0 API tokens used).", false, false);
+      setStatus("Resolved from UK DB / Staples: " + Math.round(localParsed.items.reduce(function(s, x) { return s + x.calories; }, 0)) + " kcal.", false, false);
       return;
     }
     if (!getSettings().apiKey) {
       if (localParsed.items.length) {
         draftAnalysis = { name: note, note: "Matched weighed items in UK DB / Staples", ingredients: localParsed.items };
         recalcFromIngredients(true);
-        setStatus("Matched weighed items locally. Add an OpenRouter key in Settings for photo or unweighed meal analysis.", false, true);
+        setStatus("Matched weighed items locally. Add an OpenRouter key in Settings for photos or unweighed meals.", false, true);
         return;
       }
       openModal("settingsModal");
@@ -875,14 +689,10 @@
       if (localParsed.items.length) {
         draftAnalysis = { name: note, note: "Resolved weighed items from UK DB / Staples", ingredients: localParsed.items };
         recalcFromIngredients(true);
-        setStatus("AI unavailable (" + msg + ") — matched weighed items from UK DB / Staples instead.", true, true);
-      } else {
-        setStatus(msg, true, true);
-      }
+        setStatus("AI unavailable (" + msg + ") — matched weighed items locally instead.", true, true);
+      } else { setStatus(msg, true, true); }
     } finally { btn.disabled = false; }
   }
-  document.getElementById("analyzeBtn").addEventListener("click", function(e) { e.preventDefault(); runAnalysis(); });
-
   async function runRefinement() {
     var corr = document.getElementById("refineInput").value.trim(); if (!corr || !draftAnalysis) return;
     var btn = document.getElementById("refineBtn"); btn.disabled = true;
@@ -902,23 +712,21 @@
     document.getElementById("revF").value = round1(ings.reduce(function(s, x) { return s + x.fat; }, 0));
     document.getElementById("revFib").value = round1(ings.reduce(function(s, x) { return s + x.fiber; }, 0));
     document.getElementById("revIngredients").innerHTML = ings.length ? ings.map(function(i, idx) {
-      var src = i.source || "DB";
-      var cls = src === "AI" ? "src-badge ai" : (src === "OFF" ? "src-badge off" : "src-badge");
-      return '<div class="ing-row"><div style="flex:1;min-width:0;"><div style="font-weight:600;">' + esc(i.name) + '<span class="' + cls + '">' + esc(src) + '</span></div><div class="ing-sub">P ' + i.protein + 'g \u00b7 C ' + i.carbs + 'g \u00b7 F ' + i.fat + 'g \u00b7 ' + i.calories + ' kcal</div></div>' +
-        '<input type="number" class="gram-input" value="' + i.grams + '" data-gram-idx="' + idx + '" /><span style="font-size:.75rem;color:var(--muted);">g</span><button type="button" class="mini-btn" style="color:var(--danger);padding:4px 8px;" data-del-idx="' + idx + '">X</button></div>';
+      var src = i.source || "DB", cls = src === "AI" ? "src-badge ai" : (src === "OFF" ? "src-badge off" : "src-badge");
+      return '<div class="ing-row"><div style="flex:1;min-width:0;"><div style="font-weight:600;">' + esc(i.name) + '<span class="' + cls + '">' + esc(src) + '</span></div><div class="ing-sub">P ' + i.protein + 'g · C ' + i.carbs + 'g · F ' + i.fat + 'g · ' + i.calories + ' kcal</div></div><input type="number" class="gram-input" value="' + i.grams + '" data-gram-idx="' + idx + '" /><span style="font-size:.75rem;color:var(--muted);">g</span><button type="button" class="mini-btn" style="color:var(--danger);padding:4px 8px;" data-del-idx="' + idx + '">X</button></div>';
     }).join("") : '<div class="ing-sub">No ingredients listed.</div>';
     document.getElementById("reviewSection").style.display = "block";
   }
-  document.getElementById("revIngredients").addEventListener("change", function(e) {
+  function handleIngGramChange(e) {
     var inp = e.target.closest("[data-gram-idx]"); if (!inp) return;
     var ing = draftAnalysis && draftAnalysis.ingredients && draftAnalysis.ingredients[+inp.getAttribute("data-gram-idx")], g = Math.max(0, Math.round(+inp.value || 0)); if (!ing) return;
     ing.grams = g; ing.protein = round1((ing.baseP || 0) * g); ing.carbs = round1((ing.baseC || 0) * g); ing.fat = round1((ing.baseF || 0) * g); ing.fiber = round1((ing.baseFib || 0) * g);
     ing.calories = Math.round(4 * ing.protein + 4 * ing.carbs + 9 * ing.fat); recalcFromIngredients(false);
-  });
-  document.getElementById("revIngredients").addEventListener("click", function(e) {
+  }
+  function handleIngDelClick(e) {
     var btn = e.target.closest("[data-del-idx]"); if (!btn || !draftAnalysis || !draftAnalysis.ingredients) return;
     draftAnalysis.ingredients.splice(+btn.getAttribute("data-del-idx"), 1); recalcFromIngredients(false);
-  });
+  }
   function toggleAddIngForm() { var el = document.getElementById("addIngForm"); el.style.display = el.style.display === "none" ? "block" : "none"; }
   function addCustomIngredient() {
     var name = document.getElementById("newIngName").value.trim(), g = Math.max(1, Math.round(+document.getElementById("newIngGrams").value || 0)); if (!name) return;
@@ -939,20 +747,119 @@
   }
   function saveCurrentAsStaple() { var item = readEditedReview(), staples = getStaples(); staples.unshift(Object.assign({ id: "s_" + Date.now() }, item)); setStaples(staples); setStatus('Saved "' + item.name + '" to Staples.', false, false); }
 
+  function saveDailyWeight() {
+    var k = dateKey(selectedDate), d = getDaily(k), v = parseFloat(document.getElementById("dailyWeightInput").value);
+    d.weightKg = !isNaN(v) && v > 20 ? round1(v) : null; setDaily(k, d); renderTrends();
+  }
+  function copyYesterdayMeals() {
+    var yKey = dateKey(new Date(selectedDate.getTime() - 86400000)), tKey = dateKey(selectedDate);
+    var yEntries = getEntries().filter(function(e) { return e.date === yKey; }); if (!yEntries.length) return;
+    var all = getEntries();
+    yEntries.slice().reverse().forEach(function(e, i) { all.unshift(Object.assign({}, e, { id: "m_" + (Date.now() + i), date: tKey, time: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) })); });
+    setEntries(all); render();
+  }
+  async function render() {
+    var cfg = getSettings(), k = dateKey(selectedDate);
+    document.getElementById("apiKeyBanner").style.display = cfg.apiKey ? "none" : "block";
+    document.getElementById("dateLabel").textContent = formatDateLabel(selectedDate);
+    var allEntries = getEntries(), entries = allEntries.filter(function(e) { return e.date === k; });
+    var yKey = dateKey(new Date(selectedDate.getTime() - 86400000));
+    document.getElementById("copyYesterdayBtn").style.display = allEntries.some(function(e) { return e.date === yKey; }) ? "inline-block" : "none";
+    var cal = 0, p = 0, c = 0, f = 0, fib = 0;
+    entries.forEach(function(e) { cal += +e.calories || 0; p += +e.protein || 0; c += +e.carbs || 0; f += +e.fat || 0; fib += +e.fiber || 0; });
+    document.getElementById("totCal").textContent = Math.round(cal);
+    var rem = Math.round(cfg.cal - cal);
+    document.getElementById("calRemaining").textContent = rem >= 0 ? (rem + " kcal remaining of " + cfg.cal) : (Math.abs(rem) + " kcal over " + cfg.cal);
+    var pct = cfg.cal > 0 ? Math.min(100, Math.round((cal / cfg.cal) * 100)) : 0;
+    document.getElementById("calPct").textContent = pct + "%";
+    document.getElementById("calRing").style.strokeDashoffset = 194.8 - (194.8 * pct) / 100;
+    [["P", p, cfg.p], ["C", c, cfg.c], ["F", f, cfg.f], ["Fib", fib, cfg.fib]].forEach(function(row) {
+      document.getElementById("tot" + row[0]).textContent = round1(row[1]) + "g";
+      document.getElementById("goal" + row[0]).textContent = "/ " + row[2] + "g";
+      document.getElementById("bar" + row[0]).style.width = (row[2] > 0 ? Math.min(100, (row[1] / row[2]) * 100) : 0) + "%";
+    });
+    document.getElementById("mealCountLabel").textContent = "Meals (" + entries.length + ")";
+    var listEl = document.getElementById("mealList");
+    if (!entries.length) { listEl.innerHTML = '<div class="empty-state">No meals logged for this day.<br/>Tap <b>+ Log Meal</b> or <b>Scan Label</b> below.</div>'; return; }
+    listEl.innerHTML = "";
+    var slots = ["Breakfast", "Lunch", "Dinner", "Snacks"];
+    for (var sIdx = 0; sIdx < slots.length; sIdx++) {
+      var slot = slots[sIdx], group = entries.filter(function(e) { return (e.slot || "Lunch") === slot; });
+      if (!group.length) continue;
+      var sh = document.createElement("div"); sh.className = "slot-header";
+      sh.innerHTML = "<span>" + slot + "</span><span>" + Math.round(group.reduce(function(s, x) { return s + (+x.calories || 0); }, 0)) + " kcal</span>";
+      listEl.appendChild(sh);
+      for (var mIdx = 0; mIdx < group.length; mIdx++) {
+        var entry = group[mIdx], card = document.createElement("div"); card.className = "meal-card"; card.setAttribute("data-entry-id", entry.id);
+        var photo = entry.photoId ? await getPhoto(entry.photoId) : null;
+        card.innerHTML = (photo ? '<img class="meal-thumb" src="' + photo + '" alt="" />' : '<div class="meal-thumb">Meal</div>') +
+          '<div class="meal-info"><div class="meal-top"><div class="meal-name">' + esc(entry.name) + '</div><div class="meal-kcal">' + Math.round(entry.calories) + ' kcal</div></div>' +
+          '<div class="meal-macros">P ' + round1(entry.protein) + 'g · C ' + round1(entry.carbs) + 'g · F ' + round1(entry.fat) + 'g · Fib ' + round1(entry.fiber) + 'g</div></div>';
+        listEl.appendChild(card);
+      }
+    }
+  }
+  function handleMealListClick(e) { var card = e.target.closest("[data-entry-id]"); if (card) openDetailModal(card.getAttribute("data-entry-id")); }
+
   async function openDetailModal(entryId) {
     var entry = getEntries().find(function(e) { return e.id === entryId; }); if (!entry) return;
     document.getElementById("detTitle").textContent = entry.name;
     document.getElementById("detCal").textContent = Math.round(entry.calories) + " kcal";
     document.getElementById("detSlotBadge").textContent = entry.slot || "Lunch";
-    document.getElementById("detMacros").textContent = "Protein " + round1(entry.protein) + "g \u00b7 Carbs " + round1(entry.carbs) + "g \u00b7 Fat " + round1(entry.fat) + "g \u00b7 Fibre " + round1(entry.fiber) + "g";
+    document.getElementById("detMacros").textContent = "Protein " + round1(entry.protein) + "g · Carbs " + round1(entry.carbs) + "g · Fat " + round1(entry.fat) + "g · Fibre " + round1(entry.fiber) + "g";
     document.getElementById("detNote").textContent = entry.note || "";
     var imgEl = document.getElementById("detPhoto"), photo = entry.photoId ? await getPhoto(entry.photoId) : null;
     if (photo) { imgEl.src = photo; imgEl.style.display = "block"; } else { imgEl.style.display = "none"; }
-    document.getElementById("detIngredients").innerHTML = (entry.ingredients || []).length ? entry.ingredients.map(function(i) { return '<div class="ing-row"><div><div style="font-weight:600;">' + esc(i.name) + '</div><div class="ing-sub">' + Math.round(i.grams || 0) + 'g \u00b7 P ' + round1(i.protein) + 'g \u00b7 C ' + round1(i.carbs) + 'g \u00b7 F ' + round1(i.fat) + 'g</div></div><div style="font-weight:700;">' + Math.round(i.calories || 0) + ' kcal</div></div>'; }).join("") : '<div class="ing-sub">No ingredient breakdown saved.</div>';
+    document.getElementById("detIngredients").innerHTML = (entry.ingredients || []).length ? entry.ingredients.map(function(i) { return '<div class="ing-row"><div><div style="font-weight:600;">' + esc(i.name) + '</div><div class="ing-sub">' + Math.round(i.grams || 0) + 'g · P ' + round1(i.protein) + 'g · C ' + round1(i.carbs) + 'g · F ' + round1(i.fat) + 'g</div></div><div style="font-weight:700;">' + Math.round(i.calories || 0) + ' kcal</div></div>'; }).join("") : '<div class="ing-sub">No ingredient breakdown saved.</div>';
     document.getElementById("detDeleteBtn").onclick = async function() { if (entry.photoId) await deletePhoto(entry.photoId); setEntries(getEntries().filter(function(e) { return e.id !== entry.id; })); closeModal("detailModal"); render(); };
     document.getElementById("detStapleBtn").onclick = function() { var s = getStaples(); s.unshift(Object.assign({}, entry, { id: "s_" + Date.now() })); setStaples(s); alert("Saved to Staples."); };
     document.getElementById("detLogAgainBtn").onclick = function() { var list = getEntries(); list.unshift(Object.assign({}, entry, { id: "m_" + Date.now(), date: dateKey(selectedDate), time: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) })); setEntries(list); closeModal("detailModal"); render(); };
     openModal("detailModal");
+  }
+
+  function setTrendDays(days) { trendDays = days; document.getElementById("trBtn7").classList.toggle("active", days === 7); document.getElementById("trBtn30").classList.toggle("active", days === 30); renderTrends(); }
+  function renderTrends() {
+    var cfg = getSettings(), entries = getEntries(), allDaily = getAllDaily(), k = dateKey(selectedDate), days = [];
+    document.getElementById("weightDateLbl").textContent = formatDateLabel(selectedDate) + ":";
+    document.getElementById("dailyWeightInput").value = getDaily(k).weightKg || "";
+    for (var i = trendDays - 1; i >= 0; i--) {
+      var d = new Date(Date.now() - i * 86400000), dk = dateKey(d), de = entries.filter(function(e) { return e.date === dk; });
+      days.push({ label: d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }), cal: de.reduce(function(s, x) { return s + (+x.calories || 0); }, 0), p: de.reduce(function(s, x) { return s + (+x.protein || 0); }, 0), fib: de.reduce(function(s, x) { return s + (+x.fiber || 0); }, 0), weight: allDaily[dk] ? allDaily[dk].weightKg : null });
+    }
+    var active = days.filter(function(d) { return d.cal > 0; }), n = active.length || 1;
+    document.getElementById("trendSummaryGrid").innerHTML =
+      '<div class="stat-tile"><div class="stat-num">' + Math.round(active.reduce(function(s, d) { return s + d.cal; }, 0) / n) + '</div><div class="stat-lbl">Avg kcal/day</div></div>' +
+      '<div class="stat-tile"><div class="stat-num" style="color:var(--protein);">' + round1(active.reduce(function(s, d) { return s + d.p; }, 0) / n) + 'g</div><div class="stat-lbl">Avg Protein</div></div>' +
+      '<div class="stat-tile"><div class="stat-num" style="color:var(--fibre);">' + round1(active.reduce(function(s, d) { return s + d.fib; }, 0) / n) + 'g</div><div class="stat-lbl">Avg Fibre</div></div>';
+    var maxCal = Math.max(cfg.cal * 1.15, Math.max.apply(null, days.map(function(d) { return d.cal; })), 500), w = Math.max(320, trendDays * 22), h = 150, chartH = h - 22, goalY = chartH - (cfg.cal / maxCal) * chartH, barW = Math.max(6, Math.floor((w - 16) / trendDays) - 4);
+    var svg = '<svg width="100%" viewBox="0 0 ' + w + ' ' + h + '"><line x1="0" y1="' + goalY.toFixed(1) + '" x2="' + w + '" y2="' + goalY.toFixed(1) + '" stroke="#8fa393" stroke-dasharray="4 4" stroke-width="1" />';
+    days.forEach(function(d, idx) {
+      var bh = (d.cal / maxCal) * chartH, x = 8 + idx * ((w - 16) / trendDays), y = chartH - bh, fill = d.cal === 0 ? "#263329" : (d.cal > cfg.cal * 1.08 ? "#f9844a" : "#3ddc84");
+      svg += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW + '" height="' + Math.max(2, bh).toFixed(1) + '" rx="3" fill="' + fill + '" />';
+      if (trendDays === 7 || idx % 5 === 0) svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (h - 5) + '" fill="#8fa393" font-size="9" text-anchor="middle">' + d.label.split(" ")[0] + '</text>';
+    });
+    document.getElementById("calChartBox").innerHTML = svg + '</svg>';
+    var wPoints = days.filter(function(x) { return x.weight !== null; }), wBox = document.getElementById("weightChartBox");
+    if (wPoints.length < 2) { document.getElementById("weightTrendSubtitle").textContent = wPoints.length === 1 ? ("Latest logged: " + wPoints[0].weight + " kg (log 2+ days for trendline)") : "Enter your weight above to track your trend."; wBox.innerHTML = ""; return; }
+    var latest = wPoints[wPoints.length - 1].weight, diff = round1(latest - wPoints[0].weight);
+    document.getElementById("weightTrendSubtitle").textContent = "Latest: " + latest + " kg (" + (diff > 0 ? "+" + diff : diff) + " kg over period)";
+    var minW = Math.min.apply(null, wPoints.map(function(p) { return p.weight; })) - 0.5, maxW = Math.max.apply(null, wPoints.map(function(p) { return p.weight; })) + 0.5, wW = 340, wH = 130;
+    var coords = wPoints.map(function(pt, idx) { return { x: 20 + (idx / (wPoints.length - 1)) * (wW - 40), y: 16 + ((maxW - pt.weight) / (maxW - minW || 1)) * (wH - 36), w: pt.weight }; });
+    var wSvg = '<svg width="100%" viewBox="0 0 ' + wW + ' ' + wH + '"><polyline fill="none" stroke="#4cc9f0" stroke-width="2.5" points="' + coords.map(function(c) { return c.x.toFixed(1) + "," + c.y.toFixed(1); }).join(" ") + '" />';
+    coords.forEach(function(c) { wSvg += '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="3.5" fill="#4cc9f0" /><text x="' + c.x.toFixed(1) + '" y="' + (c.y - 7).toFixed(1) + '" fill="#eef4ef" font-size="9" text-anchor="middle">' + c.w + '</text>'; });
+    wBox.innerHTML = wSvg + '</svg>';
+  }
+
+  function renderStaples() {
+    var list = getStaples(), box = document.getElementById("staplesList");
+    box.innerHTML = !list.length ? '<div class="empty-state">No saved staples yet.<br/>Scan a nutrition label or save any analysed meal with <b>Save Staple</b>.</div>'
+      : list.map(function(s) { return '<div class="staple-chip"><div style="min-width:0;flex:1;"><div style="font-weight:700;">' + esc(s.name) + '</div><div class="ing-sub">' + Math.round(s.calories) + ' kcal · P ' + round1(s.protein) + 'g · C ' + round1(s.carbs) + 'g · F ' + round1(s.fat) + 'g</div></div><button type="button" class="btn btn-danger" style="padding:7px 11px;" data-del-staple="' + s.id + '">X</button><button type="button" class="btn btn-primary" style="padding:8px 13px;" data-log-staple="' + s.id + '">+ Log</button></div>'; }).join("");
+  }
+  function handleStapleClick(e) {
+    var lb = e.target.closest("[data-log-staple]");
+    if (lb) { var s = getStaples().find(function(x) { return x.id === lb.getAttribute("data-log-staple"); }); if (!s) return; var en = getEntries(); en.unshift(Object.assign({}, s, { id: "m_" + Date.now(), photoId: null, slot: defaultMealSlot(), date: dateKey(selectedDate), time: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) })); setEntries(en); switchTab("today"); return; }
+    var db = e.target.closest("[data-del-staple]");
+    if (db) { setStaples(getStaples().filter(function(x) { return x.id !== db.getAttribute("data-del-staple"); })); renderStaples(); }
   }
 
   function calculateMacros() {
@@ -965,21 +872,15 @@
     closeModal("settingsModal"); render();
   }
   function exportBackup() { var blob = new Blob([JSON.stringify({ entries: getEntries(), staples: getStaples(), daily: getAllDaily() }, null, 2)], { type: "application/json" }); var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "plantlog-" + dateKey(new Date()) + ".json"; a.click(); }
-  document.getElementById("importFile").addEventListener("change", function(e) {
-    var file = e.target.files[0]; if (!file) return;
+  function handleImportBackup(file) {
+    if (!file) return;
     var r = new FileReader();
     r.onload = function(ev) { try { var d = JSON.parse(ev.target.result); if (Array.isArray(d.entries)) setEntries(d.entries); if (Array.isArray(d.staples)) setStaples(d.staples); if (d.daily && typeof d.daily === "object") localStorage.setItem("pl_daily", JSON.stringify(d.daily)); alert("Backup restored."); render(); } catch (err) { alert("Invalid backup."); } };
     r.readAsText(file);
-  });
-
-  window.__plReady = true;
-  render();
-</script>
-<script>
-  if (!window.__plReady) {
-    var b = document.getElementById("bootWarn");
-    if (b) { b.style.display = "block"; b.textContent = "Paste incomplete - index.html was clipped before </html>."; }
   }
+
+  render();
+  document.getElementById("bootWarn").style.display = "none";
 </script>
 </body>
 </html>
