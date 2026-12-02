@@ -74,13 +74,16 @@
     .photo-actions{display:flex;gap:8px;margin-top:8px}
     .photo-actions .btn{flex:1;padding:8px 10px;font-size:.82rem;border-radius:11px}
     .ing-list{background:var(--surface-2);border-radius:14px;padding:6px 10px;margin-top:6px}
-    .ing-row{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--border);font-size:.84rem}
+    .ing-row{padding:9px 0;border-bottom:1px solid var(--border);font-size:.84rem}
     .ing-row:last-child{border-bottom:none}
+    .ing-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+    .ing-bot{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:5px;flex-wrap:wrap}
+    .ing-controls{display:flex;align-items:center;gap:4px}
     .ing-sub{font-size:.73rem;color:var(--muted)}
     .src-badge{display:inline-block;font-size:.65rem;font-weight:700;padding:1px 6px;border-radius:999px;margin-left:5px;background:var(--accent-dim);color:var(--accent)}
     .src-badge.ai{background:rgba(249,199,79,.16);color:var(--carbs)}
     .src-badge.off{background:rgba(76,201,240,.16);color:var(--protein)}
-    .gram-input{width:64px!important;padding:5px 6px!important;font-size:.82rem!important;text-align:right;border-radius:8px!important;background:var(--surface)!important}
+    .gram-input{width:58px!important;padding:5px 6px!important;font-size:.82rem!important;text-align:right;border-radius:8px!important;background:var(--surface)!important}
     .edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
     .edit-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
     .status-msg{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:.83rem;background:var(--accent-dim);color:var(--accent);display:none;word-break:break-word}
@@ -240,13 +243,14 @@
         <div><label for="revFib">Fibre (g)</label><input type="number" step="0.1" id="revFib" /></div>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
-        <label style="margin:0;">Ingredients (edit grams or X to remove)</label>
+        <label style="margin:0;">Ingredients (edit grams or kcal, or X to remove)</label>
         <button type="button" class="mini-btn" onclick="toggleAddIngForm()">+ Add Item</button>
       </div>
       <div id="addIngForm" style="display:none;background:var(--surface-2);padding:10px;border-radius:12px;margin-top:6px;">
         <div class="edit-grid">
           <input type="text" id="newIngName" placeholder="Ingredient name" />
           <input type="number" id="newIngGrams" placeholder="Grams (g)" />
+          <input type="number" id="newIngKcal" placeholder="Kilocalories (optional)" />
           <input type="number" step="0.1" id="newIngP" placeholder="Protein (g)" />
           <input type="number" step="0.1" id="newIngC" placeholder="Carbs (g)" />
           <input type="number" step="0.1" id="newIngF" placeholder="Fat (g)" />
@@ -254,7 +258,7 @@
         </div>
         <button type="button" class="btn btn-primary" style="width:100%;margin-top:8px;padding:8px;font-size:.84rem;" onclick="addCustomIngredient()">Add to Breakdown</button>
       </div>
-      <div class="ing-list" id="revIngredients" onchange="handleIngGramChange(event)" onclick="handleIngDelClick(event)"></div>
+      <div class="ing-list" id="revIngredients" onchange="handleIngChange(event)" onclick="handleIngDelClick(event)"></div>
       <label for="refineInput">Quick AI correction (optional)</label>
       <div style="display:flex;gap:6px;">
         <input type="text" id="refineInput" placeholder="e.g. only 1 tsp oil used, or no oil" />
@@ -464,9 +468,9 @@
     { keys: ["tvp","soya mince dried","textured vegetable protein"], p:50, c:30, f:1.2, fib:16 },
     { keys: ["soya mince cooked","vegan mince cooked","soya mince"], p:17.5, c:6, f:4.5, fib:5 },
     { keys: ["wholewheat pasta dried","wholemeal pasta dried","brown pasta dried"], p:13, c:65, f:2.5, fib:8.5 },
-    { keys: ["wholewheat pasta cooked","wholemeal pasta cooked","brown pasta cooked"], p:5, c:24, f:1, fib:3.5 },
-    { keys: ["pasta dried","fusilli dried","penne dried","spaghetti dried","macaroni dried","dried pasta"], p:12, c:72, f:1.8, fib:3.2 },
-    { keys: ["pasta cooked","fusilli cooked","penne cooked","spaghetti cooked","boiled pasta","cooked pasta","pasta"], p:4.5, c:26.5, f:0.7, fib:1.4 },
+    { keys: ["wholewheat pasta cooked","wholemeal pasta cooked","brown pasta cooked","wholewheat pasta","wholemeal pasta"], p:5, c:24, f:1, fib:3.5 },
+    { keys: ["pasta dried","dried pasta"], p:12, c:72, f:1.8, fib:3.2 },
+    { keys: ["pasta cooked","boiled pasta","cooked pasta","pasta"], p:4.5, c:26.5, f:0.7, fib:1.4 },
     { keys: ["brown rice dried","brown rice raw","wholegrain rice dried"], p:7.5, c:74, f:2.8, fib:3.5 },
     { keys: ["brown rice cooked","wholegrain rice cooked","brown rice"], p:2.8, c:27, f:1.1, fib:1.5 },
     { keys: ["white rice dried","basmati rice dried","jasmine rice dried","rice dried","white rice raw","rice raw"], p:7.4, c:79, f:0.9, fib:1 },
@@ -474,6 +478,10 @@
     { keys: ["oats","porridge oats","rolled oats","oatmeal dried"], p:11.2, c:60.5, f:8, fib:8.5 },
     { keys: ["quinoa dried","quinoa raw"], p:14.1, c:64.2, f:6.1, fib:7 },
     { keys: ["quinoa cooked","quinoa"], p:4.4, c:21.3, f:1.9, fib:2.8 },
+    { keys: ["couscous dried","couscous raw"], p:12.8, c:72, f:1.5, fib:4 },
+    { keys: ["couscous cooked","couscous"], p:3.8, c:21.6, f:0.4, fib:1.4 },
+    { keys: ["bulgur wheat dried","bulgur dried"], p:12.3, c:69, f:1.3, fib:12.5 },
+    { keys: ["bulgur wheat cooked","bulgur wheat","bulgur"], p:3.1, c:18.6, f:0.2, fib:4.5 },
     { keys: ["lentils dried","red lentils dried","green lentils dried","puy lentils dried"], p:24.5, c:52, f:1.4, fib:10.5 },
     { keys: ["lentils cooked","red lentils cooked","green lentils cooked","puy lentils cooked","lentils"], p:8.8, c:17.5, f:0.6, fib:4.5 },
     { keys: ["chickpeas dried","chickpeas raw"], p:20.5, c:50, f:5.5, fib:12 },
@@ -482,9 +490,15 @@
     { keys: ["kidney beans cooked","red kidney beans","kidney beans"], p:8.2, c:16, f:0.6, fib:7 },
     { keys: ["baked beans"], p:4.7, c:13.5, f:0.4, fib:4.2 },
     { keys: ["edamame","edamame beans","soya beans cooked"], p:11.5, c:7.5, f:5.2, fib:5 },
+    { keys: ["falafel"], p:13, c:28, f:15, fib:6.5 },
+    { keys: ["jackfruit","young jackfruit"], p:1.7, c:19, f:0.6, fib:3.5 },
     { keys: ["soya milk","soy milk","unsweetened soya milk"], p:3.3, c:0.5, f:1.8, fib:0.5 },
     { keys: ["oat milk","barista oat milk"], p:1, c:6.7, f:1.5, fib:0.8 },
     { keys: ["almond milk","unsweetened almond milk"], p:0.5, c:0.2, f:1.1, fib:0.3 },
+    { keys: ["coconut milk","tinned coconut milk","light coconut milk"], p:1.6, c:2.8, f:17, fib:0.5 },
+    { keys: ["soya yoghurt","soy yogurt","vegan yoghurt","vegan yogurt"], p:4, c:2.1, f:2.3, fib:0.6 },
+    { keys: ["vegan cheese","vegan cheddar","violife"], p:1, c:21, f:23, fib:0.5 },
+    { keys: ["vegan butter","vegan spread","margarine"], p:0.2, c:0.5, f:70, fib:0 },
     { keys: ["rapeseed oil","olive oil","vegetable oil","sunflower oil","coconut oil","sesame oil","cooking oil","oil"], p:0, c:0, f:99.9, fib:0 },
     { keys: ["peanut butter"], p:25, c:12, f:50, fib:7.5 },
     { keys: ["almond butter"], p:21, c:9, f:55, fib:9.5 },
@@ -492,6 +506,9 @@
     { keys: ["nutritional yeast","nooch"], p:48, c:16, f:5, fib:20 },
     { keys: ["wholemeal bread","wholewheat bread","brown bread","wholemeal toast"], p:9.5, c:42, f:2.5, fib:6.5 },
     { keys: ["white bread","white toast","sourdough bread","bread"], p:8.5, c:47, f:2, fib:2.5 },
+    { keys: ["pitta bread","pita bread","wholemeal pitta","pitta"], p:9.2, c:51, f:1.4, fib:4.5 },
+    { keys: ["bagel","plain bagel"], p:10, c:52, f:1.5, fib:2.8 },
+    { keys: ["crumpet","crumpets"], p:6.2, c:42, f:1.1, fib:2.2 },
     { keys: ["tortilla wrap","flour tortilla","wrap"], p:8, c:50, f:6.5, fib:3 },
     { keys: ["sweet potato cooked","sweet potatoes","sweet potato"], p:1.6, c:20, f:0.2, fib:3 },
     { keys: ["potato cooked","boiled potato","baked potato","jacket potato","potatoes","potato"], p:2, c:17.5, f:0.2, fib:1.8 },
@@ -499,21 +516,48 @@
     { keys: ["banana"], p:1.2, c:20.3, f:0.3, fib:1.4 },
     { keys: ["apple"], p:0.4, c:11.8, f:0.1, fib:1.8 },
     { keys: ["blueberries","strawberries","raspberries","mixed berries","berries"], p:0.8, c:9.5, f:0.3, fib:2.5 },
+    { keys: ["aubergine cooked","aubergine roasted","aubergine grilled","aubergine fried","aubergine","eggplant cooked","eggplant"], p:0.9, c:3.5, f:0.2, fib:2.5 },
+    { keys: ["courgette cooked","courgette","courgettes","zucchini"], p:1.8, c:2, f:0.4, fib:1.2 },
     { keys: ["broccoli"], p:3.2, c:2.8, f:0.5, fib:3 },
+    { keys: ["cauliflower cooked","cauliflower"], p:2.2, c:3, f:0.4, fib:2 },
+    { keys: ["kale cooked","kale","cavolo nero"], p:3.4, c:4.4, f:1.1, fib:3.6 },
+    { keys: ["cabbage","red cabbage","white cabbage","savoy cabbage"], p:1.3, c:4.5, f:0.2, fib:2.5 },
     { keys: ["spinach","baby spinach"], p:2.8, c:1.6, f:0.8, fib:2.2 },
+    { keys: ["cucumber"], p:0.7, c:1.5, f:0.1, fib:0.6 },
+    { keys: ["lettuce","salad leaves","mixed salad","rocket"], p:1.2, c:1.8, f:0.3, fib:1.3 },
     { keys: ["tomatoes","tomato","cherry tomatoes","chopped tomatoes","tinned tomatoes"], p:0.9, c:3.5, f:0.2, fib:1.2 },
+    { keys: ["passata","tomato passata","tomato puree","tomato sauce"], p:1.4, c:4.5, f:0.3, fib:1.5 },
     { keys: ["onion","red onion","white onion"], p:1.2, c:7.5, f:0.2, fib:1.7 },
+    { keys: ["garlic"], p:6.4, c:28, f:0.5, fib:2.1 },
+    { keys: ["ginger"], p:1.8, c:15.8, f:0.8, fib:2 },
     { keys: ["mushrooms","chestnut mushrooms","button mushrooms"], p:2.5, c:0.5, f:0.4, fib:1.5 },
     { keys: ["bell pepper","red pepper","green pepper","yellow pepper","peppers"], p:0.9, c:4.8, f:0.3, fib:1.8 },
     { keys: ["carrots","carrot"], p:0.6, c:7.5, f:0.3, fib:2.6 },
     { keys: ["peas","garden peas","frozen peas"], p:5.5, c:10, f:0.7, fib:5 },
+    { keys: ["sweetcorn","corn"], p:3.3, c:17.5, f:1.3, fib:2.4 },
+    { keys: ["butternut squash","squash","pumpkin"], p:1.1, c:8.5, f:0.1, fib:2 },
+    { keys: ["beetroot"], p:1.7, c:7.6, f:0.1, fib:2.3 },
+    { keys: ["green beans","french beans","fine beans","runner beans"], p:1.9, c:4.2, f:0.2, fib:3 },
+    { keys: ["asparagus"], p:2.9, c:2, f:0.6, fib:1.7 },
+    { keys: ["leeks","leek"], p:1.6, c:6, f:0.3, fib:2.2 },
+    { keys: ["parsnips","parsnip"], p:1.5, c:14, f:0.7, fib:4.6 },
     { keys: ["chia seeds","flaxseed","flaxseeds","linseed"], p:18, c:8, f:32, fib:34 },
     { keys: ["walnuts","almonds","cashews","mixed nuts"], p:18, c:12, f:54, fib:7 },
     { keys: ["vegan protein powder","pea protein","soy protein isolate","protein powder"], p:76, c:6, f:5.5, fib:3 },
-    { keys: ["dark chocolate","vegan dark chocolate"], p:7.8, c:34, f:42, fib:10.5 }
+    { keys: ["dark chocolate","vegan dark chocolate"], p:7.8, c:34, f:42, fib:10.5 },
+    { keys: ["maple syrup","agave syrup","golden syrup"], p:0, c:67, f:0, fib:0 },
+    { keys: ["soy sauce","tamari"], p:8, c:5, f:0.1, fib:0.8 }
   ];
 
-  function normFood(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim(); }
+  function normFood(s) {
+    return String(s || "").toLowerCase()
+      .replace(/\b(fusilli|penne|spaghetti|macaroni|rigatoni|farfalle|tagliatelle|linguine|conchiglie|orzo)\b/g, "pasta")
+      .replace(/\bwhole\s*wheat\b/g, "wholewheat")
+      .replace(/\bwhole\s*meal\b/g, "wholemeal")
+      .replace(/[^a-z0-9\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
   function matchStaple(q) {
     var staples = getStaples();
     for (var i = 0; i < staples.length; i++) {
@@ -527,6 +571,7 @@
   }
   function matchUkDb(q) {
     var wantsDry = q.indexOf("dried") !== -1 || q.indexOf("raw") !== -1 || q.indexOf("uncooked") !== -1;
+    var qTokens = q.split(" ").filter(Boolean);
     var best = null, bestScore = 0;
     for (var i = 0; i < UK_DB.length; i++) {
       var row = UK_DB[i];
@@ -534,8 +579,10 @@
         var k = row.keys[j], keyIsDry = k.indexOf("dried") !== -1 || k.indexOf("raw") !== -1;
         if (keyIsDry && !wantsDry) continue;
         if (q === k) return { p100: row.p, c100: row.c, f100: row.f, fib100: row.fib, source: "UK DB" };
-        if (q.indexOf(k) !== -1 || k.indexOf(q) !== -1) {
-          var score = k.length + (keyIsDry === wantsDry ? 5 : 0);
+        var kTokens = k.split(" ");
+        var allTokensInQ = kTokens.every(function(tok) { return qTokens.indexOf(tok) !== -1; });
+        if (q.indexOf(k) !== -1 || k.indexOf(q) !== -1 || allTokensInQ) {
+          var score = k.length + (allTokensInQ ? 4 : 0) + (keyIsDry === wantsDry ? 6 : 0);
           if (score > bestScore) { bestScore = score; best = row; }
         }
       }
@@ -543,7 +590,7 @@
     return best ? { p100: best.p, c100: best.c, f100: best.f, fib100: best.fib, source: "UK DB" } : null;
   }
   function parseLocalTextExact(note) {
-    var parts = String(note || "").split(/[,+;&\n]|\b(?:and|with)\b/i).map(function(s) { return s.trim(); }).filter(Boolean);
+    var parts = String(note || "").split(/[+;&\n]|\b(?:and|with)\b|,(?=\s*\d)/i).map(function(s) { return s.trim(); }).filter(Boolean);
     if (!parts.length) return { items: [], allMatched: false };
     var items = [], allMatched = true;
     for (var i = 0; i < parts.length; i++) {
@@ -555,15 +602,16 @@
       var hit = matchStaple(normFood(fname)) || matchUkDb(normFood(fname));
       if (hit && g > 0) {
         var p = round1((hit.p100 * g) / 100), c = round1((hit.c100 * g) / 100), f = round1((hit.f100 * g) / 100), fib = round1((hit.fib100 * g) / 100);
-        items.push({ name: fname.charAt(0).toUpperCase() + fname.slice(1), grams: g, protein: p, carbs: c, fat: f, fiber: fib, calories: Math.round(4 * p + 4 * c + 9 * f), baseP: hit.p100 / 100, baseC: hit.c100 / 100, baseF: hit.f100 / 100, baseFib: hit.fib100 / 100, source: hit.source });
+        var cal = Math.round(4 * p + 4 * c + 9 * f);
+        items.push({ name: fname.charAt(0).toUpperCase() + fname.slice(1), grams: g, protein: p, carbs: c, fat: f, fiber: fib, calories: cal, baseP: hit.p100 / 100, baseC: hit.c100 / 100, baseF: hit.f100 / 100, baseFib: hit.fib100 / 100, baseKcal: cal / g, source: hit.source });
       } else { allMatched = false; }
     }
     return { items: items, allMatched: allMatched && items.length > 0 };
   }
-  async function lookupOff(q) {
-    var ctrl = new AbortController(), timer = setTimeout(function() { ctrl.abort(); }, 6000);
+  async function queryOffHost(host, term) {
+    var ctrl = new AbortController(), timer = setTimeout(function() { ctrl.abort(); }, 10000);
     try {
-      var res = await fetch("https://world.openfoodfacts.org/cgi/search.pl?search_terms=" + encodeURIComponent(q) + "&search_simple=1&action=process&json=1&page_size=5&fields=product_name,nutriments", { signal: ctrl.signal });
+      var res = await fetch("https://" + host + "/cgi/search.pl?search_terms=" + encodeURIComponent(term) + "&search_simple=1&action=process&json=1&page_size=6&fields=product_name,nutriments", { signal: ctrl.signal });
       clearTimeout(timer);
       if (!res.ok) return null;
       var data = await res.json(), list = (data && data.products) || [];
@@ -571,10 +619,20 @@
         var nu = list[i] && list[i].nutriments;
         if (!nu) continue;
         var p100 = Number(nu.proteins_100g), c100 = Number(nu.carbohydrates_100g), f100 = Number(nu.fat_100g), fib100 = Number(nu.fiber_100g) || 0;
-        if (!isNaN(p100) && !isNaN(c100) && !isNaN(f100) && (p100 + c100 + f100 > 0)) return { p100: p100, c100: c100, f100: f100, fib100: fib100, source: "OFF" };
+        var kcal100 = Number(nu["energy-kcal_100g"]);
+        if (!isNaN(p100) && !isNaN(c100) && !isNaN(f100) && (p100 + c100 + f100 > 0)) {
+          return { p100: p100, c100: c100, f100: f100, fib100: fib100, kcal100: (!isNaN(kcal100) && kcal100 > 0) ? kcal100 : (4 * p100 + 4 * c100 + 9 * f100), source: "OFF" };
+        }
       }
       return null;
     } catch (e) { clearTimeout(timer); return null; }
+  }
+  async function lookupOff(q) {
+    var cleanBase = q.replace(/\b(dried|cooked|raw|uncooked|boiled|roasted|grilled|fried|steamed|baked|sliced|chopped|tinned|canned)\b/g, " ").replace(/\s+/g, " ").trim();
+    var hit = await queryOffHost("uk.openfoodfacts.org", q);
+    if (!hit && cleanBase && cleanBase !== q) hit = await queryOffHost("uk.openfoodfacts.org", cleanBase);
+    if (!hit) hit = await queryOffHost("world.openfoodfacts.org", cleanBase || q);
+    return hit;
   }
   async function resolveIngredientMacros(rawItem) {
     var name = String(rawItem.name || "Ingredient").trim(), g = Math.max(1, Math.round(+rawItem.grams || 0)), q = normFood(name);
@@ -582,7 +640,8 @@
     if (!hit && q.length >= 3) hit = await lookupOff(q);
     if (!hit) hit = { p100: (round1(rawItem.protein) / g) * 100, c100: (round1(rawItem.carbs) / g) * 100, f100: (round1(rawItem.fat) / g) * 100, fib100: (round1(rawItem.fiber) / g) * 100, source: "AI" };
     var p = round1((hit.p100 * g) / 100), c = round1((hit.c100 * g) / 100), f = round1((hit.f100 * g) / 100), fib = round1((hit.fib100 * g) / 100);
-    return { name: name, grams: g, protein: p, carbs: c, fat: f, fiber: fib, calories: Math.round(4 * p + 4 * c + 9 * f), baseP: hit.p100 / 100, baseC: hit.c100 / 100, baseF: hit.f100 / 100, baseFib: hit.fib100 / 100, source: hit.source };
+    var cal = hit.kcal100 ? Math.round((hit.kcal100 * g) / 100) : Math.round(4 * p + 4 * c + 9 * f);
+    return { name: name, grams: g, protein: p, carbs: c, fat: f, fiber: fib, calories: cal, baseP: hit.p100 / 100, baseC: hit.c100 / 100, baseF: hit.f100 / 100, baseFib: hit.fib100 / 100, baseKcal: cal / g, source: hit.source };
   }
 
   function handleImageSelect(file) {
@@ -646,8 +705,8 @@
       var rawList = Array.isArray(parsed.ingredients) ? parsed.ingredients : [], ings = [];
       if (logMode === "label") {
         ings = rawList.map(function(x) {
-          var g = Math.max(1, Math.round(+x.grams || 0)), p = round1(x.protein), c = round1(x.carbs), f = round1(x.fat), fib = round1(x.fiber), cal = Math.round(4 * p + 4 * c + 9 * f);
-          return { name: x.name || "Product", grams: g, protein: p, carbs: c, fat: f, fiber: fib, calories: cal > 0 ? cal : Math.round(+x.calories || 0), baseP: p / g, baseC: c / g, baseF: f / g, baseFib: fib / g, source: "Label" };
+          var g = Math.max(1, Math.round(+x.grams || 0)), p = round1(x.protein), c = round1(x.carbs), f = round1(x.fat), fib = round1(x.fiber), cal = Math.round(+x.calories || 0) || Math.round(4 * p + 4 * c + 9 * f);
+          return { name: x.name || "Product", grams: g, protein: p, carbs: c, fat: f, fiber: fib, calories: cal, baseP: p / g, baseC: c / g, baseF: f / g, baseFib: fib / g, baseKcal: cal / g, source: "Label" };
         });
       } else {
         setStatus("Looking up macros in UK DB / Open Food Facts...", false, false);
@@ -713,15 +772,30 @@
     document.getElementById("revFib").value = round1(ings.reduce(function(s, x) { return s + x.fiber; }, 0));
     document.getElementById("revIngredients").innerHTML = ings.length ? ings.map(function(i, idx) {
       var src = i.source || "DB", cls = src === "AI" ? "src-badge ai" : (src === "OFF" ? "src-badge off" : "src-badge");
-      return '<div class="ing-row"><div style="flex:1;min-width:0;"><div style="font-weight:600;">' + esc(i.name) + '<span class="' + cls + '">' + esc(src) + '</span></div><div class="ing-sub">P ' + i.protein + 'g · C ' + i.carbs + 'g · F ' + i.fat + 'g · ' + i.calories + ' kcal</div></div><input type="number" class="gram-input" value="' + i.grams + '" data-gram-idx="' + idx + '" /><span style="font-size:.75rem;color:var(--muted);">g</span><button type="button" class="mini-btn" style="color:var(--danger);padding:4px 8px;" data-del-idx="' + idx + '">X</button></div>';
+      return '<div class="ing-row"><div class="ing-top"><div style="font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;">' + esc(i.name) + '<span class="' + cls + '">' + esc(src) + '</span></div><button type="button" class="mini-btn" style="color:var(--danger);padding:3px 8px;" data-del-idx="' + idx + '">X</button></div>' +
+        '<div class="ing-bot"><div class="ing-sub">P ' + i.protein + 'g · C ' + i.carbs + 'g · F ' + i.fat + 'g · Fib ' + i.fiber + 'g</div>' +
+        '<div class="ing-controls"><input type="number" class="gram-input" value="' + i.grams + '" data-gram-idx="' + idx + '" /><span style="font-size:.74rem;color:var(--muted);">g</span>' +
+        '<input type="number" class="gram-input" value="' + Math.round(i.calories) + '" data-kcal-idx="' + idx + '" /><span style="font-size:.74rem;color:var(--muted);">kcal</span></div></div></div>';
     }).join("") : '<div class="ing-sub">No ingredients listed.</div>';
     document.getElementById("reviewSection").style.display = "block";
   }
-  function handleIngGramChange(e) {
-    var inp = e.target.closest("[data-gram-idx]"); if (!inp) return;
-    var ing = draftAnalysis && draftAnalysis.ingredients && draftAnalysis.ingredients[+inp.getAttribute("data-gram-idx")], g = Math.max(0, Math.round(+inp.value || 0)); if (!ing) return;
-    ing.grams = g; ing.protein = round1((ing.baseP || 0) * g); ing.carbs = round1((ing.baseC || 0) * g); ing.fat = round1((ing.baseF || 0) * g); ing.fiber = round1((ing.baseFib || 0) * g);
-    ing.calories = Math.round(4 * ing.protein + 4 * ing.carbs + 9 * ing.fat); recalcFromIngredients(false);
+  function handleIngChange(e) {
+    var gInp = e.target.closest("[data-gram-idx]");
+    if (gInp) {
+      var ing = draftAnalysis && draftAnalysis.ingredients && draftAnalysis.ingredients[+gInp.getAttribute("data-gram-idx")], g = Math.max(0, Math.round(+gInp.value || 0)); if (!ing) return;
+      ing.grams = g; ing.protein = round1((ing.baseP || 0) * g); ing.carbs = round1((ing.baseC || 0) * g); ing.fat = round1((ing.baseF || 0) * g); ing.fiber = round1((ing.baseFib || 0) * g);
+      ing.calories = ing.baseKcal != null ? Math.round(ing.baseKcal * g) : Math.round(4 * ing.protein + 4 * ing.carbs + 9 * ing.fat);
+      recalcFromIngredients(false);
+      return;
+    }
+    var kInp = e.target.closest("[data-kcal-idx]");
+    if (kInp) {
+      var ingK = draftAnalysis && draftAnalysis.ingredients && draftAnalysis.ingredients[+kInp.getAttribute("data-kcal-idx")], kcal = Math.max(0, Math.round(+kInp.value || 0)); if (!ingK) return;
+      ingK.calories = kcal;
+      ingK.baseKcal = kcal / Math.max(1, ingK.grams || 1);
+      ingK.source = "Edited";
+      recalcFromIngredients(false);
+    }
   }
   function handleIngDelClick(e) {
     var btn = e.target.closest("[data-del-idx]"); if (!btn || !draftAnalysis || !draftAnalysis.ingredients) return;
@@ -731,9 +805,11 @@
   function addCustomIngredient() {
     var name = document.getElementById("newIngName").value.trim(), g = Math.max(1, Math.round(+document.getElementById("newIngGrams").value || 0)); if (!name) return;
     var p = round1(document.getElementById("newIngP").value), c = round1(document.getElementById("newIngC").value), f = round1(document.getElementById("newIngF").value), fib = round1(document.getElementById("newIngFib").value);
+    var calInput = parseFloat(document.getElementById("newIngKcal").value);
+    var cal = !isNaN(calInput) && calInput >= 0 ? Math.round(calInput) : Math.round(4 * p + 4 * c + 9 * f);
     if (!draftAnalysis) draftAnalysis = { name: name, note: "", ingredients: [] };
-    draftAnalysis.ingredients.push({ name: name, grams: g, protein: p, carbs: c, fat: f, fiber: fib, calories: Math.round(4 * p + 4 * c + 9 * f), baseP: p / g, baseC: c / g, baseF: f / g, baseFib: fib / g, source: "Manual" });
-    ["newIngName", "newIngGrams", "newIngP", "newIngC", "newIngF", "newIngFib"].forEach(function(id) { document.getElementById(id).value = ""; });
+    draftAnalysis.ingredients.push({ name: name, grams: g, protein: p, carbs: c, fat: f, fiber: fib, calories: cal, baseP: p / g, baseC: c / g, baseF: f / g, baseFib: fib / g, baseKcal: cal / g, source: "Manual" });
+    ["newIngName", "newIngGrams", "newIngKcal", "newIngP", "newIngC", "newIngF", "newIngFib"].forEach(function(id) { document.getElementById(id).value = ""; });
     document.getElementById("addIngForm").style.display = "none"; recalcFromIngredients(false);
   }
   function readEditedReview() {
@@ -810,7 +886,7 @@
     document.getElementById("detNote").textContent = entry.note || "";
     var imgEl = document.getElementById("detPhoto"), photo = entry.photoId ? await getPhoto(entry.photoId) : null;
     if (photo) { imgEl.src = photo; imgEl.style.display = "block"; } else { imgEl.style.display = "none"; }
-    document.getElementById("detIngredients").innerHTML = (entry.ingredients || []).length ? entry.ingredients.map(function(i) { return '<div class="ing-row"><div><div style="font-weight:600;">' + esc(i.name) + '</div><div class="ing-sub">' + Math.round(i.grams || 0) + 'g · P ' + round1(i.protein) + 'g · C ' + round1(i.carbs) + 'g · F ' + round1(i.fat) + 'g</div></div><div style="font-weight:700;">' + Math.round(i.calories || 0) + ' kcal</div></div>'; }).join("") : '<div class="ing-sub">No ingredient breakdown saved.</div>';
+    document.getElementById("detIngredients").innerHTML = (entry.ingredients || []).length ? entry.ingredients.map(function(i) { return '<div class="ing-row"><div class="ing-top"><div style="font-weight:600;">' + esc(i.name) + '</div><div style="font-weight:700;">' + Math.round(i.calories || 0) + ' kcal</div></div><div class="ing-sub">' + Math.round(i.grams || 0) + 'g · P ' + round1(i.protein) + 'g · C ' + round1(i.carbs) + 'g · F ' + round1(i.fat) + 'g</div></div>'; }).join("") : '<div class="ing-sub">No ingredient breakdown saved.</div>';
     document.getElementById("detDeleteBtn").onclick = async function() { if (entry.photoId) await deletePhoto(entry.photoId); setEntries(getEntries().filter(function(e) { return e.id !== entry.id; })); closeModal("detailModal"); render(); };
     document.getElementById("detStapleBtn").onclick = function() { var s = getStaples(); s.unshift(Object.assign({}, entry, { id: "s_" + Date.now() })); setStaples(s); alert("Saved to Staples."); };
     document.getElementById("detLogAgainBtn").onclick = function() { var list = getEntries(); list.unshift(Object.assign({}, entry, { id: "m_" + Date.now(), date: dateKey(selectedDate), time: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) })); setEntries(list); closeModal("detailModal"); render(); };
