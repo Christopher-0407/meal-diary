@@ -42,7 +42,7 @@
     .section-head{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 8px;font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase}
     .slot-header{display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;color:var(--muted);margin:12px 2px 6px;text-transform:uppercase}
     .meal-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:11px;margin-bottom:8px;display:flex;gap:11px;align-items:center;cursor:pointer}
-    .meal-thumb{width:54px;height:54px;border-radius:11px;object-fit:cover;background:var(--surface-2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+    .meal-thumb{width:54px;height:54px;border-radius:11px;object-fit:cover;background:var(--surface-2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;color:var(--muted)}
     .meal-info{flex:1;min-width:0}
     .meal-top{display:flex;justify-content:space-between;gap:8px}
     .meal-name{font-weight:700;font-size:.94rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -77,6 +77,9 @@
     .ing-row{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--border);font-size:.84rem}
     .ing-row:last-child{border-bottom:none}
     .ing-sub{font-size:.73rem;color:var(--muted)}
+    .src-badge{display:inline-block;font-size:.65rem;font-weight:700;padding:1px 6px;border-radius:999px;margin-left:5px;vertical-align:middle;background:var(--accent-dim);color:var(--accent)}
+    .src-badge.ai{background:rgba(249,199,79,.16);color:var(--carbs)}
+    .src-badge.usda,.src-badge.off{background:rgba(76,201,240,.16);color:var(--protein)}
     .gram-input{width:64px!important;padding:5px 6px!important;font-size:.82rem!important;text-align:right;border-radius:8px!important;background:var(--surface)!important}
     .edit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
     .edit-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
@@ -110,6 +113,301 @@
       <div style="font-weight:700;margin-bottom:4px;">Connect your OpenRouter API Key</div>
       <div style="font-size:.84rem;color:var(--muted);margin-bottom:10px;">Paste your OpenRouter key (sk-or-v1-...) once in Settings.</div>
       <button type="button" class="btn btn-primary" style="width:100%;" onclick="openModal('settingsModal')">Open Settings</button>
+    </div>
+
+    <div class="card">
+      <div class="cal-hero">
+        <div>
+          <div class="cal-big"><span id="totCal">0</span> <span style="font-size:.95rem;color:var(--muted);">kcal</span></div>
+          <div class="cal-sub" id="calRemaining">0 kcal remaining</div>
+        </div>
+        <div class="ring-wrap">
+          <svg viewBox="0 0 76 76">
+            <circle cx="38" cy="38" r="31" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="7" />
+            <circle id="calRing" cx="38" cy="38" r="31" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-dasharray="194.8" stroke-dashoffset="194.8" />
+          </svg>
+          <div class="ring-pct" id="calPct">0%</div>
+        </div>
+      </div>
+      <div class="macro-grid">
+        <div class="macro-pill"><div class="macro-name">Protein</div><div class="macro-val" id="totP">0g</div><div class="macro-goal" id="goalP">/ 130g</div><div class="bar-bg"><div class="bar-fill" id="barP" style="background:var(--protein);width:0%"></div></div></div>
+        <div class="macro-pill"><div class="macro-name">Carbs</div><div class="macro-val" id="totC">0g</div><div class="macro-goal" id="goalC">/ 240g</div><div class="bar-bg"><div class="bar-fill" id="barC" style="background:var(--carbs);width:0%"></div></div></div>
+        <div class="macro-pill"><div class="macro-name">Fat</div><div class="macro-val" id="totF">0g</div><div class="macro-goal" id="goalF">/ 65g</div><div class="bar-bg"><div class="bar-fill" id="barF" style="background:var(--fat);width:0%"></div></div></div>
+        <div class="macro-pill"><div class="macro-name">Fibre</div><div class="macro-val" id="totFib">0g</div><div class="macro-goal" id="goalFib">/ 35g</div><div class="bar-bg"><div class="bar-fill" id="barFib" style="background:var(--fibre);width:0%"></div></div></div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <span id="mealCountLabel">Meals (0)</span>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="mini-btn" id="copyYesterdayBtn" style="display:none;" onclick="copyYesterdayMeals()">Copy Yesterday</button>
+        <button type="button" class="mini-btn" onclick="openLogModal('label')">Scan Label</button>
+      </div>
+    </div>
+    <div id="mealList"></div>
+  </div>
+
+  <div id="viewTrends" style="display:none;">
+    <div class="card">
+      <div class="tracker-row">
+        <div style="font-weight:800;font-size:1rem;">Nutrition Trends</div>
+        <div class="mode-switch" style="margin:0;width:150px;">
+          <button type="button" class="mode-btn active" id="trBtn7" onclick="setTrendDays(7)">7 Days</button>
+          <button type="button" class="mode-btn" id="trBtn30" onclick="setTrendDays(30)">30 Days</button>
+        </div>
+      </div>
+      <div class="stat-grid" id="trendSummaryGrid"></div>
+      <div style="font-size:.78rem;color:var(--muted);margin-top:12px;">Daily Kilocalories (dashed line = daily target)</div>
+      <div class="chart-box" id="calChartBox"></div>
+    </div>
+    <div class="card">
+      <div class="tracker-row">
+        <div style="font-weight:800;font-size:1rem;">Body Weight Trend</div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span style="font-size:.78rem;color:var(--muted);" id="weightDateLbl">Today:</span>
+          <input type="number" step="0.1" id="dailyWeightInput" placeholder="kg" class="gram-input" style="width:72px!important;" onchange="saveDailyWeight()" />
+        </div>
+      </div>
+      <div style="font-size:.78rem;color:var(--muted);margin-top:4px;" id="weightTrendSubtitle">Enter your weight above to track your trend.</div>
+      <div class="chart-box" id="weightChartBox"></div>
+    </div>
+  </div>
+
+  <div id="viewStaples" style="display:none;">
+    <div class="card" style="padding:12px 14px;">
+      <div class="tracker-row">
+        <div>
+          <div style="font-weight:800;font-size:1rem;">Saved Vegan Staples</div>
+          <div style="font-size:.78rem;color:var(--muted);">One-tap logging with locked label macros.</div>
+        </div>
+        <button type="button" class="btn btn-primary" style="padding:8px 13px;font-size:.82rem;" onclick="openLogModal('label')">+ Scan Label</button>
+      </div>
+    </div>
+    <div id="staplesList"></div>
+  </div>
+</main>
+
+<nav class="bottom-nav">
+  <button type="button" class="nav-tab active" id="tabToday" onclick="switchTab('today')">Today</button>
+  <button type="button" class="nav-log-btn" onclick="openLogModal('meal')">+ Log Meal</button>
+  <button type="button" class="nav-tab" id="tabTrends" onclick="switchTab('trends')">Trends</button>
+  <button type="button" class="nav-tab" id="tabStaples" onclick="switchTab('staples')">Staples</button>
+</nav>
+
+<div class="backdrop" id="logModal">
+  <div class="sheet">
+    <div class="sheet-head"><div class="sheet-title" id="logModalTitle">Log Meal</div><button type="button" class="icon-btn" onclick="closeModal('logModal')">✕</button></div>
+    <div class="mode-switch">
+      <button type="button" class="mode-btn active" id="modeMealBtn" onclick="setLogMode('meal')">Meal Photo / Text</button>
+      <button type="button" class="mode-btn" id="modeLabelBtn" onclick="setLogMode('label')">Nutrition Label</button>
+    </div>
+    <div class="photo-box" onclick="document.getElementById('galleryInput').click()">
+      <img id="photoPreview" class="photo-preview" alt="" />
+      <div id="photoPlaceholder">
+        <div style="font-weight:600;font-size:.88rem;" id="photoPromptTitle">Add a meal photo (optional)</div>
+        <div style="font-size:.75rem;color:var(--muted);" id="photoPromptSub">Or describe your meal below</div>
+      </div>
+    </div>
+    <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" />
+    <input type="file" id="galleryInput" accept="image/*" style="display:none" />
+    <div class="photo-actions">
+      <button type="button" class="btn btn-secondary" onclick="document.getElementById('cameraInput').click()">Take Photo</button>
+      <button type="button" class="btn btn-secondary" onclick="document.getElementById('galleryInput').click()">Choose Photo</button>
+      <button type="button" class="btn btn-secondary" id="clearPhotoBtn" style="display:none;flex:.6;" onclick="clearSelectedPhoto()">Clear</button>
+    </div>
+    <div id="labelPortionWrap" style="display:none;">
+      <label for="labelGramsInput">Portion weight you ate (grams) - leave blank for 1 serving / 100g</label>
+      <input type="number" id="labelGramsInput" placeholder="e.g. 75" />
+    </div>
+    <label for="mealNoteInput" id="noteLabel">Meal description / weights / cooking oils</label>
+    <textarea id="mealNoteInput" placeholder="e.g. 55g dried pasta, 115g seitan, 1 tsp rapeseed oil"></textarea>
+    <button type="button" class="btn btn-primary" id="analyzeBtn" style="width:100%;margin-top:12px;" onclick="runAnalysis()">Analyse Meal</button>
+    <div id="analyzeStatus" class="status-msg"></div>
+
+    <div id="reviewSection" style="display:none;margin-top:14px;border-top:1px solid var(--border);padding-top:12px;">
+      <div class="edit-grid">
+        <div><label for="revName">Meal Name</label><input type="text" id="revName" /></div>
+        <div>
+          <label for="revSlot">Meal Slot</label>
+          <select id="revSlot"><option value="Breakfast">Breakfast</option><option value="Lunch">Lunch</option><option value="Dinner">Dinner</option><option value="Snacks">Snacks</option></select>
+        </div>
+      </div>
+      <div class="edit-grid-3">
+        <div><label for="revCal">Kilocalories</label><input type="number" id="revCal" /></div>
+        <div><label for="revP">Protein (g)</label><input type="number" step="0.1" id="revP" /></div>
+        <div><label for="revC">Carbs (g)</label><input type="number" step="0.1" id="revC" /></div>
+        <div><label for="revF">Fat (g)</label><input type="number" step="0.1" id="revF" /></div>
+        <div><label for="revFib">Fibre (g)</label><input type="number" step="0.1" id="revFib" /></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+        <label style="margin:0;">Ingredients (edit grams to scale or X to remove)</label>
+        <button type="button" class="mini-btn" onclick="toggleAddIngForm()">+ Add Item</button>
+      </div>
+      <div id="addIngForm" style="display:none;background:var(--surface-2);padding:10px;border-radius:12px;margin-top:6px;">
+        <div class="edit-grid">
+          <input type="text" id="newIngName" placeholder="Ingredient name" />
+          <input type="number" id="newIngGrams" placeholder="Grams (g)" />
+          <input type="number" step="0.1" id="newIngP" placeholder="Protein (g)" />
+          <input type="number" step="0.1" id="newIngC" placeholder="Carbs (g)" />
+          <input type="number" step="0.1" id="newIngF" placeholder="Fat (g)" />
+          <input type="number" step="0.1" id="newIngFib" placeholder="Fibre (g)" />
+        </div>
+        <button type="button" class="btn btn-primary" style="width:100%;margin-top:8px;padding:8px;font-size:.84rem;" onclick="addCustomIngredient()">Add to Breakdown</button>
+      </div>
+      <div class="ing-list" id="revIngredients"></div>
+      <label for="refineInput">Quick AI correction (optional)</label>
+      <div style="display:flex;gap:6px;">
+        <input type="text" id="refineInput" placeholder="e.g. only 1 tsp oil used, or no oil" />
+        <button type="button" class="btn btn-secondary" id="refineBtn" style="border-radius:12px;padding:9px style="display:none;border-color:var(--accent);">
+      <div style="font-weight:700;margin-bottom:4px;">Connect your OpenRouter API Key</div>
+      <div style="font-size:.84rem;color:var(--muted);margin-bottom:10px;">Paste your OpenRouter key (sk-or-v1-...) once in Settings.</div>
+      <button type="button" class="btn btn-primary" style="width:100%;" onclick="openModal('settingsModal')">Open Settings</button>
+    </div>
+
+    <div class="card">
+      <div class="cal-hero">
+        <div>
+          <div class="cal-big"><span id="totCal">0</span> <span style="font-size:.95rem;color:var(--muted);">kcal</span></div>
+          <div class="cal-sub" id="calRemaining">0 kcal remaining</div>
+        </div>
+        <div class="ring-wrap">
+          <svg viewBox="0 0 76 76">
+            <circle cx="38" cy="38" r="31" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="7" />
+            <circle id="calRing" cx="38" cy="38" r="31" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-dasharray="194.8" stroke-dashoffset="194.8" />
+          </svg>
+          <div class="ring-pct" id="calPct">0%</div>
+        </div>
+      </div>
+      <div class="macro-grid">
+        <div class="macro-pill"><div class="macro-name">Protein</div><div class="macro-val" id="totP">0g</div><div class="macro-goal" id="goalP">/ 130g</div><div class="bar-bg"><div class="bar-fill" id="barP" style="background:var(--protein);width:0%"></div></div></div>
+        <div class="macro-pill"><div class="macro-name">Carbs</div><div class="macro-val" id="totC">0g</div><div class="macro-goal" id="goalC">/ 240g</div><div class="bar-bg"><div class="bar-fill" id="barC" style="background:var(--carbs);width:0%"></div></div></div>
+        <div class="macro-pill"><div class="macro-name">Fat</div><div class="macro-val" id="totF">0g</div><div class="macro-goal" id="goalF">/ 65g</div><div class="bar-bg"><div class="bar-fill" id="barF" style="background:var(--fat);width:0%"></div></div></div>
+        <div class="macro-pill"><div class="macro-name">Fibre</div><div class="macro-val" id="totFib">0g</div><div class="macro-goal" id="goalFib">/ 35g</div><div class="bar-bg"><div class="bar-fill" id="barFib" style="background:var(--fibre);width:0%"></div></div></div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <span id="mealCountLabel">Meals (0)</span>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="mini-btn" id="copyYesterdayBtn" style="display:none;" onclick="copyYesterdayMeals()">Copy Yesterday</button>
+        <button type="button" class="mini-btn" onclick="openLogModal('label')">Scan Label</button>
+      </div>
+    </div>
+    <div id="mealList"></div>
+  </div>
+
+  <div id="viewTrends" style="display:none;">
+    <div class="card">
+      <div class="tracker-row">
+        <div style="font-weight:800;font-size:1rem;">Nutrition Trends</div>
+        <div class="mode-switch" style="margin:0;width:150px;">
+          <button type="button" class="mode-btn active" id="trBtn7" onclick="setTrendDays(7)">7 Days</button>
+          <button type="button" class="mode-btn" id="trBtn30" onclick="setTrendDays(30)">30 Days</button>
+        </div>
+      </div>
+      <div class="stat-grid" id="trendSummaryGrid"></div>
+      <div style="font-size:.78rem;color:var(--muted);margin-top:12px;">Daily Kilocalories (dashed line = daily target)</div>
+      <div class="chart-box" id="calChartBox"></div>
+    </div>
+    <div class="card">
+      <div class="tracker-row">
+        <div style="font-weight:800;font-size:1rem;">Body Weight Trend</div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span style="font-size:.78rem;color:var(--muted);" id="weightDateLbl">Today:</span>
+          <input type="number" step="0.1" id="dailyWeightInput" placeholder="kg" class="gram-input" style="width:72px!important;" onchange="saveDailyWeight()" />
+        </div>
+      </div>
+      <div style="font-size:.78rem;color:var(--muted);margin-top:4px;" id="weightTrendSubtitle">Enter your weight above to track your trend.</div>
+      <div class="chart-box" id="weightChartBox"></div>
+    </div>
+  </div>
+
+  <div id="viewStaples" style="display:none;">
+    <div class="card" style="padding:12px 14px;">
+      <div class="tracker-row">
+        <div>
+          <div style="font-weight:800;font-size:1rem;">Saved Vegan Staples</div>
+          <div style="font-size:.78rem;color:var(--muted);">One-tap logging with locked label macros.</div>
+        </div>
+        <button type="button" class="btn btn-primary" style="padding:8px 13px;font-size:.82rem;" onclick="openLogModal('label')">+ Scan Label</button>
+      </div>
+    </div>
+    <div id="staplesList"></div>
+  </div>
+</main>
+
+<nav class="bottom-nav">
+  <button type="button" class="nav-tab active" id="tabToday" onclick="switchTab('today')">Today</button>
+  <button type="button" class="nav-log-btn" onclick="openLogModal('meal')">+ Log Meal</button>
+  <button type="button" class="nav-tab" id="tabTrends" onclick="switchTab('trends')">Trends</button>
+  <button type="button" class="nav-tab" id="tabStaples" onclick="switchTab('staples')">Staples</button>
+</nav>
+
+<div class="backdrop" id="logModal">
+  <div class="sheet">
+    <div class="sheet-head"><div class="sheet-title" id="logModalTitle">Log Meal</div><button type="button" class="icon-btn" onclick="closeModal('logModal')">✕</button></div>
+    <div class="mode-switch">
+      <button type="button" class="mode-btn active" id="modeMealBtn" onclick="setLogMode('meal')">Meal Photo / Text</button>
+      <button type="button" class="mode-btn" id="modeLabelBtn" onclick="setLogMode('label')">Nutrition Label</button>
+    </div>
+    <div class="photo-box" onclick="document.getElementById('galleryInput').click()">
+      <img id="photoPreview" class="photo-preview" alt="" />
+      <div id="photoPlaceholder">
+        <div style="font-weight:600;font-size:.88rem;" id="photoPromptTitle">Add a meal photo (optional)</div>
+        <div style="font-size:.75rem;color:var(--muted);" id="photoPromptSub">Or describe your meal below</div>
+      </div>
+    </div>
+    <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" />
+    <input type="file" id="galleryInput" accept="image/*" style="display:none" />
+    <div class="photo-actions">
+      <button type="button" class="btn btn-secondary" onclick="document.getElementById('cameraInput').click()">Take Photo</button>
+      <button type="button" class="btn btn-secondary" onclick="document.getElementById('galleryInput').click()">Choose Photo</button>
+      <button type="button" class="btn btn-secondary" id="clearPhotoBtn" style="display:none;flex:.6;" onclick="clearSelectedPhoto()">Clear</button>
+    </div>
+    <div id="labelPortionWrap" style="display:none;">
+      <label for="labelGramsInput">Portion weight you ate (grams) - leave blank for 1 serving / 100g</label>
+      <input type="number" id="labelGramsInput" placeholder="e.g. 75" />
+    </div>
+    <label for="mealNoteInput" id="noteLabel">Meal description / weights / cooking oils</label>
+    <textarea id="mealNoteInput" placeholder="e.g. 55g dried pasta, 115g seitan, 1 tsp rapeseed oil"></textarea>
+    <button type="button" class="btn btn-primary" id="analyzeBtn" style="width:100%;margin-top:12px;" onclick="runAnalysis()">Analyse Meal</button>
+    <div id="analyzeStatus" class="status-msg"></div>
+
+    <div id="reviewSection" style="display:none;margin-top:14px;border-top:1px solid var(--border);padding-top:12px;">
+      <div class="edit-grid">
+        <div><label for="revName">Meal Name</label><input type="text" id="revName" /></div>
+        <div>
+          <label for="revSlot">Meal Slot</label>
+          <select id="revSlot"><option value="Breakfast">Breakfast</option><option value="Lunch">Lunch</option><option value="Dinner">Dinner</option><option value="Snacks">Snacks</option></select>
+        </div>
+      </div>
+      <div class="edit-grid-3">
+        <div><label for="revCal">Kilocalories</label><input type="number" id="revCal" /></div>
+        <div><label for="revP">Protein (g)</label><input type="number" step="0.1" id="revP" /></div>
+        <div><label for="revC">Carbs (g)</label><input type="number" step="0.1" id="revC" /></div>
+        <div><label for="revF">Fat (g)</label><input type="number" step="0.1" id="revF" /></div>
+        <div><label for="revFib">Fibre (g)</label><input type="number" step="0.1" id="revFib" /></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+        <label style="margin:0;">Ingredients (edit grams to scale or X to remove)</label>
+        <button type="button" class="mini-btn" onclick="toggleAddIngForm()">+ Add Item</button>
+      </div>
+      <div id="addIngForm" style="display:none;background:var(--surface-2);padding:10px;border-radius:12px;margin-top:6px;">
+        <div class="edit-grid">
+          <input type="text" id="newIngName" placeholder="Ingredient name" />
+          <input type="number" id="newIngGrams" placeholder="Grams (g)" />
+          <input type="number" step="0.1" id="newIngP" placeholder="Protein (g)" />
+          <input type="number" step="0.1" id="newIngC" placeholder="Carbs (g)" />
+          <input type="number" step="0.1" id="newIngF" placeholder="Fat (g)" />
+          <input type="number" step="0.1" id="newIngFib" placeholder="Fibre (g)" />
+        </div>
+        <button type="button" class="btn btn-primary" style="width:100%;margin-top:8px;padding:8px;font-size:.84rem;" onclick="addCustomIngredient()">Add to Breakdown</button>
+      </div>
+      <div class="ing-list" id="revIngredients"></div>
+      <label for="refineInput">Quick AI correction (optional)</label>
+      <div style="display:flex;gap:6px;">
+        <input type="text" id="refineInput" placeholder="e.g. only 1 tsp oil used, or no oil" />
+        <button type="button" class="btn btn-secondary" id="refineBtn" style="border-radius:12px;padding:9px ')">Open Settings</button>
     </div>
 
     <div class="card">
