@@ -5,10 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0d110e" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>PlantLog · AI Meal Diary</title>
-  <link rel="manifest" id="manifest-placeholder" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <style>
     :root {
       --bg: #0d110e;
@@ -53,7 +51,7 @@
     .date-nav { display: flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 8px; }
     .icon-btn {
       background: transparent; border: none; color: var(--text); cursor: pointer;
-      width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 1rem;
+      width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 1.15rem;
     }
     .icon-btn:active { background: var(--surface-2); }
     .date-label { font-size: 0.86rem; font-weight: 600; min-width: 86px; text-align: center; cursor: pointer; }
@@ -104,7 +102,6 @@
     .meal-kcal { font-weight: 800; color: var(--accent); font-size: 0.95rem; flex-shrink: 0; }
     .meal-macros { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
     .meal-time { font-size: 0.74rem; color: var(--muted); margin-top: 3px; }
-
     .empty-state { text-align: center; padding: 34px 16px; color: var(--muted); font-size: 0.92rem; }
 
     .fab-bar {
@@ -122,7 +119,6 @@
     .btn-danger { background: rgba(255,107,107,0.14); color: var(--danger); border: 1px solid rgba(255,107,107,0.3); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    /* Modal / Sheet */
     .backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 40;
       display: none; align-items: flex-end; justify-content: center;
@@ -174,11 +170,11 @@
 <header>
   <div class="brand"><span class="brand-dot"></span>PlantLog</div>
   <div class="date-nav">
-    <button class="icon-btn" id="prevDayBtn" aria-label="Previous day">‹</button>
+    <button type="button" class="icon-btn" id="prevDayBtn" aria-label="Previous day">‹</button>
     <div class="date-label" id="dateLabel">Today</div>
-    <button class="icon-btn" id="nextDayBtn" aria-label="Next day">›</button>
+    <button type="button" class="icon-btn" id="nextDayBtn" aria-label="Next day">›</button>
   </div>
-  <button class="icon-btn" id="openSettingsBtn" aria-label="Settings">⚙</button>
+  <button type="button" class="icon-btn" id="openSettingsBtn" onclick="openModal('settingsModal')" aria-label="Settings">⚙</button>
 </header>
 
 <main>
@@ -187,7 +183,7 @@
     <div style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;">
       Add your free Google AI Studio key once to run full high-thinking meal analysis directly on your device.
     </div>
-    <button class="btn btn-primary" style="width:100%; max-width:none;" onclick="openModal('settingsModal')">Open Settings</button>
+    <button type="button" class="btn btn-primary" style="width:100%; max-width:none;" onclick="openModal('settingsModal')">Open Settings</button>
   </div>
 
   <div class="card">
@@ -242,8 +238,8 @@
 </main>
 
 <div class="fab-bar">
-  <button class="btn btn-secondary" onclick="openStaplesModal()">★ Staples</button>
-  <button class="btn btn-primary" onclick="openLogModal()">+ Log Meal</button>
+  <button type="button" class="btn btn-secondary" onclick="openStaplesModal()">★ Staples</button>
+  <button type="button" class="btn btn-primary" onclick="openLogModal()">+ Log Meal</button>
 </div>
 
 <!-- LOG MEAL MODAL -->
@@ -251,10 +247,10 @@
   <div class="sheet">
     <div class="sheet-head">
       <div class="sheet-title">Log Meal</div>
-      <button class="icon-btn" onclick="closeModal('logModal')">✕</button>
+      <button type="button" class="icon-btn" onclick="closeModal('logModal')">✕</button>
     </div>
 
-    <div class="photo-box" id="photoDropArea" onclick="document.getElementById('galleryInput').click()">
+    <div class="photo-box" onclick="document.getElementById('galleryInput').click()">
       <img id="photoPreview" class="photo-preview" alt="Meal preview" />
       <div id="photoPlaceholder">
         <div style="font-size:1.6rem; margin-bottom:4px;">📷</div>
@@ -274,45 +270,29 @@
     <textarea id="mealNoteInput" placeholder="e.g. 50g seitan with 20g hummus, or 'pan-fried in 1 tsp olive oil'"></textarea>
 
     <div style="display:flex; gap:8px; margin-top:14px;">
-      <button class="btn btn-primary" id="analyzeBtn" style="max-width:none;" onclick="runAnalysis()">Analyze with Gemini</button>
+      <button type="button" class="btn btn-primary" id="analyzeBtn" style="max-width:none;" onclick="runAnalysis()">Analyze with Gemini</button>
     </div>
 
     <div id="analyzeStatus" class="status-msg"></div>
 
-    <!-- Review section shown after analysis -->
     <div id="reviewSection" style="display:none; margin-top:16px; border-top:1px solid var(--border); padding-top:14px;">
       <label for="revName">Meal Name</label>
       <input type="text" id="revName" />
 
       <div class="edit-grid">
-        <div>
-          <label for="revCal">Calories (kcal)</label>
-          <input type="number" id="revCal" />
-        </div>
-        <div>
-          <label for="revP">Protein (g)</label>
-          <input type="number" step="0.1" id="revP" />
-        </div>
-        <div>
-          <label for="revC">Carbs (g)</label>
-          <input type="number" step="0.1" id="revC" />
-        </div>
-        <div>
-          <label for="revF">Fat (g)</label>
-          <input type="number" step="0.1" id="revF" />
-        </div>
-        <div>
-          <label for="revFib">Fiber (g)</label>
-          <input type="number" step="0.1" id="revFib" />
-        </div>
+        <div><label for="revCal">Calories (kcal)</label><input type="number" id="revCal" /></div>
+        <div><label for="revP">Protein (g)</label><input type="number" step="0.1" id="revP" /></div>
+        <div><label for="revC">Carbs (g)</label><input type="number" step="0.1" id="revC" /></div>
+        <div><label for="revF">Fat (g)</label><input type="number" step="0.1" id="revF" /></div>
+        <div><label for="revFib">Fiber (g)</label><input type="number" step="0.1" id="revFib" /></div>
       </div>
 
       <label>Ingredient Breakdown</label>
       <div class="ing-list" id="revIngredients"></div>
 
       <div style="display:flex; gap:8px; margin-top:16px;">
-        <button class="btn btn-secondary" style="flex:1;" onclick="saveCurrentAsStaple()">★ Save Staple</button>
-        <button class="btn btn-primary" style="flex:1.4; max-width:none;" onclick="saveAnalyzedMeal()">Save to Diary</button>
+        <button type="button" class="btn btn-secondary" style="flex:1;" onclick="saveCurrentAsStaple()">★ Save Staple</button>
+        <button type="button" class="btn btn-primary" style="flex:1.4; max-width:none;" onclick="saveAnalyzedMeal()">Save to Diary</button>
       </div>
     </div>
   </div>
@@ -323,7 +303,7 @@
   <div class="sheet">
     <div class="sheet-head">
       <div class="sheet-title" id="detTitle">Meal Details</div>
-      <button class="icon-btn" onclick="closeModal('detailModal')">✕</button>
+      <button type="button" class="icon-btn" onclick="closeModal('detailModal')">✕</button>
     </div>
     <img id="detPhoto" style="width:100%; max-height:260px; object-fit:cover; border-radius:16px; display:none; margin-bottom:12px;" />
     <div class="card" style="background:var(--surface-2); margin-bottom:12px;">
@@ -334,9 +314,9 @@
     <label>Ingredients</label>
     <div class="ing-list" id="detIngredients"></div>
     <div style="display:flex; gap:8px; margin-top:16px;">
-      <button class="btn btn-danger" style="flex:1;" id="detDeleteBtn">Delete</button>
-      <button class="btn btn-secondary" style="flex:1;" id="detStapleBtn">★ Save Staple</button>
-      <button class="btn btn-primary" style="flex:1; max-width:none;" id="detLogAgainBtn">Log Again</button>
+      <button type="button" class="btn btn-danger" style="flex:1;" id="detDeleteBtn">Delete</button>
+      <button type="button" class="btn btn-secondary" style="flex:1;" id="detStapleBtn">★ Save Staple</button>
+      <button type="button" class="btn btn-primary" style="flex:1; max-width:none;" id="detLogAgainBtn">Log Again</button>
     </div>
   </div>
 </div>
@@ -346,10 +326,10 @@
   <div class="sheet">
     <div class="sheet-head">
       <div class="sheet-title">Saved Vegan Staples</div>
-      <button class="icon-btn" onclick="closeModal('staplesModal')">✕</button>
+      <button type="button" class="icon-btn" onclick="closeModal('staplesModal')">✕</button>
     </div>
     <div style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">
-      Locked meals & ingredients log in one tap with exact, zero-variance macros.
+      Locked meals &amp; ingredients log in one tap with exact, zero-variance macros.
     </div>
     <div id="staplesList"></div>
   </div>
@@ -360,7 +340,7 @@
   <div class="sheet">
     <div class="sheet-head">
       <div class="sheet-title">Settings</div>
-      <button class="icon-btn" onclick="closeModal('settingsModal')">✕</button>
+      <button type="button" class="icon-btn" onclick="closeModal('settingsModal')">✕</button>
     </div>
 
     <label for="setApiKey">Google AI Studio API Key</label>
@@ -374,57 +354,28 @@
     </select>
 
     <div class="edit-grid">
-      <div>
-        <label for="setCal">Daily Calories (kcal)</label>
-        <input type="number" id="setCal" />
-      </div>
-      <div>
-        <label for="setP">Protein Goal (g)</label>
-        <input type="number" id="setP" />
-      </div>
-      <div>
-        <label for="setC">Carbs Goal (g)</label>
-        <input type="number" id="setC" />
-      </div>
-      <div>
-        <label for="setF">Fat Goal (g)</label>
-        <input type="number" id="setF" />
-      </div>
-      <div>
-        <label for="setFib">Fiber Goal (g)</label>
-        <input type="number" id="setFib" />
-      </div>
+      <div><label for="setCal">Daily Calories (kcal)</label><input type="number" id="setCal" /></div>
+      <div><label for="setP">Protein Goal (g)</label><input type="number" id="setP" /></div>
+      <div><label for="setC">Carbs Goal (g)</label><input type="number" id="setC" /></div>
+      <div><label for="setF">Fat Goal (g)</label><input type="number" id="setF" /></div>
+      <div><label for="setFib">Fiber Goal (g)</label><input type="number" id="setFib" /></div>
     </div>
 
-    <button class="btn btn-primary" style="width:100%; max-width:none; margin-top:16px;" onclick="saveSettings()">Save Settings</button>
+    <button type="button" class="btn btn-primary" style="width:100%; max-width:none; margin-top:16px;" onclick="saveSettings()">Save Settings</button>
 
     <div style="display:flex; gap:8px; margin-top:12px;">
-      <button class="btn btn-secondary" style="flex:1; font-size:0.84rem;" onclick="exportBackup()">Export JSON Backup</button>
-      <button class="btn btn-secondary" style="flex:1; font-size:0.84rem;" onclick="document.getElementById('importFile').click()">Import Backup</button>
+      <button type="button" class="btn btn-secondary" style="flex:1; font-size:0.84rem;" onclick="exportBackup()">Export JSON Backup</button>
+      <button type="button" class="btn btn-secondary" style="flex:1; font-size:0.84rem;" onclick="document.getElementById('importFile').click()">Import Backup</button>
       <input type="file" id="importFile" accept="application/json" style="display:none" />
     </div>
   </div>
 </div>
 
 <script>
-  // --- PWA Manifest setup ---
-  const manifest = {
-    name: "PlantLog · AI Meal Diary",
-    short_name: "PlantLog",
-    start_url: "./",
-    display: "standalone",
-    background_color: "#0d110e",
-    theme_color: "#0d110e",
-    icons: [{
-      src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23151c17'/%3E%3Ccircle cx='64' cy='64' r='34' fill='%233ddc84'/%3E%3C/svg%3E",
-      sizes: "128x128",
-      type: "image/svg+xml"
-    }]
-  };
-  document.getElementById("manifest-placeholder").href =
-    "data:application/manifest+json," + encodeURIComponent(JSON.stringify(manifest));
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(function() {});
+  }
 
-  // --- IndexedDB for full-res meal photos ---
   const DB_NAME = "PlantLogDB";
   const STORE = "photos";
   function openDB() {
@@ -462,10 +413,9 @@
     tx.objectStore(STORE).delete(id);
   }
 
-  // --- State ---
   const DEFAULT_SETTINGS = { apiKey: "", model: "gemini-3.8-flash", cal: 2100, p: 130, c: 240, f: 65, fib: 35 };
   function getSettings() {
-    return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem("pl_settings") || "{}") };
+    return Object.assign({}, DEFAULT_SETTINGS, JSON.parse(localStorage.getItem("pl_settings") || "{}"));
   }
   function getEntries() {
     return JSON.parse(localStorage.getItem("pl_entries") || "[]");
@@ -488,7 +438,7 @@
     const y = d.getFullYear();
     const m = String(d.getMonth() + 1).padStart(2, "0");
     const day = String(d.getDate()).padStart(2, "0");
-    return `${y}-${m}-${day}`;
+    return y + "-" + m + "-" + day;
   }
   function formatDateLabel(d) {
     const today = dateKey(new Date());
@@ -499,7 +449,6 @@
     return d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
   }
 
-  // --- Render Dashboard ---
   async function render() {
     const cfg = getSettings();
     document.getElementById("apiKeyBanner").style.display = cfg.apiKey ? "none" : "block";
@@ -520,10 +469,10 @@
     document.getElementById("totCal").textContent = Math.round(cal);
     const rem = Math.round(cfg.cal - cal);
     document.getElementById("calRemaining").textContent =
-      rem >= 0 ? `${rem} kcal remaining of ${cfg.cal}` : `${Math.abs(rem)} kcal over ${cfg.cal}`;
+      rem >= 0 ? (rem + " kcal remaining of " + cfg.cal) : (Math.abs(rem) + " kcal over " + cfg.cal);
 
     const pct = cfg.cal > 0 ? Math.min(100, Math.round((cal / cfg.cal) * 100)) : 0;
-    document.getElementById("calPct").textContent = `${pct}%`;
+    document.getElementById("calPct").textContent = pct + "%";
     const circumference = 213.6;
     document.getElementById("calRing").style.strokeDashoffset = circumference - (circumference * pct) / 100;
 
@@ -532,11 +481,11 @@
     updateMacro("F", f, cfg.f);
     updateMacro("Fib", fib, cfg.fib);
 
-    document.getElementById("mealCountLabel").textContent = `${entries.length} ${entries.length === 1 ? "entry" : "entries"}`;
+    document.getElementById("mealCountLabel").textContent = entries.length + (entries.length === 1 ? " entry" : " entries");
 
     const listEl = document.getElementById("mealList");
     if (!entries.length) {
-      listEl.innerHTML = `<div class="empty-state">No meals logged for this day.<br/>Tap <b>+ Log Meal</b> to snap a photo or enter food.</div>`;
+      listEl.innerHTML = '<div class="empty-state">No meals logged for this day.<br/>Tap <b>+ Log Meal</b> to snap a photo or enter food.</div>';
       return;
     }
 
@@ -548,37 +497,34 @@
 
       const photo = entry.photoId ? await getPhoto(entry.photoId) : null;
       const thumbHtml = photo
-        ? `<img class="meal-thumb" src="${photo}" alt="" />`
-        : `<div class="meal-thumb">🥗</div>`;
+        ? '<img class="meal-thumb" src="' + photo + '" alt="" />'
+        : '<div class="meal-thumb">🥗</div>';
 
-      card.innerHTML = `
-        ${thumbHtml}
-        <div class="meal-info">
-          <div class="meal-top">
-            <div class="meal-name">${escapeHtml(entry.name)}</div>
-            <div class="meal-kcal">${Math.round(entry.calories)} kcal</div>
-          </div>
-          <div class="meal-macros">P ${round1(entry.protein)}g · C ${round1(entry.carbs)}g · F ${round1(entry.fat)}g · Fib ${round1(entry.fiber)}g</div>
-          <div class="meal-time">${entry.time || ""}</div>
-        </div>
-      `;
+      card.innerHTML = thumbHtml +
+        '<div class="meal-info">' +
+          '<div class="meal-top">' +
+            '<div class="meal-name">' + escapeHtml(entry.name) + '</div>' +
+            '<div class="meal-kcal">' + Math.round(entry.calories) + ' kcal</div>' +
+          '</div>' +
+          '<div class="meal-macros">P ' + round1(entry.protein) + 'g · C ' + round1(entry.carbs) + 'g · F ' + round1(entry.fat) + 'g · Fib ' + round1(entry.fiber) + 'g</div>' +
+          '<div class="meal-time">' + (entry.time || "") + '</div>' +
+        '</div>';
       listEl.appendChild(card);
     }
   }
 
   function updateMacro(code, val, goal) {
-    document.getElementById(`tot${code}`).textContent = `${round1(val)}g`;
-    document.getElementById(`goal${code}`).textContent = `/ ${goal}g`;
+    document.getElementById("tot" + code).textContent = round1(val) + "g";
+    document.getElementById("goal" + code).textContent = "/ " + goal + "g";
     const w = goal > 0 ? Math.min(100, (val / goal) * 100) : 0;
-    document.getElementById(`bar${code}`).style.width = `${w}%`;
+    document.getElementById("bar" + code).style.width = w + "%";
   }
 
   function round1(n) { return Math.round((Number(n) || 0) * 10) / 10; }
   function escapeHtml(s) {
-    return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "'" }[m]));
+    return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   }
 
-  // --- Image handling (high-res 1600px JPEG @ 0.92 quality) ---
   function handleImageSelect(file) {
     if (!file) return;
     const reader = new FileReader();
@@ -617,7 +563,6 @@
     document.getElementById("galleryInput").value = "";
   }
 
-  // --- Gemini High-Thinking Analysis ---
   async function runAnalysis() {
     const cfg = getSettings();
     if (!cfg.apiKey) {
@@ -635,37 +580,27 @@
     setStatus("Reasoning through portion weights & vegan ingredients…", false);
     document.getElementById("reviewSection").style.display = "none";
 
-    const systemPrompt = `You are a precision vegan sports nutritionist and food analyst.
-Analyze the user's meal photo and/or text note using careful spatial and nutritional reasoning:
-1. Assume 100% vegan plant-based ingredients unless packaging explicitly states otherwise (never assume dairy butter, ghee, dairy milk, or animal products).
-2. Decompose the meal into every individual ingredient FIRST, estimating realistic cooked or raw gram weights from plate/bowl geometry, thickness, and standard food densities (or using exact weights/labels provided by the user).
-3. Explicitly include hidden plant-based cooking fats (olive oil, rapeseed/vegetable oil, sesame oil, coconut oil, vegan spread), sauces, dressings, tahini, and marinades as separate ingredients when cooking method or surface sheen indicates them.
-4. For every ingredient, ensure calories match Atwater energy: calories = round(4*protein + 4*carbs + 9*fat).
-5. Compute total meal calories, protein, carbs, fat, and fiber as the exact sum of the ingredient list.
-
-Respond ONLY with valid JSON in this exact key order:
-{
-  "name": "Concise meal title",
-  "reasoning_summary": "1-sentence portion & oil assumption note",
-  "ingredients": [
-    {"name": "Ingredient", "grams": 0, "calories": 0, "protein": 0.0, "carbs": 0.0, "fat": 0.0, "fiber": 0.0}
-  ],
-  "calories": 0,
-  "protein": 0.0,
-  "carbs": 0.0,
-  "fat": 0.0,
-  "fiber": 0.0
-}`;
+    const systemPrompt = [
+      "You are a precision vegan sports nutritionist and food analyst.",
+      "Analyze the user's meal photo and/or text note using careful spatial and nutritional reasoning:",
+      "1. Assume 100% vegan plant-based ingredients unless packaging explicitly states otherwise.",
+      "2. Decompose the meal into every individual ingredient FIRST, estimating realistic cooked or raw gram weights from plate/bowl geometry, thickness, and standard food densities (or using exact weights/labels provided by the user).",
+      "3. Explicitly include hidden plant-based cooking fats (olive oil, rapeseed/vegetable oil, sesame oil, coconut oil, vegan spread), sauces, dressings, tahini, and marinades as separate ingredients when cooking method or surface sheen indicates them.",
+      "4. For every ingredient, ensure calories match Atwater energy: calories = round(4*protein + 4*carbs + 9*fat).",
+      "5. Compute total meal calories, protein, carbs, fat, and fiber as the exact sum of the ingredient list.",
+      "Respond ONLY with valid JSON in this exact key order:",
+      '{"name":"Concise meal title","reasoning_summary":"1-sentence portion & oil assumption note","ingredients":[{"name":"Ingredient","grams":0,"calories":0,"protein":0.0,"carbs":0.0,"fat":0.0,"fiber":0.0}],"calories":0,"protein":0.0,"carbs":0.0,"fat":0.0,"fiber":0.0}'
+    ].join("\n");
 
     const parts = [];
     if (currentPhotoDataUrl) {
       const base64 = currentPhotoDataUrl.split(",")[1];
       parts.push({ inline_data: { mime_type: "image/jpeg", data: base64 } });
     }
-    parts.push({ text: note ? `Meal note: ${note}` : "Analyze this meal photo." });
+    parts.push({ text: note ? ("Meal note: " + note) : "Analyze this meal photo." });
 
     try {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model)}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
+      const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(cfg.model) + ":generateContent?key=" + encodeURIComponent(cfg.apiKey);
       const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -682,9 +617,7 @@ Respond ONLY with valid JSON in this exact key order:
       });
 
       const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data?.error?.message || `API Error ${res.status}`);
-      }
+      if (!res.ok) throw new Error(data?.error?.message || ("API Error " + res.status));
 
       const text = (data.candidates?.[0]?.content?.parts || [])
         .filter(p => p.text && !p.thought)
@@ -694,7 +627,6 @@ Respond ONLY with valid JSON in this exact key order:
       const parsed = JSON.parse(text.replace(/^```json\s*|\s*```$/g, "").trim());
       const ings = Array.isArray(parsed.ingredients) ? parsed.ingredients : [];
 
-      // Enforce exact sum from ingredients if ingredients are present
       let totCal = Number(parsed.calories || 0);
       let totP = Number(parsed.protein || 0);
       let totC = Number(parsed.carbs || 0);
@@ -739,17 +671,17 @@ Respond ONLY with valid JSON in this exact key order:
 
     const box = document.getElementById("revIngredients");
     if (!a.ingredients || !a.ingredients.length) {
-      box.innerHTML = `<div class="ing-sub">No individual breakdown returned.</div>`;
+      box.innerHTML = '<div class="ing-sub">No individual breakdown returned.</div>';
     } else {
-      box.innerHTML = a.ingredients.map(i => `
-        <div class="ing-row">
-          <div>
-            <div style="font-weight:600;">${escapeHtml(i.name)}</div>
-            <div class="ing-sub">${Math.round(i.grams || 0)}g · P ${round1(i.protein)}g · C ${round1(i.carbs)}g · F ${round1(i.fat)}g</div>
-          </div>
-          <div style="font-weight:700; color:var(--accent);">${Math.round(i.calories || 0)} kcal</div>
-        </div>
-      `).join("");
+      box.innerHTML = a.ingredients.map(i =>
+        '<div class="ing-row">' +
+          '<div>' +
+            '<div style="font-weight:600;">' + escapeHtml(i.name) + '</div>' +
+            '<div class="ing-sub">' + Math.round(i.grams || 0) + 'g · P ' + round1(i.protein) + 'g · C ' + round1(i.carbs) + 'g · F ' + round1(i.fat) + 'g</div>' +
+          '</div>' +
+          '<div style="font-weight:700; color:var(--accent);">' + Math.round(i.calories || 0) + ' kcal</div>' +
+        '</div>'
+      ).join("");
     }
     document.getElementById("reviewSection").style.display = "block";
   }
@@ -776,13 +708,12 @@ Respond ONLY with valid JSON in this exact key order:
       await savePhoto(photoId, currentPhotoDataUrl);
     }
     const entries = getEntries();
-    entries.unshift({
+    entries.unshift(Object.assign({
       id,
       date: dateKey(selectedDate),
       time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-      photoId,
-      ...item
-    });
+      photoId
+    }, item));
     setEntries(entries);
     closeModal("logModal");
     render();
@@ -791,19 +722,18 @@ Respond ONLY with valid JSON in this exact key order:
   function saveCurrentAsStaple() {
     const item = readEditedReview();
     const staples = getStaples();
-    staples.unshift({ id: "s_" + Date.now(), ...item });
+    staples.unshift(Object.assign({ id: "s_" + Date.now() }, item));
     setStaples(staples);
-    setStatus(`Saved "${item.name}" to your locked Staples.`, false);
+    setStatus('Saved "' + item.name + '" to your locked Staples.', false);
   }
 
-  // --- Detail Modal ---
   async function openDetailModal(entryId) {
     const entry = getEntries().find(e => e.id === entryId);
     if (!entry) return;
     document.getElementById("detTitle").textContent = entry.name;
-    document.getElementById("detCal").textContent = `${Math.round(entry.calories)} kcal`;
+    document.getElementById("detCal").textContent = Math.round(entry.calories) + " kcal";
     document.getElementById("detMacros").textContent =
-      `Protein ${round1(entry.protein)}g · Carbs ${round1(entry.carbs)}g · Fat ${round1(entry.fat)}g · Fiber ${round1(entry.fiber)}g`;
+      "Protein " + round1(entry.protein) + "g · Carbs " + round1(entry.carbs) + "g · Fat " + round1(entry.fat) + "g · Fiber " + round1(entry.fiber) + "g";
     document.getElementById("detNote").textContent = entry.note || "";
 
     const imgEl = document.getElementById("detPhoto");
@@ -813,15 +743,15 @@ Respond ONLY with valid JSON in this exact key order:
 
     const ingEl = document.getElementById("detIngredients");
     ingEl.innerHTML = (entry.ingredients || []).length
-      ? entry.ingredients.map(i => `
-          <div class="ing-row">
-            <div>
-              <div style="font-weight:600;">${escapeHtml(i.name)}</div>
-              <div class="ing-sub">${Math.round(i.grams || 0)}g · P ${round1(i.protein)}g · C ${round1(i.carbs)}g · F ${round1(i.fat)}g</div>
-            </div>
-            <div style="font-weight:700;">${Math.round(i.calories || 0)} kcal</div>
-          </div>`).join("")
-      : `<div class="ing-sub">No ingredient breakdown saved.</div>`;
+      ? entry.ingredients.map(i =>
+          '<div class="ing-row">' +
+            '<div>' +
+              '<div style="font-weight:600;">' + escapeHtml(i.name) + '</div>' +
+              '<div class="ing-sub">' + Math.round(i.grams || 0) + 'g · P ' + round1(i.protein) + 'g · C ' + round1(i.carbs) + 'g · F ' + round1(i.fat) + 'g</div>' +
+            '</div>' +
+            '<div style="font-weight:700;">' + Math.round(i.calories || 0) + ' kcal</div>' +
+          '</div>').join("")
+      : '<div class="ing-sub">No ingredient breakdown saved.</div>';
 
     document.getElementById("detDeleteBtn").onclick = async () => {
       if (entry.photoId) await deletePhoto(entry.photoId);
@@ -837,16 +767,15 @@ Respond ONLY with valid JSON in this exact key order:
         ingredients: entry.ingredients || [], note: entry.note || ""
       });
       setStaples(staples);
-      alert(`Saved "${entry.name}" to Staples.`);
+      alert('Saved "' + entry.name + '" to Staples.');
     };
     document.getElementById("detLogAgainBtn").onclick = () => {
       const entries = getEntries();
-      entries.unshift({
-        ...entry,
+      entries.unshift(Object.assign({}, entry, {
         id: "m_" + Date.now(),
         date: dateKey(selectedDate),
         time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-      });
+      }));
       setEntries(entries);
       closeModal("detailModal");
       render();
@@ -854,23 +783,22 @@ Respond ONLY with valid JSON in this exact key order:
     openModal("detailModal");
   }
 
-  // --- Staples Modal ---
   function openStaplesModal() {
     const list = getStaples();
     const box = document.getElementById("staplesList");
     if (!list.length) {
-      box.innerHTML = `<div class="empty-state">No saved staples yet.<br/>Analyze a regular meal once and tap <b>★ Save Staple</b> to lock its numbers.</div>`;
+      box.innerHTML = '<div class="empty-state">No saved staples yet.<br/>Analyze a regular meal once and tap <b>★ Save Staple</b> to lock its numbers.</div>';
     } else {
-      box.innerHTML = list.map(s => `
-        <div class="staple-chip">
-          <div style="min-width:0; flex:1;">
-            <div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(s.name)}</div>
-            <div class="ing-sub">${Math.round(s.calories)} kcal · P ${round1(s.protein)}g · C ${round1(s.carbs)}g · F ${round1(s.fat)}g</div>
-          </div>
-          <button class="btn btn-danger" style="padding:7px 11px; font-size:0.8rem;" onclick="deleteStaple('${s.id}')">✕</button>
-          <button class="btn btn-primary" style="padding:8px 14px; font-size:0.84rem; flex:0;" onclick="logStaple('${s.id}')">+ Log</button>
-        </div>
-      `).join("");
+      box.innerHTML = list.map(s =>
+        '<div class="staple-chip">' +
+          '<div style="min-width:0; flex:1;">' +
+            '<div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(s.name) + '</div>' +
+            '<div class="ing-sub">' + Math.round(s.calories) + ' kcal · P ' + round1(s.protein) + 'g · C ' + round1(s.carbs) + 'g · F ' + round1(s.fat) + 'g</div>' +
+          '</div>' +
+          '<button type="button" class="btn btn-danger" style="padding:7px 11px; font-size:0.8rem;" onclick="deleteStaple(\'' + s.id + '\')">✕</button>' +
+          '<button type="button" class="btn btn-primary" style="padding:8px 14px; font-size:0.84rem; flex:0;" onclick="logStaple(\'' + s.id + '\')">+ Log</button>' +
+        '</div>'
+      ).join("");
     }
     openModal("staplesModal");
   }
@@ -878,13 +806,12 @@ Respond ONLY with valid JSON in this exact key order:
     const s = getStaples().find(x => x.id === id);
     if (!s) return;
     const entries = getEntries();
-    entries.unshift({
-      ...s,
+    entries.unshift(Object.assign({}, s, {
       id: "m_" + Date.now(),
       photoId: null,
       date: dateKey(selectedDate),
       time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-    });
+    }));
     setEntries(entries);
     closeModal("staplesModal");
     render();
@@ -894,7 +821,6 @@ Respond ONLY with valid JSON in this exact key order:
     openStaplesModal();
   }
 
-  // --- Settings & Backup ---
   function loadSettingsForm() {
     const cfg = getSettings();
     document.getElementById("setApiKey").value = cfg.apiKey;
@@ -920,11 +846,11 @@ Respond ONLY with valid JSON in this exact key order:
     render();
   }
   function exportBackup() {
-    const payload = { entries: getEntries(), staples: getStaples(), settings: { ...getSettings(), apiKey: "" } };
+    const payload = { entries: getEntries(), staples: getStaples(), settings: Object.assign({}, getSettings(), { apiKey: "" }) };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `plantlog-backup-${dateKey(new Date())}.json`;
+    a.download = "plantlog-backup-" + dateKey(new Date()) + ".json";
     a.click();
   }
   document.getElementById("importFile").addEventListener("change", (e) => {
@@ -943,7 +869,6 @@ Respond ONLY with valid JSON in this exact key order:
     reader.readAsText(file);
   });
 
-  // --- Modal & Navigation helpers ---
   function openModal(id) {
     if (id === "settingsModal") loadSettingsForm();
     document.getElementById(id).classList.add("open");
@@ -969,7 +894,6 @@ Respond ONLY with valid JSON in this exact key order:
   document.getElementById("prevDayBtn").onclick = () => { selectedDate = new Date(selectedDate.getTime() - 86400000); render(); };
   document.getElementById("nextDayBtn").onclick = () => { selectedDate = new Date(selectedDate.getTime() + 86400000); render(); };
   document.getElementById("dateLabel").onclick = () => { selectedDate = new Date(); render(); };
-  document.getElementById("openSettingsBtn").onclick = () => openModal("settingsModal");
 
   render();
 </script>
