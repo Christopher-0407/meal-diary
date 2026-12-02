@@ -42,7 +42,7 @@
     .section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 2px 8px;font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase}
     .slot-header{display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;color:var(--muted);margin:12px 2px 6px;text-transform:uppercase}
     .meal-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:11px;margin-bottom:8px;display:flex;gap:11px;align-items:center;cursor:pointer}
-    .meal-thumb{width:54px;height:54px;border-radius:11px;object-fit:cover;background:var(--surface-2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;color:var(--muted)}
+    .meal-thumb{width:54px;height:54px;border-radius:11px;object-fit:cover;background:var(--surface-2);flex-shrink:0}
     .meal-info{flex:1;min-width:0}
     .meal-top{display:flex;justify-content:space-between;gap:8px}
     .meal-name{font-weight:700;font-size:.94rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -53,7 +53,7 @@
     .nav-tab{background:transparent;border:none;color:var(--muted);font-size:.78rem;font-weight:700;padding:7px 12px;border-radius:12px;cursor:pointer;touch-action:manipulation}
     .nav-tab.active{color:var(--accent);background:var(--accent-dim)}
     .nav-log-btn{background:var(--accent);color:#062112;border:none;border-radius:999px;font-weight:800;font-size:.88rem;padding:11px 18px;cursor:pointer;touch-action:manipulation}
-    .btn{border:none;border-radius:999px;font-weight:700;font-size:.9rem;padding:11px 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation}
+    .btn{border:none;border-radius:999px;font-weight:700;font-size:.88rem;padding:11px 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation}
     .btn-primary{background:var(--accent);color:#062112}
     .btn-secondary{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
     .btn-danger{background:rgba(255,107,107,.14);color:var(--danger);border:1px solid rgba(255,107,107,.3)}
@@ -66,8 +66,8 @@
     label{display:block;font-size:.76rem;font-weight:600;color:var(--muted);margin:10px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     input,textarea,select{width:100%;background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:12px;padding:9px 11px;font-size:.92rem;font-family:inherit}
     textarea{resize:vertical;min-height:60px}
-    .mode-switch{display:flex;gap:6px;background:var(--surface-2);padding:4px;border-radius:12px;margin-bottom:10px}
-    .mode-btn{flex:1;border:none;background:transparent;color:var(--muted);font-weight:700;font-size:.82rem;padding:8px;border-radius:9px;cursor:pointer}
+    .mode-switch{display:flex;gap:4px;background:var(--surface-2);padding:4px;border-radius:12px;margin-bottom:10px}
+    .mode-btn{flex:1;border:none;background:transparent;color:var(--muted);font-weight:700;font-size:.78rem;padding:8px 6px;border-radius:9px;cursor:pointer;white-space:nowrap}
     .mode-btn.active{background:var(--surface);color:var(--accent);border:1px solid var(--border)}
     .photo-box{border:1.5px dashed var(--border);border-radius:14px;background:var(--surface-2);padding:12px;text-align:center;cursor:pointer}
     .photo-preview{width:100%;max-height:200px;object-fit:cover;border-radius:10px;display:none}
@@ -116,8 +116,7 @@
   <div id="viewToday">
     <div id="apiKeyBanner" class="card" style="display:none;border-color:var(--accent);">
       <div style="font-weight:700;margin-bottom:4px;">Connect your Free Groq API Key</div>
-      <div style="font-size:.84rem;color:var(--muted);margin-bottom:10px;">Create a free key at console.groq.com (gsk_...) and paste it once in Settings.</div>
-      <button type="button" class="btn btn-primary" style="width:100%;" onclick="openModal('settingsModal')">Open Settings</button>
+      <div style="font-size:.84rem;color:var(--muted);margin-bottom:10px;">Create a free key at console.groq.com (gsk_...) and paste it once via the top-right gear icon.</div>
     </div>
 
     <div class="card">
@@ -146,8 +145,8 @@
       <span id="mealCountLabel">Meals (0)</span>
       <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
         <button type="button" class="mini-btn" id="copyYesterdayBtn" style="display:none;" onclick="copyYesterdayMeals()">Copy Yesterday</button>
+        <button type="button" class="mini-btn" onclick="openLogModal('history')">Past Meals</button>
         <button type="button" class="mini-btn" onclick="openLogModal('label')">Scan Label</button>
-        <button type="button" class="mini-btn" onclick="openModal('settingsModal')">Settings</button>
       </div>
     </div>
     <div id="mealList" onclick="handleMealListClick(event)"></div>
@@ -203,31 +202,41 @@
 <div class="backdrop" id="logModal" onclick="if(event.target===this)closeModal('logModal')">
   <div class="sheet">
     <div class="sheet-head"><div class="sheet-title" id="logModalTitle">Log Meal</div><button type="button" class="icon-btn" onclick="closeModal('logModal')">&#10005;</button></div>
-    <div class="mode-switch">
-      <button type="button" class="mode-btn active" id="modeMealBtn" onclick="setLogMode('meal')">Meal Photo / Text</button>
+    <div class="mode-switch" id="logModeSwitch">
+      <button type="button" class="mode-btn active" id="modeMealBtn" onclick="setLogMode('meal')">Photo / Text</button>
       <button type="button" class="mode-btn" id="modeLabelBtn" onclick="setLogMode('label')">Nutrition Label</button>
+      <button type="button" class="mode-btn" id="modeHistoryBtn" onclick="setLogMode('history')">Past Meals</button>
     </div>
-    <div class="photo-box" onclick="pickFile('galleryInput')">
-      <img id="photoPreview" class="photo-preview" alt="" />
-      <div id="photoPlaceholder">
-        <div style="font-weight:600;font-size:.88rem;" id="photoPromptTitle">Add a meal photo (optional)</div>
-        <div style="font-size:.75rem;color:var(--muted);" id="photoPromptSub">Or describe your meal below</div>
+
+    <div id="historySection" style="display:none;">
+      <input type="text" id="historySearchInput" placeholder="Search previous meals or ingredients..." oninput="renderHistoryList()" />
+      <div id="historyList" style="margin-top:10px;" onclick="handleHistoryClick(event)"></div>
+    </div>
+
+    <div id="captureSection">
+      <div class="photo-box" onclick="pickFile('galleryInput')">
+        <img id="photoPreview" class="photo-preview" alt="" />
+        <div id="photoPlaceholder">
+          <div style="font-weight:600;font-size:.88rem;" id="photoPromptTitle">Add a meal photo (optional)</div>
+          <div style="font-size:.75rem;color:var(--muted);" id="photoPromptSub">Or describe your meal below</div>
+        </div>
       </div>
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="handleImageSelect(this.files[0])" />
+      <input type="file" id="galleryInput" accept="image/*" style="display:none" onchange="handleImageSelect(this.files[0])" />
+      <div class="photo-actions">
+        <button type="button" class="btn btn-secondary" onclick="pickFile('cameraInput')">Take Photo</button>
+        <button type="button" class="btn btn-secondary" onclick="pickFile('galleryInput')">Choose Photo</button>
+        <button type="button" class="btn btn-secondary" id="clearPhotoBtn" style="display:none;flex:.6;" onclick="clearSelectedPhoto()">Clear</button>
+      </div>
+      <div id="labelPortionWrap" style="display:none;">
+        <label for="labelGramsInput">Portion weight eaten (grams) - blank for 1 serving / 100g</label>
+        <input type="number" id="labelGramsInput" placeholder="e.g. 75" />
+      </div>
+      <label for="mealNoteInput" id="noteLabel">Meal description / weights / cooking oils</label>
+      <textarea id="mealNoteInput" placeholder="e.g. 55g dried pasta, 115g seitan, 1 tsp rapeseed oil"></textarea>
+      <button type="button" class="btn btn-primary" id="analyzeBtn" style="width:100%;margin-top:12px;" onclick="runAnalysis()">Analyse Meal</button>
     </div>
-    <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="handleImageSelect(this.files[0])" />
-    <input type="file" id="galleryInput" accept="image/*" style="display:none" onchange="handleImageSelect(this.files[0])" />
-    <div class="photo-actions">
-      <button type="button" class="btn btn-secondary" onclick="pickFile('cameraInput')">Take Photo</button>
-      <button type="button" class="btn btn-secondary" onclick="pickFile('galleryInput')">Choose Photo</button>
-      <button type="button" class="btn btn-secondary" id="clearPhotoBtn" style="display:none;flex:.6;" onclick="clearSelectedPhoto()">Clear</button>
-    </div>
-    <div id="labelPortionWrap" style="display:none;">
-      <label for="labelGramsInput">Portion weight eaten (grams) - blank for 1 serving / 100g</label>
-      <input type="number" id="labelGramsInput" placeholder="e.g. 75" />
-    </div>
-    <label for="mealNoteInput" id="noteLabel">Meal description / weights / cooking oils</label>
-    <textarea id="mealNoteInput" placeholder="e.g. 55g dried pasta, 115g seitan, 1 tsp rapeseed oil"></textarea>
-    <button type="button" class="btn btn-primary" id="analyzeBtn" style="width:100%;margin-top:12px;" onclick="runAnalysis()">Analyse Meal</button>
+
     <div id="analyzeStatus" class="status-msg"></div>
 
     <div id="reviewSection" style="display:none;margin-top:14px;border-top:1px solid var(--border);padding-top:12px;">
@@ -266,7 +275,7 @@
       </div>
       <div style="display:flex;gap:8px;margin-top:14px;">
         <button type="button" class="btn btn-secondary" style="flex:1;" onclick="saveCurrentAsStaple()">Save Staple</button>
-        <button type="button" class="btn btn-primary" style="flex:1.4;" onclick="saveAnalyzedMeal()">Save to Diary</button>
+        <button type="button" class="btn btn-primary" id="saveMealBtn" style="flex:1.4;" onclick="saveAnalyzedMeal()">Save to Diary</button>
       </div>
     </div>
   </div>
@@ -286,10 +295,11 @@
     </div>
     <label>Ingredients</label>
     <div class="ing-list" id="detIngredients"></div>
-    <div style="display:flex;gap:8px;margin-top:14px;">
-      <button type="button" class="btn btn-danger" style="flex:1;" id="detDeleteBtn">Delete</button>
-      <button type="button" class="btn btn-secondary" style="flex:1;" id="detStapleBtn">Staple</button>
-      <button type="button" class="btn btn-primary" style="flex:1;" id="detLogAgainBtn">Log Again</button>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px;">
+      <button type="button" class="btn btn-primary" id="detEditBtn">Edit Meal</button>
+      <button type="button" class="btn btn-secondary" id="detLogAgainBtn">Log Again</button>
+      <button type="button" class="btn btn-secondary" id="detStapleBtn">Save Staple</button>
+      <button type="button" class="btn btn-danger" id="detDeleteBtn">Delete</button>
     </div>
   </div>
 </div>
@@ -343,6 +353,7 @@
   var DEFAULT_SETTINGS = { groqKey: "", model: GROQ_VISION_MODEL, cal: 2100, p: 130, c: 240, f: 65, fib: 35 };
   var VALID_MODELS = ["qwen/qwen3.8-27b","openai/gpt-oss-120b","openai/gpt-oss-20b"];
   var selectedDate = new Date(), currentPhotoDataUrl = null, draftAnalysis = null, logMode = "meal", trendDays = 7;
+  var editingEntryId = null, existingPhotoId = null, photoChanged = false, cachedHistoryItems = [];
 
   function safeArr(k) { try { var v = JSON.parse(localStorage.getItem(k) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   function safeObj(k) { try { var v = JSON.parse(localStorage.getItem(k) || "{}"); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch (e) { return {}; } }
@@ -388,6 +399,14 @@
     if (k === dateKey(new Date(Date.now() - 86400000))) return "Yesterday";
     return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
   }
+  function formatShortDateKey(k) {
+    if (!k) return "";
+    if (k === dateKey(new Date())) return "Today";
+    if (k === dateKey(new Date(Date.now() - 86400000))) return "Yesterday";
+    var p = k.split("-");
+    if (p.length !== 3) return k;
+    return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  }
   function pickFile(id) { var el = document.getElementById(id); if (el) el.click(); }
   function setStatus(msg, isError, showSettingsBtn) {
     var el = document.getElementById("analyzeStatus");
@@ -417,6 +436,7 @@
 
   function clearSelectedPhoto() {
     currentPhotoDataUrl = null;
+    photoChanged = true;
     document.getElementById("photoPreview").style.display = "none";
     document.getElementById("photoPlaceholder").style.display = "block";
     document.getElementById("clearPhotoBtn").style.display = "none";
@@ -427,7 +447,18 @@
     logMode = mode;
     document.getElementById("modeMealBtn").classList.toggle("active", mode === "meal");
     document.getElementById("modeLabelBtn").classList.toggle("active", mode === "label");
-    document.getElementById("logModalTitle").textContent = mode === "label" ? "Scan Nutrition Label" : "Log Meal";
+    document.getElementById("modeHistoryBtn").classList.toggle("active", mode === "history");
+    document.getElementById("historySection").style.display = mode === "history" ? "block" : "none";
+    document.getElementById("captureSection").style.display = mode === "history" ? "none" : "block";
+    document.getElementById("analyzeStatus").style.display = "none";
+    if (mode === "history") {
+      document.getElementById("logModalTitle").textContent = "Add Previous Meal";
+      document.getElementById("reviewSection").style.display = "none";
+      document.getElementById("historySearchInput").value = "";
+      renderHistoryList();
+      return;
+    }
+    document.getElementById("logModalTitle").textContent = editingEntryId ? "Edit Meal" : (mode === "label" ? "Scan Nutrition Label" : "Log Meal");
     document.getElementById("photoPromptTitle").textContent = mode === "label" ? "Snap or upload back-of-pack nutrition table" : "Add a meal photo (optional)";
     document.getElementById("photoPromptSub").textContent = mode === "label" ? "Reads UK/EU per-100g & per-serving panels" : "Or describe your meal below";
     document.getElementById("labelPortionWrap").style.display = mode === "label" ? "block" : "none";
@@ -436,7 +467,12 @@
     document.getElementById("analyzeBtn").textContent = mode === "label" ? "Read Nutrition Label" : "Analyse Meal";
   }
   function openLogModal(mode) {
+    editingEntryId = null;
+    existingPhotoId = null;
     clearSelectedPhoto();
+    photoChanged = false;
+    document.getElementById("logModeSwitch").style.display = "flex";
+    document.getElementById("saveMealBtn").textContent = "Save to Diary";
     document.getElementById("mealNoteInput").value = "";
     document.getElementById("labelGramsInput").value = "";
     document.getElementById("reviewSection").style.display = "none";
@@ -445,6 +481,136 @@
     draftAnalysis = null;
     setLogMode(mode || "meal");
     openModal("logModal");
+  }
+  function hydrateIngredientsForEdit(list) {
+    return (Array.isArray(list) ? list : []).map(function(raw) {
+      var g = Math.max(1, Math.round(+raw.grams || 100));
+      var p = round1(raw.protein), c = round1(raw.carbs), f = round1(raw.fat), fib = round1(raw.fiber);
+      var cal = Math.round(+raw.calories || 0) || Math.round(4 * p + 4 * c + 9 * f);
+      return {
+        name: raw.name || "Ingredient",
+        grams: g,
+        protein: p,
+        carbs: c,
+        fat: f,
+        fiber: fib,
+        calories: cal,
+        baseP: raw.baseP != null ? raw.baseP : p / g,
+        baseC: raw.baseC != null ? raw.baseC : c / g,
+        baseF: raw.baseF != null ? raw.baseF : f / g,
+        baseFib: raw.baseFib != null ? raw.baseFib : fib / g,
+        baseKcal: raw.baseKcal != null ? raw.baseKcal : cal / g,
+        source: raw.source || "DB"
+      };
+    });
+  }
+  async function openMealEditor(entry, isExistingEdit) {
+    editingEntryId = isExistingEdit ? entry.id : null;
+    existingPhotoId = isExistingEdit ? (entry.photoId || null) : null;
+    clearSelectedPhoto();
+    photoChanged = false;
+    document.getElementById("logModeSwitch").style.display = "none";
+    document.getElementById("historySection").style.display = "none";
+    document.getElementById("captureSection").style.display = "block";
+    document.getElementById("logModalTitle").textContent = isExistingEdit ? "Edit Meal" : "Review & Add Meal";
+    document.getElementById("saveMealBtn").textContent = isExistingEdit ? "Save Changes" : "Save to Diary";
+    document.getElementById("mealNoteInput").value = entry.note || "";
+    document.getElementById("labelGramsInput").value = "";
+    document.getElementById("labelPortionWrap").style.display = "none";
+    document.getElementById("analyzeStatus").style.display = "none";
+    document.getElementById("addIngForm").style.display = "none";
+
+    if (isExistingEdit && entry.photoId) {
+      var photo = await getPhoto(entry.photoId);
+      if (photo) {
+        currentPhotoDataUrl = photo;
+        var prev = document.getElementById("photoPreview");
+        prev.src = photo;
+        prev.style.display = "block";
+        document.getElementById("photoPlaceholder").style.display = "none";
+        document.getElementById("clearPhotoBtn").style.display = "inline-flex";
+      }
+    }
+
+    draftAnalysis = {
+      name: entry.name || "Meal",
+      note: entry.note || "",
+      ingredients: hydrateIngredientsForEdit(entry.ingredients)
+    };
+    recalcFromIngredients(false);
+    document.getElementById("revName").value = entry.name || "Meal";
+    document.getElementById("revSlot").value = entry.slot || defaultMealSlot();
+    document.getElementById("revCal").value = Math.round(+entry.calories || 0);
+    document.getElementById("revP").value = round1(entry.protein);
+    document.getElementById("revC").value = round1(entry.carbs);
+    document.getElementById("revF").value = round1(entry.fat);
+    document.getElementById("revFib").value = round1(entry.fiber);
+    openModal("logModal");
+  }
+  function renderHistoryList() {
+    var q = normFood(document.getElementById("historySearchInput").value);
+    var entries = getEntries();
+    var map = {}, unique = [];
+    for (var i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      var sig = normFood(e.name) + "|" + Math.round(+e.calories || 0);
+      if (!map[sig]) {
+        map[sig] = { entry: e, count: 1 };
+        unique.push(map[sig]);
+      } else {
+        map[sig].count += 1;
+      }
+    }
+    var filtered = unique.filter(function(item) {
+      if (!q) return true;
+      var e = item.entry;
+      var hay = normFood(e.name + " " + (e.note || "") + " " + (e.ingredients || []).map(function(x) { return x.name; }).join(" "));
+      return hay.indexOf(q) !== -1;
+    });
+    cachedHistoryItems = filtered;
+    var box = document.getElementById("historyList");
+    if (!filtered.length) {
+      box.innerHTML = '<div class="empty-state">' + (entries.length ? 'No matching previous meals found.' : 'No previous meals in your diary yet.') + '</div>';
+      return;
+    }
+    box.innerHTML = filtered.slice(0, 40).map(function(item, idx) {
+      var e = item.entry;
+      var meta = (item.count > 1 ? ('Logged ' + item.count + 'x · ') : '') + 'Last: ' + formatShortDateKey(e.date);
+      return '<div class="staple-chip" style="align-items:center;">' +
+        '<div style="min-width:0;flex:1;cursor:pointer;" data-hist-edit="' + idx + '">' +
+        '<div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(e.name) + '</div>' +
+        '<div class="ing-sub">' + Math.round(e.calories) + ' kcal · P ' + round1(e.protein) + 'g · C ' + round1(e.carbs) + 'g · F ' + round1(e.fat) + 'g</div>' +
+        '<div class="ing-sub" style="margin-top:2px;">' + esc(e.slot || "Meal") + ' · ' + esc(meta) + '</div>' +
+        '</div>' +
+        '<button type="button" class="btn btn-secondary" style="padding:7px 11px;font-size:.8rem;" data-hist-edit="' + idx + '">Edit</button>' +
+        '<button type="button" class="btn btn-primary" style="padding:8px 13px;font-size:.82rem;" data-hist-add="' + idx + '">+ Add</button>' +
+        '</div>';
+    }).join("");
+  }
+  function handleHistoryClick(e) {
+    var addBtn = e.target.closest("[data-hist-add]");
+    if (addBtn) {
+      var item = cachedHistoryItems[+addBtn.getAttribute("data-hist-add")];
+      if (!item) return;
+      var src = item.entry;
+      var list = getEntries();
+      list.unshift(Object.assign({}, src, {
+        id: "m_" + Date.now(),
+        photoId: null,
+        date: dateKey(selectedDate),
+        time: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }),
+        ingredients: JSON.parse(JSON.stringify(src.ingredients || []))
+      }));
+      setEntries(list);
+      closeModal("logModal");
+      switchTab("today");
+      return;
+    }
+    var editEl = e.target.closest("[data-hist-edit]");
+    if (editEl) {
+      var itemE = cachedHistoryItems[+editEl.getAttribute("data-hist-edit")];
+      if (itemE) openMealEditor(itemE.entry, false);
+    }
   }
   function switchTab(tab) {
     document.getElementById("viewToday").style.display = tab === "today" ? "block" : "none";
@@ -654,6 +820,7 @@
         if (w > MAX || h > MAX) { if (w > h) { h = Math.round((h * MAX) / w); w = MAX; } else { w = Math.round((w * MAX) / h); h = MAX; } }
         var c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(img, 0, 0, w, h);
         currentPhotoDataUrl = c.toDataURL("image/jpeg", 0.85);
+        photoChanged = true;
         var prev = document.getElementById("photoPreview"); prev.src = currentPhotoDataUrl; prev.style.display = "block";
         document.getElementById("photoPlaceholder").style.display = "none";
         document.getElementById("clearPhotoBtn").style.display = "inline-flex";
@@ -813,12 +980,37 @@
     document.getElementById("addIngForm").style.display = "none"; recalcFromIngredients(false);
   }
   function readEditedReview() {
-    return { name: document.getElementById("revName").value.trim() || "Meal", slot: document.getElementById("revSlot").value || defaultMealSlot(), calories: Math.round(+document.getElementById("revCal").value || 0), protein: round1(document.getElementById("revP").value), carbs: round1(document.getElementById("revC").value), fat: round1(document.getElementById("revF").value), fiber: round1(document.getElementById("revFib").value), ingredients: (draftAnalysis && draftAnalysis.ingredients) || [], note: (draftAnalysis && draftAnalysis.note) || document.getElementById("mealNoteInput").value.trim() };
+    return { name: document.getElementById("revName").value.trim() || "Meal", slot: document.getElementById("revSlot").value || defaultMealSlot(), calories: Math.round(+document.getElementById("revCal").value || 0), protein: round1(document.getElementById("revP").value), carbs: round1(document.getElementById("revC").value), fat: round1(document.getElementById("revF").value), fiber: round1(document.getElementById("revFib").value), ingredients: (draftAnalysis && draftAnalysis.ingredients) || [], note: document.getElementById("mealNoteInput").value.trim() || (draftAnalysis && draftAnalysis.note) || "" };
   }
   async function saveAnalyzedMeal() {
-    var item = readEditedReview(), photoId = null;
+    var item = readEditedReview();
+    var entries = getEntries();
+    if (editingEntryId) {
+      var idx = entries.findIndex(function(e) { return e.id === editingEntryId; });
+      var finalPhotoId = existingPhotoId;
+      if (photoChanged) {
+        if (existingPhotoId) await deletePhoto(existingPhotoId);
+        if (currentPhotoDataUrl) {
+          finalPhotoId = "p_" + Date.now();
+          await savePhoto(finalPhotoId, currentPhotoDataUrl);
+        } else {
+          finalPhotoId = null;
+        }
+      }
+      if (idx !== -1) {
+        entries[idx] = Object.assign({}, entries[idx], item, { photoId: finalPhotoId });
+        setEntries(entries);
+      }
+      editingEntryId = null;
+      existingPhotoId = null;
+      photoChanged = false;
+      closeModal("logModal");
+      render();
+      return;
+    }
+    var photoId = null;
     if (currentPhotoDataUrl) { photoId = "p_" + Date.now(); await savePhoto(photoId, currentPhotoDataUrl); }
-    var entries = getEntries(); entries.unshift(Object.assign({ id: "m_" + Date.now(), date: dateKey(selectedDate), time: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }), photoId: photoId }, item));
+    entries.unshift(Object.assign({ id: "m_" + Date.now(), date: dateKey(selectedDate), time: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }), photoId: photoId }, item));
     setEntries(entries); closeModal("logModal"); switchTab("today");
   }
   function saveCurrentAsStaple() { var item = readEditedReview(), staples = getStaples(); staples.unshift(Object.assign({ id: "s_" + Date.now() }, item)); setStaples(staples); setStatus('Saved "' + item.name + '" to Staples.', false, false); }
@@ -856,7 +1048,7 @@
     });
     document.getElementById("mealCountLabel").textContent = "Meals (" + entries.length + ")";
     var listEl = document.getElementById("mealList");
-    if (!entries.length) { listEl.innerHTML = '<div class="empty-state">No meals logged for this day.<br/>Tap <b>+ Log Meal</b> or <b>Scan Label</b> below.</div>'; return; }
+    if (!entries.length) { listEl.innerHTML = '<div class="empty-state">No meals logged for this day.<br/>Tap <b>+ Log Meal</b> or <b>Past Meals</b> above.</div>'; return; }
     listEl.innerHTML = "";
     var slots = ["Breakfast", "Lunch", "Dinner", "Snacks"];
     for (var sIdx = 0; sIdx < slots.length; sIdx++) {
@@ -868,7 +1060,7 @@
       for (var mIdx = 0; mIdx < group.length; mIdx++) {
         var entry = group[mIdx], card = document.createElement("div"); card.className = "meal-card"; card.setAttribute("data-entry-id", entry.id);
         var photo = entry.photoId ? await getPhoto(entry.photoId) : null;
-        card.innerHTML = (photo ? '<img class="meal-thumb" src="' + photo + '" alt="" />' : '<div class="meal-thumb">Meal</div>') +
+        card.innerHTML = (photo ? '<img class="meal-thumb" src="' + photo + '" alt="" />' : '<div class="meal-thumb"></div>') +
           '<div class="meal-info"><div class="meal-top"><div class="meal-name">' + esc(entry.name) + '</div><div class="meal-kcal">' + Math.round(entry.calories) + ' kcal</div></div>' +
           '<div class="meal-macros">P ' + round1(entry.protein) + 'g · C ' + round1(entry.carbs) + 'g · F ' + round1(entry.fat) + 'g · Fib ' + round1(entry.fiber) + 'g</div></div>';
         listEl.appendChild(card);
@@ -887,9 +1079,10 @@
     var imgEl = document.getElementById("detPhoto"), photo = entry.photoId ? await getPhoto(entry.photoId) : null;
     if (photo) { imgEl.src = photo; imgEl.style.display = "block"; } else { imgEl.style.display = "none"; }
     document.getElementById("detIngredients").innerHTML = (entry.ingredients || []).length ? entry.ingredients.map(function(i) { return '<div class="ing-row"><div class="ing-top"><div style="font-weight:600;">' + esc(i.name) + '</div><div style="font-weight:700;">' + Math.round(i.calories || 0) + ' kcal</div></div><div class="ing-sub">' + Math.round(i.grams || 0) + 'g · P ' + round1(i.protein) + 'g · C ' + round1(i.carbs) + 'g · F ' + round1(i.fat) + 'g</div></div>'; }).join("") : '<div class="ing-sub">No ingredient breakdown saved.</div>';
+    document.getElementById("detEditBtn").onclick = function() { openMealEditor(entry, true); };
     document.getElementById("detDeleteBtn").onclick = async function() { if (entry.photoId) await deletePhoto(entry.photoId); setEntries(getEntries().filter(function(e) { return e.id !== entry.id; })); closeModal("detailModal"); render(); };
     document.getElementById("detStapleBtn").onclick = function() { var s = getStaples(); s.unshift(Object.assign({}, entry, { id: "s_" + Date.now() })); setStaples(s); alert("Saved to Staples."); };
-    document.getElementById("detLogAgainBtn").onclick = function() { var list = getEntries(); list.unshift(Object.assign({}, entry, { id: "m_" + Date.now(), date: dateKey(selectedDate), time: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) })); setEntries(list); closeModal("detailModal"); render(); };
+    document.getElementById("detLogAgainBtn").onclick = function() { var list = getEntries(); list.unshift(Object.assign({}, entry, { id: "m_" + Date.now(), photoId: null, date: dateKey(selectedDate), time: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }), ingredients: JSON.parse(JSON.stringify(entry.ingredients || [])) })); setEntries(list); closeModal("detailModal"); render(); };
     openModal("detailModal");
   }
 
