@@ -20,7 +20,7 @@
     .icon-btn{background:transparent;border:none;color:var(--text);cursor:pointer;width:34px;height:34px;border-radius:50%;font-size:1.1rem;line-height:1;padding:0;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;touch-action:manipulation}
     .icon-btn svg{pointer-events:none;display:block}
     .settings-btn{justify-self:end;width:40px;height:40px;background:var(--surface);border:1px solid var(--border)}
-    .date-label{font-size:.84rem;font-weight:700;min-width:74px;padding:6px 6px;text-align:center;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;touch-action:manipulation}
+    .date-label{font-size:.84rem;font-weight:700;min-width:74px;padding:6px;text-align:center;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;touch-action:manipulation}
     .date-caret{font-size:.66rem;color:var(--muted)}
     main{max-width:560px;margin:0 auto;padding:12px 14px}
     .card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px;margin-bottom:12px}
@@ -123,7 +123,7 @@
 </header>
 
 <main>
-  <div id="bootWarn" class="card" style="display:block;border-color:var(--danger);color:var(--danger);font-size:.85rem;">Scripts did not finish loading — index.html was cut off during paste. Re-paste the full file ending with </html>.</div>
+  <div id="bootWarn" class="card" style="display:block;border-color:var(--danger);color:var(--danger);font-size:.85rem;">Scripts did not finish loading — index.html was cut off during paste. Delete index.html and paste into a new empty file.</div>
 
   <div id="viewToday">
     <div id="apiKeyBanner" class="card" style="display:none;border-color:var(--accent);">
@@ -235,292 +235,6 @@
 <div class="backdrop" id="logModal" onclick="if(event.target===this)closeModal('logModal')">
   <div class="sheet">
     <div class="sheet-head"><div class="sheet-title" id="logModalTitle">Log Meal</div><button type="button" class="icon-btn" onclick="closeModal('logModal')">✕</button></div>
-    <div class="mode-switch" id="logModeSwitch">
-      <button type="button" class="mode-btn active" id="modeMealBtn" onclick="setLogMode('meal')">Photo / Text</button>
-      <button type="button" class="mode-btn" id="modeLabelBtn" onclick="setLogMode('label')">-muted);margin-top:2px}
-    .cal-nav-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-    .cal-month-title{font-size:1rem;font-weight:800;text-align:center;flex:1}
-    .cal-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:.72rem;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase}
-    .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-    .cal-day{background:var(--surface-2);border:1px solid transparent;color:var(--text);border-radius:12px;height:44px;padding:0;font-size:.88rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:manipulation}
-    .cal-day.empty{background:transparent;cursor:default;pointer-events:none}
-    .cal-day.today{border-color:var(--accent);color:var(--accent)}
-    .cal-day.selected{background:var(--accent);border-color:var(--accent);color:#062112;font-weight:800}
-    .cal-dot{width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:0}
-    .cal-day.has-meals .cal-dot{opacity:1}
-    .cal-day.selected .cal-dot{background:#062112}
-  </style>
-</head>
-<body>
-
-<header>
-  <div class="brand"><span class="brand-dot"></span>PlantLog</div>
-  <div class="date-nav" id="headerDateNav">
-    <button type="button" class="icon-btn" onclick="shiftDay(-1)" aria-label="Previous day">‹</button>
-    <div class="date-label" onclick="openCalendarModal()" role="button" aria-label="Choose date"><span id="dateLabel">Today</span><span class="date-caret">▾</span></div>
-    <button type="button" class="icon-btn" onclick="shiftDay(1)" aria-label="Next day">›</button>
-  </div>
-  <button type="button" class="icon-btn settings-btn" onclick="openModal('settingsModal')" aria-label="Settings">
-    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-  </button>
-</header>
-
-<main>
-  <div id="bootWarn" class="card" style="display:block;border-color:var(--danger);color:var(--danger);font-size:.85rem;">Scripts did not finish loading — index.html was cut off during paste. Re-paste the full file ending with </html>.</div>
-
-  <div id="viewToday">
-    <div id="apiKeyBanner" class="card" style="display:none;border-color:var(--accent);">
-      <div style="font-weight:700;margin-bottom:4px;">Connect your Free Groq API Key</div>
-      <div style="font-size:.84rem;color:var(--muted);">Create a free key at console.groq.com (gsk_...) and paste it once via the top-right gear icon.</div>
-    </div>
-
-    <div class="card">
-      <div class="cal-hero">
-        <div>
-          <div class="cal-big"><span id="totCal">0</span> <span style="font-size:.95rem;color:var(--muted);">kcal</span></div>
-          <div class="cal-sub" id="calRemaining">0 kcal remaining</div>
-        </div>
-        <div class="ring-wrap">
-          <svg viewBox="0 0 76 76">
-            <circle cx="38" cy="38" r="31" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="7" />
-            <circle id="calRing" cx="38" cy="38" r="31" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-dasharray="194.8" stroke-dashoffset="194.8" />
-          </svg>
-          <div class="ring-pct" id="calPct">0%</div>
-        </div>
-      </div>
-      <div class="macro-grid">
-        <div class="macro-pill"><div class="macro-name">Protein</div><div class="macro-val" id="totP">0g</div><div class="macro-goal" id="goalP">/ 130g</div><div class="bar-bg"><div class="bar-fill" id="barP" style="background:var(--protein);width:0%"></div></div></div>
-        <div class="macro-pill"><div class="macro-name">Carbs</div><div class="macro-val" id="totC">0g</div><div class="macro-goal" id="goalC">/ 240g</div><div class="bar-bg"><div class="bar-fill" id="barC" style="background:var(--carbs);width:0%"></div></div></div>
-        <div class="macro-pill"><div class="macro-name">Fat</div><div class="macro-val" id="totF">0g</div><div class="macro-goal" id="goalF">/ 65g</div><div class="bar-bg"><div class="bar-fill" id="barF" style="background:var(--fat);width:0%"></div></div></div>
-        <div class="macro-pill"><div class="macro-name">Fibre</div><div class="macro-val" id="totFib">0g</div><div class="macro-goal" id="goalFib">/ 35g</div><div class="bar-bg"><div class="bar-fill" id="barFib" style="background:var(--fibre);width:0%"></div></div></div>
-      </div>
-    </div>
-
-    <div class="section-head">
-      <span id="mealCountLabel">Meals (0)</span>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
-        <button type="button" class="mini-btn" id="copyYesterdayBtn" style="display:none;" onclick="copyYesterdayMeals()">Copy Yesterday</button>
-        <button type="button" class="mini-btn" onclick="openLogModal('history')">Past Meals</button>
-        <button type="button" class="mini-btn" onclick="openLogModal('label')">Scan Label</button>
-      </div>
-    </div>
-    <div id="mealList" onclick="handleMealListClick(event)"></div>
-  </div>
-
-  <div id="viewTrends" style="display:none;">
-    <div class="card">
-      <div class="tracker-row">
-        <div style="font-weight:800;font-size:1rem;">Nutrition Trends</div>
-        <div class="mode-switch" style="margin:0;width:150px;">
-          <button type="button" class="mode-btn active" id="trBtn7" onclick="setTrendDays(7)">7 Days</button>
-          <button type="button" class="mode-btn" id="trBtn30" onclick="setTrendDays(30)">30 Days</button>
-        </div>
-      </div>
-      <div class="stat-grid" id="trendSummaryGrid"></div>
-      <div style="font-size:.78rem;color:var(--muted);margin-top:12px;">Daily Kilocalories (dashed line = target)</div>
-      <div class="chart-box" id="calChartBox"></div>
-    </div>
-    <div class="card">
-      <div class="tracker-row">
-        <div style="font-weight:800;font-size:1rem;">Body Weight Trend</div>
-        <div style="display:flex;align-items:center;gap:6px;">
-          <span style="font-size:.78rem;color:var(--muted);" id="weightDateLbl">Today:</span>
-          <input type="number" step="0.1" id="dailyWeightInput" placeholder="kg" class="gram-input" style="width:72px!important;" onchange="saveDailyWeight()" />
-        </div>
-      </div>
-      <div style="font-size:.78rem;color:var(--muted);margin-top:4px;" id="weightTrendSubtitle">Enter your weight above to track your trend.</div>
-      <div class="chart-box" id="weightChartBox"></div>
-    </div>
-  </div>
-
-  <div id="viewStaples" style="display:none;">
-    <div class="card" style="padding:12px 14px;">
-      <div class="tracker-row">
-        <div>
-          <div style="font-weight:800;font-size:1rem;">Saved Vegan Staples</div>
-          <div style="font-size:.78rem;color:var(--muted);">One-tap logging with locked label macros.</div>
-        </div>
-        <button type="button" class="btn btn-primary" style="padding:8px 13px;font-size:.82rem;" onclick="openLogModal('label')">+ Scan Label</button>
-      </div>
-    </div>
-    <div id="staplesList" onclick="handleStapleClick(event)"></div>
-  </div>
-</main>
-
-<nav class="bottom-nav">
-  <button type="button" class="nav-tab" id="tabStaples" onclick="switchTab('staples')">Staples</button>
-  <button type="button" class="nav-tab" id="tabTrends" onclick="switchTab('trends')">Trends</button>
-  <button type="button" class="nav-log-btn" onclick="openLogModal('meal')">+ Log Meal</button>
-  <button type="button" class="nav-tab active" id="tabToday" onclick="switchTab('today')">Today</button>
-</nav>
-
-<div class="backdrop" id="calendarModal" onclick="if(event.target===this)closeModal('calendarModal')">
-  <div class="sheet">
-    <div class="sheet-head">
-      <div class="sheet-title">Select Date</div>
-      <div style="display:flex;align-items:center;gap:6px;">
-        <button type="button" class="mini-btn" onclick="jumpCalendarToday()">Today</button>
-        <button type="button" class="icon-btn" onclick="closeModal('calendarModal')">✕</button>
-      </div>
-    </div>
-    <div class="cal-nav-bar">
-      <button type="button" class="btn btn-secondary" style="padding:6px 13px;border-radius:12px;" onclick="shiftCalendarMonth(-1)" aria-label="Previous month">‹</button>
-      <div class="cal-month-title" id="calMonthTitle">December 2026</div>
-      <button type="button" class="btn btn-secondary" style="padding:6px 13px;border-radius:12px;" onclick="shiftCalendarMonth(1)" aria-label="Next month">›</button>
-    </div>
-    <div class="cal-weekdays">
-      <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
-    </div>
-    <div class="cal-grid" id="calGrid" onclick="handleCalendarGridClick(event)"></div>
-  </div>
-</div>
-
-<div class="backdrop" id="logModal" onclick="if(event.target===this)closeModal('logModal')">
-  <div class="sheet">
-    <div class="sheet-head"><div class="sheet-title" id="logModalTitle">Log Meal</div><button type="button" class="icon-btn" onclick="closeModal('logModal')">✕</button></div>
-    <div class="mode-switch" id="logModeSwitch">
-      <button type="button" class="mode-btn active" id="modeMealBtn" onclick="setLogMode('meal')">Photo / Text</button>
-      <button type="button" class="mode-btn" id="modeLabelBtn" onclick="setLogMode('label')">-muted);margin-top:2px}
-    .cal-nav-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-    .cal-month-title{font-size:1rem;font-weight:800;text-align:center;flex:1}
-    .cal-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:.72rem;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase}
-    .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-    .cal-day{background:var(--surface-2);border:1px solid transparent;color:var(--text);border-radius:12px;height:44px;padding:0;font-size:.88rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:manipulation}
-    .cal-day.empty{background:transparent;cursor:default;pointer-events:none}
-    .cal-day.today{border-color:var(--accent);color:var(--accent)}
-    .cal-day.selected{background:var(--accent);border-color:var(--accent);color:#062112;font-weight:800}
-    .cal-dot{width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:0}
-    .cal-day.has-meals .cal-dot{opacity:1}
-    .cal-day.selected .cal-dot{background:#062112}
-  </style>
-</head>
-<body>
-
-<header>
-  <div class="brand"><span class="brand-dot"></span>PlantLog</div>
-  <div class="date-nav" id="headerDateNav">
-    <button type="button" class="icon-btn" onclick="shiftDay(-1)" aria-label="Previous day">&#8249;</button>
-    <div class="date-label" onclick="openCalendarModal()" role="button" aria-label="Choose date"><span id="dateLabel">Today</span><span class="date-caret">&#9662;</span></div>
-    <button type="button" class="icon-btn" onclick="shiftDay(1)" aria-label="Next day">&#8250;</button>
-  </div>
-  <button type="button" class="icon-btn settings-btn" onclick="openModal('settingsModal')" aria-label="Settings">
-    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-  </button>
-</header>
-
-<main>
-  <div id="bootWarn" class="card" style="display:block;border-color:var(--danger);color:var(--danger);font-size:.85rem;">Scripts did not finish loading — index.html was cut off during paste. Re-paste the full file ending with &lt;/html&gt;.</div>
-
-  <div id="viewToday">
-    <div id="apiKeyBanner" class="card" style="display:none;border-color:var(--accent);">
-      <div style="font-weight:700;margin-bottom:4px;">Connect your Free Groq API Key</div>
-      <div style="font-size:.84rem;color:var(--muted);">Create a free key at console.groq.com (gsk_...) and paste it once via the top-right gear icon.</div>
-    </div>
-
-    <div class="card">
-      <div class="cal-hero">
-        <div>
-          <div class="cal-big"><span id="totCal">0</span> <span style="font-size:.95rem;color:var(--muted);">kcal</span></div>
-          <div class="cal-sub" id="calRemaining">0 kcal remaining</div>
-        </div>
-        <div class="ring-wrap">
-          <svg viewBox="0 0 76 76">
-            <circle cx="38" cy="38" r="31" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="7" />
-            <circle id="calRing" cx="38" cy="38" r="31" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-dasharray="194.8" stroke-dashoffset="194.8" />
-          </svg>
-          <div class="ring-pct" id="calPct">0%</div>
-        </div>
-      </div>
-      <div class="macro-grid">
-        <div class="macro-pill"><div class="macro-name">Protein</div><div class="macro-val" id="totP">0g</div><div class="macro-goal" id="goalP">/ 130g</div><div class="bar-bg"><div class="bar-fill" id="barP" style="background:var(--protein);width:0%"></div></div></div>
-        <div class="macro-pill"><div class="macro-name">Carbs</div><div class="macro-val" id="totC">0g</div><div class="macro-goal" id="goalC">/ 240g</div><div class="bar-bg"><div class="bar-fill" id="barC" style="background:var(--carbs);width:0%"></div></div></div>
-        <div class="macro-pill"><div class="macro-name">Fat</div><div class="macro-val" id="totF">0g</div><div class="macro-goal" id="goalF">/ 65g</div><div class="bar-bg"><div class="bar-fill" id="barF" style="background:var(--fat);width:0%"></div></div></div>
-        <div class="macro-pill"><div class="macro-name">Fibre</div><div class="macro-val" id="totFib">0g</div><div class="macro-goal" id="goalFib">/ 35g</div><div class="bar-bg"><div class="bar-fill" id="barFib" style="background:var(--fibre);width:0%"></div></div></div>
-      </div>
-    </div>
-
-    <div class="section-head">
-      <span id="mealCountLabel">Meals (0)</span>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
-        <button type="button" class="mini-btn" id="copyYesterdayBtn" style="display:none;" onclick="copyYesterdayMeals()">Copy Yesterday</button>
-        <button type="button" class="mini-btn" onclick="openLogModal('history')">Past Meals</button>
-        <button type="button" class="mini-btn" onclick="openLogModal('label')">Scan Label</button>
-      </div>
-    </div>
-    <div id="mealList" onclick="handleMealListClick(event)"></div>
-  </div>
-
-  <div id="viewTrends" style="display:none;">
-    <div class="card">
-      <div class="tracker-row">
-        <div style="font-weight:800;font-size:1rem;">Nutrition Trends</div>
-        <div class="mode-switch" style="margin:0;width:150px;">
-          <button type="button" class="mode-btn active" id="trBtn7" onclick="setTrendDays(7)">7 Days</button>
-          <button type="button" class="mode-btn" id="trBtn30" onclick="setTrendDays(30)">30 Days</button>
-        </div>
-      </div>
-      <div class="stat-grid" id="trendSummaryGrid"></div>
-      <div style="font-size:.78rem;color:var(--muted);margin-top:12px;">Daily Kilocalories (dashed line = target)</div>
-      <div class="chart-box" id="calChartBox"></div>
-    </div>
-    <div class="card">
-      <div class="tracker-row">
-        <div style="font-weight:800;font-size:1rem;">Body Weight Trend</div>
-        <div style="display:flex;align-items:center;gap:6px;">
-          <span style="font-size:.78rem;color:var(--muted);" id="weightDateLbl">Today:</span>
-          <input type="number" step="0.1" id="dailyWeightInput" placeholder="kg" class="gram-input" style="width:72px!important;" onchange="saveDailyWeight()" />
-        </div>
-      </div>
-      <div style="font-size:.78rem;color:var(--muted);margin-top:4px;" id="weightTrendSubtitle">Enter your weight above to track your trend.</div>
-      <div class="chart-box" id="weightChartBox"></div>
-    </div>
-  </div>
-
-  <div id="viewStaples" style="display:none;">
-    <div class="card" style="padding:12px 14px;">
-      <div class="tracker-row">
-        <div>
-          <div style="font-weight:800;font-size:1rem;">Saved Vegan Staples</div>
-          <div style="font-size:.78rem;color:var(--muted);">One-tap logging with locked label macros.</div>
-        </div>
-        <button type="button" class="btn btn-primary" style="padding:8px 13px;font-size:.82rem;" onclick="openLogModal('label')">+ Scan Label</button>
-      </div>
-    </div>
-    <div id="staplesList" onclick="handleStapleClick(event)"></div>
-  </div>
-</main>
-
-<nav class="bottom-nav">
-  <button type="button" class="nav-tab" id="tabStaples" onclick="switchTab('staples')">Staples</button>
-  <button type="button" class="nav-tab" id="tabTrends" onclick="switchTab('trends')">Trends</button>
-  <button type="button" class="nav-log-btn" onclick="openLogModal('meal')">+ Log Meal</button>
-  <button type="button" class="nav-tab active" id="tabToday" onclick="switchTab('today')">Today</button>
-</nav>
-
-<div class="backdrop" id="calendarModal" onclick="if(event.target===this)closeModal('calendarModal')">
-  <div class="sheet">
-    <div class="sheet-head">
-      <div class="sheet-title">Select Date</div>
-      <div style="display:flex;align-items:center;gap:6px;">
-        <button type="button" class="mini-btn" onclick="jumpCalendarToday()">Today</button>
-        <button type="button" class="icon-btn" onclick="closeModal('calendarModal')">&#10005;</button>
-      </div>
-    </div>
-    <div class="cal-nav-bar">
-      <button type="button" class="btn btn-secondary" style="padding:6px 13px;border-radius:12px;" onclick="shiftCalendarMonth(-1)" aria-label="Previous month">&#8249;</button>
-      <div class="cal-month-title" id="calMonthTitle">December 2026</div>
-      <button type="button" class="btn btn-secondary" style="padding:6px 13px;border-radius:12px;" onclick="shiftCalendarMonth(1)" aria-label="Next month">&#8250;</button>
-    </div>
-    <div class="cal-weekdays">
-      <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
-    </div>
-    <div class="cal-grid" id="calGrid" onclick="handleCalendarGridClick(event)"></div>
-  </div>
-</div>
-
-<div class="backdrop" id="logModal" onclick="if(event.target===this)closeModal('logModal')">
-  <div class="sheet">
-    <div class="sheet-head"><div class="sheet-title" id="logModalTitle">Log Meal</div><button type="button" class="icon-btn" onclick="closeModal('logModal')">&#10005;</button></div>
     <div class="mode-switch" id="logModeSwitch">
       <button type="button" class="mode-btn active" id="modeMealBtn" onclick="setLogMode('meal')">Photo / Text</button>
       <button type="button" class="mode-btn" id="modeLabelBtn" onclick="setLogMode('label')">Nutrition Label</button>
@@ -552,7 +266,7 @@
         <input type="number" id="labelGramsInput" placeholder="e.g. 75" />
       </div>
       <label for="mealNoteInput" id="noteLabel">Meal description / weights / calories</label>
-      <textarea id="mealNoteInput" placeholder="e.g. 55g dried pasta, 115g seitan, or Krispy Kreme donut, 130kcal"></textarea>
+      <textarea id="mealNoteInput" placeholder="e.g. 55g dried pasta, 115g seitan, or Lounge meal (1300kcal total)"></textarea>
       <button type="button" class="btn btn-primary" id="analyzeBtn" style="width:100%;margin-top:12px;" onclick="runAnalysis()">Analyse Meal</button>
     </div>
 
@@ -602,7 +316,7 @@
 
 <div class="backdrop" id="detailModal" onclick="if(event.target===this)closeModal('detailModal')">
   <div class="sheet">
-    <div class="sheet-head"><div class="sheet-title" id="detTitle">Meal Details</div><button type="button" class="icon-btn" onclick="closeModal('detailModal')">&#10005;</button></div>
+    <div class="sheet-head"><div class="sheet-title" id="detTitle">Meal Details</div><button type="button" class="icon-btn" onclick="closeModal('detailModal')">✕</button></div>
     <img id="detPhoto" style="width:100%;max-height:230px;object-fit:cover;border-radius:14px;display:none;margin-bottom:10px;" />
     <div class="card" style="background:var(--surface-2);margin-bottom:10px;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -625,7 +339,7 @@
 
 <div class="backdrop" id="settingsModal" onclick="if(event.target===this)closeModal('settingsModal')">
   <div class="sheet">
-    <div class="sheet-head"><div class="sheet-title">Settings</div><button type="button" class="icon-btn" onclick="closeModal('settingsModal')">&#10005;</button></div>
+    <div class="sheet-head"><div class="sheet-title">Settings</div><button type="button" class="icon-btn" onclick="closeModal('settingsModal')">✕</button></div>
     <label for="setApiKey">Groq API Key (Free at console.groq.com)</label>
     <input type="password" id="setApiKey" placeholder="gsk_..." />
     <label for="setModel">Groq Model (Free Tier: 1,000 req/day)</label>
@@ -646,7 +360,7 @@
         <div><label style="margin-top:2px;">Activity</label><select id="calcAct"><option value="1.375">Light</option><option value="1.55" selected>Moderate</option><option value="1.725">Active</option></select></div>
         <div><label style="margin-top:2px;">Goal</label><select id="calcGoal"><option value="-400">Cut</option><option value="0" selected>Maintain</option><option value="300">Bulk</option></select></div>
       </div>
-      <button type="button" class="btn btn-secondary" style="width:100%;margin-top:8px;padding:8px;font-size:.82rem;" onclick="calculateMacros()">Calculate &amp; Fill Targets</button>
+      <button type="button" class="btn btn-secondary" style="width:100%;margin-top:8px;padding:8px;font-size:.82rem;" onclick="calculateMacros()">Calculate & Fill Targets</button>
     </div>
     <div class="edit-grid">
       <div><label for="setCal">Daily Kilocalories</label><input type="number" id="setCal" /></div>
@@ -710,7 +424,7 @@
   function deletePhoto(id) { if (id) openDB().then(function(db) { db.transaction("photos", "readwrite").objectStore("photos").delete(id); }); }
 
   function round1(n) { return Math.round((Number(n) || 0) * 10) / 10; }
-  function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function esc(s) { return String(s || "").replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">").replace(/"/g, """); }
   function dateKey(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function normalizeSlot(s) {
     if (!s) return "Lunch";
@@ -839,7 +553,7 @@
     document.getElementById("photoPromptSub").textContent = mode === "label" ? "Reads UK/EU per-100g & per-serving panels" : "Or describe your meal below";
     document.getElementById("labelPortionWrap").style.display = mode === "label" ? "block" : "none";
     document.getElementById("noteLabel").textContent = mode === "label" ? "Product name / brand (optional)" : "Meal description / weights / calories";
-    document.getElementById("mealNoteInput").placeholder = mode === "label" ? "e.g. Tofoo or Alpro Soya" : "e.g. 55g dried pasta, 115g seitan, or Krispy Kreme donut, 130kcal";
+    document.getElementById("mealNoteInput").placeholder = mode === "label" ? "e.g. Tofoo or Alpro Soya" : "e.g. 55g dried pasta, 115g seitan, or Lounge meal (1300kcal total)";
     document.getElementById("analyzeBtn").textContent = mode === "label" ? "Read Nutrition Label" : "Analyse Meal";
   }
   function openLogModal(mode) {
@@ -1104,6 +818,9 @@
       .replace(/\s+/g, " ")
       .trim();
   }
+  function isWholeOrRestaurantMeal(q) {
+    return /\b(meal|lounge|restaurant|takeaway|cafe|dinner|lunch|breakfast|brunch|supper|platter|combo|feast|dish|menu|curry|wrap|burger|pizza|lasagne|risotto|paella|ramen|pad thai|burrito|kebab|donut|doughnut|cake|pastry)\b/.test(q);
+  }
   function matchStaple(q) {
     var staples = getStaples();
     for (var i = 0; i < staples.length; i++) {
@@ -1138,39 +855,45 @@
 
   function splitMealClauses(note) {
     var s = String(note || "")
-      .replace(/\(\s*(\d+(?:\.\d+)?\s*(?:kcal|cals?|calories))\s*\)/gi, " $1")
-      .replace(/,\s*(\d+(?:\.\d+)?\s*(?:kcal|cals?|calories))(?=\s*(?:[,+;&\n]|$|\band\b|\bwith\b))/gi, " $1");
+      .replace(/\(\s*([^()]*?\b\d+(?:\.\d+)?\s*(?:kcal|cals?|calories)\b[^()]*?)\s*\)/gi, " $1 ")
+      .replace(/,\s*((?:total|approx\.?|about|around|roughly|est\.?|estimated)?\s*\d+(?:\.\d+)?\s*(?:kcal|cals?|calories)(?:\s*(?:total|approx\.?|estimated))?)(?=\s*(?:[,+;&\n]|$|\band\b|\bwith\b))/gi, " $1");
     return s.split(/[,+;&\n]|\b(?:and|with)\b/i).map(function(x) { return x.trim(); }).filter(Boolean);
   }
   function parseClause(clause) {
     var text = clause, explicitKcal = null, explicitGrams = null;
-    var km = text.match(/(?:^|\s|[-:])(\d+(?:\.\d+)?)\s*(kcal|cals?|calories)\b/i);
+    var km = text.match(/(?:^|\s|[-:(])(\d+(?:\.\d+)?)\s*(kcal|cals?|calories)\b/i);
     if (km) {
       explicitKcal = Math.round(parseFloat(km[1]));
       text = (text.slice(0, km.index) + " " + text.slice(km.index + km[0].length)).trim();
     }
-    var gm = text.match(/(?:^|\s|[-:])(\d+(?:\.\d+)?)\s*(g|ml|tsp|tbsp)\b/i);
+    var gm = text.match(/(?:^|\s|[-:(])(\d+(?:\.\d+)?)\s*(g|ml|tsp|tbsp)\b/i);
     if (gm) {
       var qty = parseFloat(gm[1]), unit = gm[2].toLowerCase();
       explicitGrams = Math.round(qty * (unit === "tsp" ? 5 : (unit === "tbsp" ? 14 : 1)));
       text = (text.slice(0, gm.index) + " " + text.slice(gm.index + gm[0].length)).trim();
     }
-    var fname = text.replace(/^of\s+/i, "").replace(/^[-:()]+|[-:()]+$/g, "").replace(/\s+/g, " ").trim();
+    var fname = text
+      .replace(/\b(?:total|approx\.?|approximately|about|around|roughly|est\.?|estimated)\b/gi, " ")
+      .replace(/^of\s+/i, "")
+      .replace(/^[-:(),]+|[-:(),]+$/g, "")
+      .replace(/\(\s*\)/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
     return { name: fname, explicitKcal: explicitKcal, explicitGrams: explicitGrams };
   }
-  function buildKcalLockedItem(name, explicitKcal, explicitGrams, hit) {
+  function buildKcalLockedItem(name, explicitKcal, explicitGrams, stapleHit) {
     var labelName = name.charAt(0).toUpperCase() + name.slice(1);
-    if (hit) {
-      var refKcal100 = hit.kcal100 || (4 * hit.p100 + 4 * hit.c100 + 9 * hit.f100);
+    if (stapleHit) {
+      var refKcal100 = 4 * stapleHit.p100 + 4 * stapleHit.c100 + 9 * stapleHit.f100;
       var g = explicitGrams > 0 ? explicitGrams : (refKcal100 > 0 ? Math.max(1, Math.round((explicitKcal / refKcal100) * 100)) : 100);
-      var rawP = (hit.p100 * g) / 100, rawC = (hit.c100 * g) / 100, rawF = (hit.f100 * g) / 100, rawFib = (hit.fib100 * g) / 100;
+      var rawP = (stapleHit.p100 * g) / 100, rawC = (stapleHit.c100 * g) / 100, rawF = (stapleHit.f100 * g) / 100, rawFib = (stapleHit.fib100 * g) / 100;
       var rawCal = 4 * rawP + 4 * rawC + 9 * rawF;
       var scale = rawCal > 0 ? (explicitKcal / rawCal) : 1;
       var p = round1(rawP * scale), c = round1(rawC * scale), f = round1(rawF * scale), fib = round1(rawFib * scale);
-      return { name: labelName, grams: g, protein: p, carbs: c, fat: f, fiber: fib, calories: explicitKcal, baseP: p / g, baseC: c / g, baseF: f / g, baseFib: fib / g, baseKcal: explicitKcal / g, source: hit.source };
+      return { name: labelName, grams: g, protein: p, carbs: c, fat: f, fiber: fib, calories: explicitKcal, baseP: p / g, baseC: c / g, baseF: f / g, baseFib: fib / g, baseKcal: explicitKcal / g, source: "Staple" };
     }
     var gDef = explicitGrams > 0 ? explicitGrams : 100;
-    return { name: labelName, grams: gDef, protein: 0, carbs: 0, fat: 0, fiber: 0, calories: explicitKcal, baseP: 0, baseC: 0, baseF: 0, baseFib: 0, baseKcal: explicitKcal / gDef, source: "Manual" };
+    return { name: labelName, grams: gDef, protein: 0, carbs: 0, fat: 0, fiber: 0, calories: explicitKcal, baseP: 0, baseC: 0, baseF: 0, baseFib: 0, baseKcal: explicitKcal / gDef, source: "Exact" };
   }
 
   async function queryOffHost(host, term) {
@@ -1199,19 +922,18 @@
     if (!hit) hit = await queryOffHost("world.openfoodfacts.org", cleanBase || q);
     return hit;
   }
-  async function parseLocalTextAsync(note) {
+  function parseLocalTextSync(note) {
     var parts = splitMealClauses(note);
     if (!parts.length) return { items: [], allMatched: false, title: "" };
     var items = [], allMatched = true, titleParts = [];
     for (var i = 0; i < parts.length; i++) {
       var parsed = parseClause(parts[i]);
       if (!parsed.name) { allMatched = false; continue; }
-      titleParts.push(parsed.name.charAt(0).toUpperCase() + parsed.name.slice(1));
+      var capName = parsed.name.charAt(0).toUpperCase() + parsed.name.slice(1);
+      titleParts.push(capName);
       var q = normFood(parsed.name);
       if (parsed.explicitKcal !== null && parsed.explicitKcal >= 0) {
-        var hitK = matchStaple(q) || matchUkDb(q);
-        if (!hitK && q.length >= 3) hitK = await lookupOff(q);
-        items.push(buildKcalLockedItem(parsed.name, parsed.explicitKcal, parsed.explicitGrams, hitK));
+        items.push(buildKcalLockedItem(parsed.name, parsed.explicitKcal, parsed.explicitGrams, matchStaple(q)));
         continue;
       }
       if (parsed.explicitGrams && parsed.explicitGrams > 0) {
@@ -1220,7 +942,7 @@
           var g = parsed.explicitGrams;
           var p = round1((hitG.p100 * g) / 100), c = round1((hitG.c100 * g) / 100), f = round1((hitG.f100 * g) / 100), fib = round1((hitG.fib100 * g) / 100);
           var cal = Math.round(4 * p + 4 * c + 9 * f);
-          items.push({ name: parsed.name.charAt(0).toUpperCase() + parsed.name.slice(1), grams: g, protein: p, carbs: c, fat: f, fiber: fib, calories: cal, baseP: hitG.p100 / 100, baseC: hitG.c100 / 100, baseF: hitG.f100 / 100, baseFib: hitG.fib100 / 100, baseKcal: cal / g, source: hitG.source });
+          items.push({ name: capName, grams: g, protein: p, carbs: c, fat: f, fiber: fib, calories: cal, baseP: hitG.p100 / 100, baseC: hitG.c100 / 100, baseF: hitG.f100 / 100, baseFib: hitG.fib100 / 100, baseKcal: cal / g, source: hitG.source });
           continue;
         }
       }
@@ -1240,13 +962,28 @@
     return null;
   }
   async function resolveIngredientMacros(rawItem) {
-    var name = String(rawItem.name || "Ingredient").trim(), g = Math.max(1, Math.round(+rawItem.grams || 0)), q = normFood(name);
+    var name = String(rawItem.name || "Ingredient").trim(), g = Math.max(1, Math.round(+rawItem.grams || 100)), q = normFood(name);
     var forcedKcal = (+rawItem.target_calories > 0) ? Math.round(+rawItem.target_calories) : findExplicitKcalForName(name);
-    var hit = matchStaple(q) || matchUkDb(q);
-    if (!hit && q.length >= 3) hit = await lookupOff(q);
-    if (!hit) hit = { p100: (round1(rawItem.protein) / g) * 100, c100: (round1(rawItem.carbs) / g) * 100, f100: (round1(rawItem.fat) / g) * 100, fib100: (round1(rawItem.fiber) / g) * 100, source: "AI" };
     if (forcedKcal !== null && forcedKcal >= 0) {
-      return buildKcalLockedItem(name, forcedKcal, g, hit);
+      return buildKcalLockedItem(name, forcedKcal, g, matchStaple(q));
+    }
+    var stapleHit = matchStaple(q);
+    if (stapleHit) {
+      var sp = round1((stapleHit.p100 * g) / 100), sc = round1((stapleHit.c100 * g) / 100), sf = round1((stapleHit.f100 * g) / 100), sfib = round1((stapleHit.fib100 * g) / 100);
+      var scal = Math.round(4 * sp + 4 * sc + 9 * sf);
+      return { name: name, grams: g, protein: sp, carbs: sc, fat: sf, fiber: sfib, calories: scal, baseP: stapleHit.p100 / 100, baseC: stapleHit.c100 / 100, baseF: stapleHit.f100 / 100, baseFib: stapleHit.fib100 / 100, baseKcal: scal / g, source: "Staple" };
+    }
+    if (isWholeOrRestaurantMeal(q)) {
+      var wp = round1(rawItem.protein), wc = round1(rawItem.carbs), wf = round1(rawItem.fat), wfib = round1(rawItem.fiber);
+      var wcal = Math.round(+rawItem.calories || 0) || Math.round(4 * wp + 4 * wc + 9 * wf);
+      return { name: name, grams: g, protein: wp, carbs: wc, fat: wf, fiber: wfib, calories: wcal, baseP: wp / g, baseC: wc / g, baseF: wf / g, baseFib: wfib / g, baseKcal: wcal / g, source: "AI" };
+    }
+    var hit = matchUkDb(q);
+    if (!hit && q.length >= 3) hit = await lookupOff(q);
+    if (!hit) {
+      var ap = round1(rawItem.protein), ac = round1(rawItem.carbs), af = round1(rawItem.fat), afib = round1(rawItem.fiber);
+      var acal = Math.round(+rawItem.calories || 0) || Math.round(4 * ap + 4 * ac + 9 * af);
+      return { name: name, grams: g, protein: ap, carbs: ac, fat: af, fiber: afib, calories: acal, baseP: ap / g, baseC: ac / g, baseF: af / g, baseFib: afib / g, baseKcal: acal / g, source: "AI" };
     }
     var p = round1((hit.p100 * g) / 100), c = round1((hit.c100 * g) / 100), f = round1((hit.f100 * g) / 100), fib = round1((hit.fib100 * g) / 100);
     var cal = hit.kcal100 ? Math.round((hit.kcal100 * g) / 100) : Math.round(4 * p + 4 * c + 9 * f);
@@ -1280,8 +1017,8 @@
   }
   function buildPrompt(note, isRef) {
     if (isRef) {
-      var curList = (draftAnalysis.ingredients || []).map(function(x) { return { name: x.name, grams: x.grams }; });
-      return "Update this vegan ingredient list for the correction. Use standard lowercase UK food names with 'dried' or 'cooked' where relevant.\nCurrent: " + JSON.stringify(curList) + "\nCorrection: " + note + '\nReply ONLY with JSON:\n{"name":"Title","reasoning_summary":"What changed","ingredients":[{"name":"food name","grams":0,"protein":0.0,"carbs":0.0,"fat":0.0,"fiber":0.0}]}';
+      var curList = (draftAnalysis.ingredients || []).map(function(x) { return { name: x.name, grams: x.grams, calories: x.calories }; });
+      return "Update this vegan meal/ingredient list for the correction.\nCurrent: " + JSON.stringify(curList) + "\nCorrection: " + note + '\nReply ONLY with JSON:\n{"name":"Title","reasoning_summary":"What changed","ingredients":[{"name":"item name","grams":100,"calories":0,"protein":0.0,"carbs":0.0,"fat":0.0,"fiber":0.0}]}';
     }
     if (logMode === "label") {
       var g = parseFloat(document.getElementById("labelGramsInput").value);
@@ -1290,7 +1027,7 @@
     var contextLine = currentPhotoDataUrl && note
       ? ("Use BOTH the attached meal photo and the user's description below:\nMeal: " + note)
       : (note ? ("Meal: " + note) : "Analyse the attached meal photo.");
-    return 'List EVERY individual vegan ingredient separately with its weight in grams (including cooking oils/sauces). Keep every exact weight specified by the user. If the user specifies exact calories for an item (e.g. "130kcal"), set "target_calories" to that exact number and scale its macros to match. For unweighed ingredients without calories, estimate realistic single-portion UK weights in grams (do NOT default every item to 100g). Use clean UK food names with "dried", "raw", or "cooked" where relevant. Reply ONLY with JSON:\n{"name":"Meal title","reasoning_summary":"1-sentence note","ingredients":[{"name":"food name","grams":0,"target_calories":0,"protein":0.0,"carbs":0.0,"fat":0.0,"fiber":0.0}]}\n' + contextLine;
+    return 'Rules:\n1. If the user enters a restaurant, cafe, takeaway, or named whole meal without listing individual ingredients (e.g. "Lounge meal"), return ONLY ONE ingredient using that exact meal name with a realistic total calorie and macro estimate—NEVER invent or split into speculative raw ingredients.\n2. Only split into multiple ingredients when the user explicitly lists separate ingredients or distinct items are visibly separate in a photo.\n3. Keep every exact weight and exact calorie figure specified by the user.\nReply ONLY with JSON:\n{"name":"Meal title","reasoning_summary":"1-sentence note","ingredients":[{"name":"meal or ingredient name","grams":100,"calories":0,"target_calories":0,"protein":0.0,"carbs":0.0,"fat":0.0,"fiber":0.0}]}\n' + contextLine;
   }
   async function callGroq(promptText, includeImage) {
     var cfg = getSettings();
@@ -1322,7 +1059,7 @@
           return { name: x.name || "Product", grams: g, protein: p, carbs: c, fat: f, fiber: fib, calories: cal, baseP: p / g, baseC: c / g, baseF: f / g, baseFib: fib / g, baseKcal: cal / g, source: "Label" };
         });
       } else {
-        setStatus("Looking up macros in UK DB / Open Food Facts...", false, false);
+        setStatus("Resolving nutrition values...", false, false);
         for (var i = 0; i < rawList.length; i++) ings.push(await resolveIngredientMacros(rawList[i]));
       }
       return { parsed: parsed, ings: ings, usedModel: data.model || model };
@@ -1343,31 +1080,30 @@
       }
     });
 
-    var btn = document.getElementById("analyzeBtn"); btn.disabled = true;
-    try {
-      var localParsed = (!currentPhotoDataUrl && logMode === "meal") ? await parseLocalTextAsync(note) : { items: [], allMatched: false, title: "" };
-      if (localParsed.allMatched) {
+    var localParsed = (!currentPhotoDataUrl && logMode === "meal") ? parseLocalTextSync(note) : { items: [], allMatched: false, title: "" };
+    if (localParsed.allMatched) {
+      draftAnalysis = { name: localParsed.title || note, note: note, ingredients: localParsed.items };
+      recalcFromIngredients(true);
+      setStatus("Resolved: " + Math.round(localParsed.items.reduce(function(s, x) { return s + x.calories; }, 0)) + " kcal.", false, false);
+      return;
+    }
+    if (!getSettings().groqKey) {
+      if (localParsed.items.length) {
         draftAnalysis = { name: localParsed.title || note, note: note, ingredients: localParsed.items };
         recalcFromIngredients(true);
-        setStatus("Resolved: " + Math.round(localParsed.items.reduce(function(s, x) { return s + x.calories; }, 0)) + " kcal.", false, false);
+        setStatus("Matched items locally. Add a free Groq key in Settings for photos or unweighed meals.", false, true);
         return;
       }
-      if (!getSettings().groqKey) {
-        if (localParsed.items.length) {
-          draftAnalysis = { name: localParsed.title || note, note: note, ingredients: localParsed.items };
-          recalcFromIngredients(true);
-          setStatus("Matched items locally. Add a free Groq key in Settings for photos or unweighed meals.", false, true);
-          return;
-        }
-        openModal("settingsModal");
-        return;
-      }
+      openModal("settingsModal");
+      return;
+    }
+    var btn = document.getElementById("analyzeBtn"); btn.disabled = true;
+    try {
       var out = await callGroq(buildPrompt(note, false), true);
       draftAnalysis = { name: out.parsed.name || localParsed.title || note || "Logged Meal", note: out.parsed.reasoning_summary || note, ingredients: out.ings };
       recalcFromIngredients(true); setStatus((out.parsed.reasoning_summary || "Done") + " (" + out.usedModel + ")", false, false);
     } catch (err) {
-      var msg = err.message || "Analysis failed.";
-      setStatus(msg, true, true);
+      setStatus(err.message || "Analysis failed.", true, true);
     } finally { btn.disabled = false; }
   }
   async function runRefinement() {
