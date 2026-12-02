@@ -756,7 +756,7 @@
         if (q === k) return { p100: row.p, c100: row.c, f100: row.f, fib100: row.fib, source: "UK DB" };
         var kTokens = k.split(" ");
         var allTokensInQ = kTokens.every(function(tok) { return qTokens.indexOf(tok) !== -1; });
-        if (q.indexOf(k) !== -1 || k.indexOf(q) !== -1 || allTokensInQ) {
+        if (allTokensInQ || k.indexOf(q) !== -1) {
           var score = k.length + (allTokensInQ ? 4 : 0) + (keyIsDry === wantsDry ? 6 : 0);
           if (score > bestScore) { bestScore = score; best = row; }
         }
@@ -765,7 +765,7 @@
     return best ? { p100: best.p, c100: best.c, f100: best.f, fib100: best.fib, source: "UK DB" } : null;
   }
   function parseLocalTextExact(note) {
-    var parts = String(note || "").split(/[+;&\n]|\b(?:and|with)\b|,(?=\s*\d)/i).map(function(s) { return s.trim(); }).filter(Boolean);
+    var parts = String(note || "").split(/[,+;&\n]|\b(?:and|with)\b/i).map(function(s) { return s.trim(); }).filter(Boolean);
     if (!parts.length) return { items: [], allMatched: false };
     var items = [], allMatched = true;
     for (var i = 0; i < parts.length; i++) {
@@ -856,7 +856,7 @@
     var contextLine = currentPhotoDataUrl && note
       ? ("Use BOTH the attached meal photo and the user's description below:\nMeal: " + note)
       : (note ? ("Meal: " + note) : "Analyse the attached meal photo.");
-    return 'Identify all vegan ingredients and gram weights (including cooking oils/sauces). Keep any exact weights given by the user. For ingredients without a given weight, estimate a realistic single-serving UK portion weight in grams (from the photo if provided, otherwise typical culinary amounts—do NOT default everything to 100g; e.g. half an aubergine ~130g, half a pepper ~75g, handful of spinach ~40g, 1 tbsp oil ~14g). Use clean UK names with "dried", "raw", or "cooked" where relevant. Reply ONLY with JSON:\n{"name":"Meal title","reasoning_summary":"1-sentence note","ingredients":[{"name":"food name","grams":0,"protein":0.0,"carbs":0.0,"fat":0.0,"fiber":0.0}]}\n' + contextLine;
+    return 'List EVERY individual vegan ingredient separately with its weight in grams (including cooking oils/sauces). Keep every exact weight specified by the user (e.g. "55g dried wholewheat fusilli" -> 55, "115g seitan" -> 115). For each unweighed ingredient, estimate a realistic single-portion UK weight in grams from the photo if provided, or typical home-cooked portion sizes (e.g. ~120g aubergine, ~80g peppers, ~120g tomato sauce—do NOT use 100g across every item). Use clean UK food names with "dried", "raw", or "cooked" where relevant. Reply ONLY with JSON:\n{"name":"Meal title","reasoning_summary":"1-sentence note","ingredients":[{"name":"food name","grams":0,"protein":0.0,"carbs":0.0,"fat":0.0,"fiber":0.0}]}\n' + contextLine;
   }
   async function callGroq(promptText, includeImage) {
     var cfg = getSettings();
