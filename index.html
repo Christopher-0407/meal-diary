@@ -112,8 +112,8 @@
 
   <div id="viewToday">
     <div id="apiKeyBanner" class="card" style="display:none;border-color:var(--accent);">
-      <div style="font-weight:700;margin-bottom:4px;">Connect your OpenRouter API Key</div>
-      <div style="font-size:.84rem;color:var(--muted);margin-bottom:10px;">Paste your OpenRouter key (sk-or-v1-...) once in Settings.</div>
+      <div style="font-weight:700;margin-bottom:4px;">Connect your Free Groq API Key</div>
+      <div style="font-size:.84rem;color:var(--muted);margin-bottom:10px;">Create a free key at console.groq.com (gsk_...) and paste it once in Settings.</div>
       <button type="button" class="btn btn-primary" style="width:100%;" onclick="openModal('settingsModal')">Open Settings</button>
     </div>
 
@@ -293,18 +293,13 @@
 <div class="backdrop" id="settingsModal" onclick="if(event.target===this)closeModal('settingsModal')">
   <div class="sheet">
     <div class="sheet-head"><div class="sheet-title">Settings</div><button type="button" class="icon-btn" onclick="closeModal('settingsModal')">&#10005;</button></div>
-    <label for="setApiKey">OpenRouter API Key</label>
-    <input type="password" id="setApiKey" placeholder="sk-or-v1-..." />
-    <label for="setModel">Ingredient &amp; Vision Model</label>
+    <label for="setApiKey">Groq API Key (Free at console.groq.com)</label>
+    <input type="password" id="setApiKey" placeholder="gsk_..." />
+    <label for="setModel">Groq Model (Free Tier: 1,000 req/day)</label>
     <select id="setModel">
-      <option value="nvidia/nemotron-3.5-super-vl:free">nvidia/nemotron-3.5-super-vl:free (120B Vision · Free)</option>
-      <option value="nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free">nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free (30B Omni · Free)</option>
-      <option value="google/gemma-4-26b-a4b-it:free">google/gemma-4-26b-a4b-it:free (26B Vision · Free)</option>
-      <option value="google/gemma-4-31b-it:free">google/gemma-4-31b-it:free (31B Vision · Free)</option>
-      <option value="google/gemma-4-31b-it">google/gemma-4-31b-it (Paid Credits)</option>
-      <option value="deepseek/deepseek-v4.1-flash">deepseek/deepseek-v4.1-flash (Paid Credits)</option>
-      <option value="openai/gpt-6-luna">openai/gpt-6-luna (Paid Credits)</option>
-      <option value="anthropic/claude-sonnet-5.5">anthropic/claude-sonnet-5.5 (Paid Credits)</option>
+      <option value="qwen/qwen3.8-27b">qwen/qwen3.8-27b (Vision + Text · 450 tok/s)</option>
+      <option value="openai/gpt-oss-120b">openai/gpt-oss-120b (Text · 500 tok/s)</option>
+      <option value="openai/gpt-oss-20b">openai/gpt-oss-20b (Text · 1,000 tok/s)</option>
     </select>
     <div class="card" style="background:var(--surface-2);margin-top:12px;padding:11px;">
       <div style="font-weight:700;font-size:.86rem;margin-bottom:6px;">Macro Target Calculator</div>
@@ -340,16 +335,17 @@
   if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(function(r) { r.forEach(function(x) { x.unregister(); }); }).catch(function() {});
   if ("caches" in window) caches.keys().then(function(k) { k.forEach(function(x) { caches.delete(x); }); }).catch(function() {});
 
-  var DEFAULT_SETTINGS = { apiKey: "", model: "nvidia/nemotron-3.5-super-vl:free", cal: 2100, p: 130, c: 240, f: 65, fib: 35 };
-  var VALID_MODELS = ["nvidia/nemotron-3.5-super-vl:free","nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","google/gemma-4-26b-a4b-it:free","google/gemma-4-31b-it:free","google/gemma-4-31b-it","deepseek/deepseek-v4.1-flash","openai/gpt-6-luna","anthropic/claude-sonnet-5.5"];
+  var GROQ_VISION_MODEL = "qwen/qwen3.8-27b";
+  var DEFAULT_SETTINGS = { groqKey: "", model: GROQ_VISION_MODEL, cal: 2100, p: 130, c: 240, f: 65, fib: 35 };
+  var VALID_MODELS = ["qwen/qwen3.8-27b","openai/gpt-oss-120b","openai/gpt-oss-20b"];
   var selectedDate = new Date(), currentPhotoDataUrl = null, draftAnalysis = null, logMode = "meal", trendDays = 7;
 
   function safeArr(k) { try { var v = JSON.parse(localStorage.getItem(k) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   function safeObj(k) { try { var v = JSON.parse(localStorage.getItem(k) || "{}"); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch (e) { return {}; } }
   function getSettings() {
     var cfg = Object.assign({}, DEFAULT_SETTINGS, safeObj("pl_settings"));
-    if (cfg.apiKey && cfg.apiKey.indexOf("sk-or-") !== 0) cfg.apiKey = "";
-    if (VALID_MODELS.indexOf(cfg.model) === -1) cfg.model = "nvidia/nemotron-3.5-super-vl:free";
+    if (cfg.groqKey && cfg.groqKey.indexOf("gsk_") !== 0) cfg.groqKey = "";
+    if (VALID_MODELS.indexOf(cfg.model) === -1) cfg.model = GROQ_VISION_MODEL;
     return cfg;
   }
   function getEntries() { return safeArr("pl_entries"); }
@@ -400,7 +396,7 @@
     document.querySelectorAll(".backdrop.open").forEach(function(el) { el.classList.remove("open"); });
     if (id === "settingsModal") {
       var cfg = getSettings();
-      document.getElementById("setApiKey").value = cfg.apiKey;
+      document.getElementById("setApiKey").value = cfg.groqKey;
       document.getElementById("setModel").value = cfg.model;
       document.getElementById("setCal").value = cfg.cal;
       document.getElementById("setP").value = cfg.p;
@@ -624,25 +620,29 @@
     }
     return 'Identify all vegan ingredients and gram weights (including cooking oils/sauces). Use clean generic names with "dried", "raw", or "cooked" where relevant. Reply ONLY with JSON:\n{"name":"Meal title","reasoning_summary":"1-sentence note","ingredients":[{"name":"food name","grams":0,"protein":0.0,"carbs":0.0,"fat":0.0,"fiber":0.0}]}\n' + (note ? "Meal: " + note : "Analyse the attached meal photo.");
   }
-  async function callOpenRouter(promptText, includeImage) {
-    var cfg = getSettings(), model = cfg.model;
-    var userContent = includeImage && currentPhotoDataUrl ? [{ type: "text", text: promptText }, { type: "image_url", image_url: { url: currentPhotoDataUrl } }] : promptText;
-    setStatus("Extracting ingredients with " + model + "...", false, false);
-    var ctrl = new AbortController(), timer = setTimeout(function() { ctrl.abort(); }, 60000);
+  async function callGroq(promptText, includeImage) {
+    var cfg = getSettings();
+    var hasImg = !!(includeImage && currentPhotoDataUrl);
+    var model = hasImg ? GROQ_VISION_MODEL : cfg.model;
+    var userContent = hasImg ? [{ type: "text", text: promptText }, { type: "image_url", image_url: { url: currentPhotoDataUrl } }] : promptText;
+    var payload = { model: model, temperature: 0.1, max_tokens: 1800, messages: [{ role: "user", content: userContent }] };
+    if (model === GROQ_VISION_MODEL) payload.reasoning_effort = "none";
+    setStatus("Analysing with Groq (" + model + ")...", false, false);
+    var ctrl = new AbortController(), timer = setTimeout(function() { ctrl.abort(); }, 45000);
     try {
-      var res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      var res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST", signal: ctrl.signal,
-        headers: { "Authorization": "Bearer " + cfg.apiKey, "Content-Type": "application/json", "HTTP-Referer": "https://christopher-0407.github.io/meal-diary/", "X-Title": "PlantLog" },
-        body: JSON.stringify({ model: model, temperature: 0, max_tokens: 1800, reasoning: { enabled: false }, messages: [{ role: "user", content: userContent }] })
+        headers: { "Authorization": "Bearer " + cfg.groqKey, "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
       });
       clearTimeout(timer);
       var data = await res.json();
       if (!res.ok) {
-        var d = (data && data.error && ((data.error.metadata && data.error.metadata.raw) || data.error.message)) || ("Error " + res.status);
-        throw new Error(typeof d === "string" ? d : JSON.stringify(d));
+        var d = (data && data.error && data.error.message) || ("Groq error " + res.status);
+        throw new Error(String(d));
       }
       var msgObj = (data.choices && data.choices[0] && data.choices[0].message) || {};
-      var parsed = extractJsonObject(msgObj.content || msgObj.reasoning || "");
+      var parsed = extractJsonObject(msgObj.content || "");
       var rawList = Array.isArray(parsed.ingredients) ? parsed.ingredients : [], ings = [];
       if (logMode === "label") {
         ings = rawList.map(function(x) {
@@ -654,7 +654,7 @@
         for (var i = 0; i < rawList.length; i++) ings.push(await resolveIngredientMacros(rawList[i]));
       }
       return { parsed: parsed, ings: ings, usedModel: data.model || model };
-    } catch (e) { clearTimeout(timer); throw (e.name === "AbortError" ? new Error(model + " timed out after 60s") : e); }
+    } catch (e) { clearTimeout(timer); throw (e.name === "AbortError" ? new Error("Groq timed out after 45s") : e); }
   }
   async function runAnalysis() {
     var noteEl = document.getElementById("mealNoteInput");
@@ -669,11 +669,11 @@
       setStatus("Resolved from UK DB / Staples: " + Math.round(localParsed.items.reduce(function(s, x) { return s + x.calories; }, 0)) + " kcal.", false, false);
       return;
     }
-    if (!getSettings().apiKey) {
+    if (!getSettings().groqKey) {
       if (localParsed.items.length) {
         draftAnalysis = { name: note, note: "Matched weighed items in UK DB / Staples", ingredients: localParsed.items };
         recalcFromIngredients(true);
-        setStatus("Matched weighed items locally. Add an OpenRouter key in Settings for photos or unweighed meals.", false, true);
+        setStatus("Matched weighed items locally. Add a free Groq key in Settings for photos or unweighed meals.", false, true);
         return;
       }
       openModal("settingsModal");
@@ -681,7 +681,7 @@
     }
     var btn = document.getElementById("analyzeBtn"); btn.disabled = true;
     try {
-      var out = await callOpenRouter(buildPrompt(note, false), true);
+      var out = await callGroq(buildPrompt(note, false), true);
       draftAnalysis = { name: out.parsed.name || note || "Logged Meal", note: out.parsed.reasoning_summary || note, ingredients: out.ings };
       recalcFromIngredients(true); setStatus((out.parsed.reasoning_summary || "Done") + " (" + out.usedModel + ")", false, false);
     } catch (err) {
@@ -689,7 +689,7 @@
       if (localParsed.items.length) {
         draftAnalysis = { name: note, note: "Resolved weighed items from UK DB / Staples", ingredients: localParsed.items };
         recalcFromIngredients(true);
-        setStatus("AI unavailable (" + msg + ") — matched weighed items locally instead.", true, true);
+        setStatus("Groq unavailable (" + msg + ") — matched weighed items locally instead.", true, true);
       } else { setStatus(msg, true, true); }
     } finally { btn.disabled = false; }
   }
@@ -697,7 +697,7 @@
     var corr = document.getElementById("refineInput").value.trim(); if (!corr || !draftAnalysis) return;
     var btn = document.getElementById("refineBtn"); btn.disabled = true;
     try {
-      var out = await callOpenRouter(buildPrompt(corr, true), false);
+      var out = await callGroq(buildPrompt(corr, true), false);
       draftAnalysis = { name: out.parsed.name || draftAnalysis.name, note: out.parsed.reasoning_summary || draftAnalysis.note, ingredients: out.ings };
       document.getElementById("refineInput").value = ""; recalcFromIngredients(true); setStatus((out.parsed.reasoning_summary || "Refined") + " (" + out.usedModel + ")", false, false);
     } catch (err) { setStatus(err.message || "Refinement failed.", true, true); } finally { btn.disabled = false; }
@@ -760,7 +760,7 @@
   }
   async function render() {
     var cfg = getSettings(), k = dateKey(selectedDate);
-    document.getElementById("apiKeyBanner").style.display = cfg.apiKey ? "none" : "block";
+    document.getElementById("apiKeyBanner").style.display = cfg.groqKey ? "none" : "block";
     document.getElementById("dateLabel").textContent = formatDateLabel(selectedDate);
     var allEntries = getEntries(), entries = allEntries.filter(function(e) { return e.date === k; });
     var yKey = dateKey(new Date(selectedDate.getTime() - 86400000));
@@ -868,7 +868,7 @@
     document.getElementById("setCal").value = cal; document.getElementById("setP").value = p; document.getElementById("setC").value = Math.max(50, Math.round((cal - p * 4 - f * 9) / 4)); document.getElementById("setF").value = f; document.getElementById("setFib").value = Math.round((cal / 1000) * 16);
   }
   function saveSettings() {
-    localStorage.setItem("pl_settings", JSON.stringify({ apiKey: document.getElementById("setApiKey").value.trim(), model: document.getElementById("setModel").value, cal: +document.getElementById("setCal").value || 2100, p: +document.getElementById("setP").value || 130, c: +document.getElementById("setC").value || 240, f: +document.getElementById("setF").value || 65, fib: +document.getElementById("setFib").value || 35 }));
+    localStorage.setItem("pl_settings", JSON.stringify({ groqKey: document.getElementById("setApiKey").value.trim(), model: document.getElementById("setModel").value, cal: +document.getElementById("setCal").value || 2100, p: +document.getElementById("setP").value || 130, c: +document.getElementById("setC").value || 240, f: +document.getElementById("setF").value || 65, fib: +document.getElementById("setFib").value || 35 }));
     closeModal("settingsModal"); render();
   }
   function exportBackup() { var blob = new Blob([JSON.stringify({ entries: getEntries(), staples: getStaples(), daily: getAllDaily() }, null, 2)], { type: "application/json" }); var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "plantlog-" + dateKey(new Date()) + ".json"; a.click(); }
