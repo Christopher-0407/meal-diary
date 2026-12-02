@@ -383,7 +383,7 @@
 
   var selectedDate = new Date(), currentPhotoDataUrl = null, draftAnalysis = null, logMode = "meal", trendDays = 7;
   function round1(n) { return Math.round((Number(n) || 0) * 10) / 10; }
-  function esc(s) { return String(s || "").replace(/[&<>"']/g, function(m) { return { "&": "&", "<": "<", ">": ">", '"': """, "'": "'" }[m]; }); }
+  function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function dateKey(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function defaultMealSlot() { var h = new Date().getHours(); return h < 11 ? "Breakfast" : h < 15 ? "Lunch" : h < 21 ? "Dinner" : "Snacks"; }
   function formatDateLabel(d) {
