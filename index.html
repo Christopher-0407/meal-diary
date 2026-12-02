@@ -427,7 +427,7 @@
     document.getElementById("photoPromptSub").textContent = mode === "label" ? "Reads UK/EU per-100g & per-serving panels" : "Or describe your meal below";
     document.getElementById("labelPortionWrap").style.display = mode === "label" ? "block" : "none";
     document.getElementById("noteLabel").textContent = mode === "label" ? "Product name / brand (optional)" : "Meal description / weights / cooking oils";
-    document.getElementById("mealNoteInput").placeholder = mode === "label" ? "e.g. Tofoo Naked Tofu or Alpro High Protein Soya" : "e.g. 55g dried fusilli, 115g cooked seitan, pan-fried in 1 tsp rapeseed oil";
+    document.getElementById("mealNoteInput").placeholder = mode === "label" ? "e.g. Tofoo or Alpro Soya" : "e.g. 55g pasta, 115g seitan, 1 tsp oil";
     document.getElementById("analyzeBtn").textContent = mode === "label" ? "Read Nutrition Label" : "Analyse Meal";
   }
   function openLogModal(mode) {
