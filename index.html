@@ -113,6 +113,149 @@
 <header>
   <div class="brand"><span class="brand-dot"></span>PlantLog</div>
   <div class="date-nav" id="headerDateNav">
+    <button type="button" class="icon-btn" onclick="shiftDay(-1)" aria-label="Previous day">‹</button>
+    <div class="date-label" onclick="openCalendarModal()" role="button" aria-label="Choose date"><span id="dateLabel">Today</span><span class="date-caret">▾</span></div>
+    <button type="button" class="icon-btn" onclick="shiftDay(1)" aria-label="Next day">›</button>
+  </div>
+  <button type="button" class="icon-btn settings-btn" onclick="openModal('settingsModal')" aria-label="Settings">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+  </button>
+</header>
+
+<main>
+  <div id="bootWarn" class="card" style="display:block;border-color:var(--danger);color:var(--danger);font-size:.85rem;">Scripts did not finish loading — index.html was cut off during paste. Re-paste the full file ending with </html>.</div>
+
+  <div id="viewToday">
+    <div id="apiKeyBanner" class="card" style="display:none;border-color:var(--accent);">
+      <div style="font-weight:700;margin-bottom:4px;">Connect your Free Groq API Key</div>
+      <div style="font-size:.84rem;color:var(--muted);">Create a free key at console.groq.com (gsk_...) and paste it once via the top-right gear icon.</div>
+    </div>
+
+    <div class="card">
+      <div class="cal-hero">
+        <div>
+          <div class="cal-big"><span id="totCal">0</span> <span style="font-size:.95rem;color:var(--muted);">kcal</span></div>
+          <div class="cal-sub" id="calRemaining">0 kcal remaining</div>
+        </div>
+        <div class="ring-wrap">
+          <svg viewBox="0 0 76 76">
+            <circle cx="38" cy="38" r="31" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="7" />
+            <circle id="calRing" cx="38" cy="38" r="31" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-dasharray="194.8" stroke-dashoffset="194.8" />
+          </svg>
+          <div class="ring-pct" id="calPct">0%</div>
+        </div>
+      </div>
+      <div class="macro-grid">
+        <div class="macro-pill"><div class="macro-name">Protein</div><div class="macro-val" id="totP">0g</div><div class="macro-goal" id="goalP">/ 130g</div><div class="bar-bg"><div class="bar-fill" id="barP" style="background:var(--protein);width:0%"></div></div></div>
+        <div class="macro-pill"><div class="macro-name">Carbs</div><div class="macro-val" id="totC">0g</div><div class="macro-goal" id="goalC">/ 240g</div><div class="bar-bg"><div class="bar-fill" id="barC" style="background:var(--carbs);width:0%"></div></div></div>
+        <div class="macro-pill"><div class="macro-name">Fat</div><div class="macro-val" id="totF">0g</div><div class="macro-goal" id="goalF">/ 65g</div><div class="bar-bg"><div class="bar-fill" id="barF" style="background:var(--fat);width:0%"></div></div></div>
+        <div class="macro-pill"><div class="macro-name">Fibre</div><div class="macro-val" id="totFib">0g</div><div class="macro-goal" id="goalFib">/ 35g</div><div class="bar-bg"><div class="bar-fill" id="barFib" style="background:var(--fibre);width:0%"></div></div></div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <span id="mealCountLabel">Meals (0)</span>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+        <button type="button" class="mini-btn" id="copyYesterdayBtn" style="display:none;" onclick="copyYesterdayMeals()">Copy Yesterday</button>
+        <button type="button" class="mini-btn" onclick="openLogModal('history')">Past Meals</button>
+        <button type="button" class="mini-btn" onclick="openLogModal('label')">Scan Label</button>
+      </div>
+    </div>
+    <div id="mealList" onclick="handleMealListClick(event)"></div>
+  </div>
+
+  <div id="viewTrends" style="display:none;">
+    <div class="card">
+      <div class="tracker-row">
+        <div style="font-weight:800;font-size:1rem;">Nutrition Trends</div>
+        <div class="mode-switch" style="margin:0;width:150px;">
+          <button type="button" class="mode-btn active" id="trBtn7" onclick="setTrendDays(7)">7 Days</button>
+          <button type="button" class="mode-btn" id="trBtn30" onclick="setTrendDays(30)">30 Days</button>
+        </div>
+      </div>
+      <div class="stat-grid" id="trendSummaryGrid"></div>
+      <div style="font-size:.78rem;color:var(--muted);margin-top:12px;">Daily Kilocalories (dashed line = target)</div>
+      <div class="chart-box" id="calChartBox"></div>
+    </div>
+    <div class="card">
+      <div class="tracker-row">
+        <div style="font-weight:800;font-size:1rem;">Body Weight Trend</div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span style="font-size:.78rem;color:var(--muted);" id="weightDateLbl">Today:</span>
+          <input type="number" step="0.1" id="dailyWeightInput" placeholder="kg" class="gram-input" style="width:72px!important;" onchange="saveDailyWeight()" />
+        </div>
+      </div>
+      <div style="font-size:.78rem;color:var(--muted);margin-top:4px;" id="weightTrendSubtitle">Enter your weight above to track your trend.</div>
+      <div class="chart-box" id="weightChartBox"></div>
+    </div>
+  </div>
+
+  <div id="viewStaples" style="display:none;">
+    <div class="card" style="padding:12px 14px;">
+      <div class="tracker-row">
+        <div>
+          <div style="font-weight:800;font-size:1rem;">Saved Vegan Staples</div>
+          <div style="font-size:.78rem;color:var(--muted);">One-tap logging with locked label macros.</div>
+        </div>
+        <button type="button" class="btn btn-primary" style="padding:8px 13px;font-size:.82rem;" onclick="openLogModal('label')">+ Scan Label</button>
+      </div>
+    </div>
+    <div id="staplesList" onclick="handleStapleClick(event)"></div>
+  </div>
+</main>
+
+<nav class="bottom-nav">
+  <button type="button" class="nav-tab" id="tabStaples" onclick="switchTab('staples')">Staples</button>
+  <button type="button" class="nav-tab" id="tabTrends" onclick="switchTab('trends')">Trends</button>
+  <button type="button" class="nav-log-btn" onclick="openLogModal('meal')">+ Log Meal</button>
+  <button type="button" class="nav-tab active" id="tabToday" onclick="switchTab('today')">Today</button>
+</nav>
+
+<div class="backdrop" id="calendarModal" onclick="if(event.target===this)closeModal('calendarModal')">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div class="sheet-title">Select Date</div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" class="mini-btn" onclick="jumpCalendarToday()">Today</button>
+        <button type="button" class="icon-btn" onclick="closeModal('calendarModal')">✕</button>
+      </div>
+    </div>
+    <div class="cal-nav-bar">
+      <button type="button" class="btn btn-secondary" style="padding:6px 13px;border-radius:12px;" onclick="shiftCalendarMonth(-1)" aria-label="Previous month">‹</button>
+      <div class="cal-month-title" id="calMonthTitle">December 2026</div>
+      <button type="button" class="btn btn-secondary" style="padding:6px 13px;border-radius:12px;" onclick="shiftCalendarMonth(1)" aria-label="Next month">›</button>
+    </div>
+    <div class="cal-weekdays">
+      <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+    </div>
+    <div class="cal-grid" id="calGrid" onclick="handleCalendarGridClick(event)"></div>
+  </div>
+</div>
+
+<div class="backdrop" id="logModal" onclick="if(event.target===this)closeModal('logModal')">
+  <div class="sheet">
+    <div class="sheet-head"><div class="sheet-title" id="logModalTitle">Log Meal</div><button type="button" class="icon-btn" onclick="closeModal('logModal')">✕</button></div>
+    <div class="mode-switch" id="logModeSwitch">
+      <button type="button" class="mode-btn active" id="modeMealBtn" onclick="setLogMode('meal')">Photo / Text</button>
+      <button type="button" class="mode-btn" id="modeLabelBtn" onclick="setLogMode('label')">-muted);margin-top:2px}
+    .cal-nav-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+    .cal-month-title{font-size:1rem;font-weight:800;text-align:center;flex:1}
+    .cal-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:.72rem;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase}
+    .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+    .cal-day{background:var(--surface-2);border:1px solid transparent;color:var(--text);border-radius:12px;height:44px;padding:0;font-size:.88rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:manipulation}
+    .cal-day.empty{background:transparent;cursor:default;pointer-events:none}
+    .cal-day.today{border-color:var(--accent);color:var(--accent)}
+    .cal-day.selected{background:var(--accent);border-color:var(--accent);color:#062112;font-weight:800}
+    .cal-dot{width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:0}
+    .cal-day.has-meals .cal-dot{opacity:1}
+    .cal-day.selected .cal-dot{background:#062112}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><span class="brand-dot"></span>PlantLog</div>
+  <div class="date-nav" id="headerDateNav">
     <button type="button" class="icon-btn" onclick="shiftDay(-1)" aria-label="Previous day">&#8249;</button>
     <div class="date-label" onclick="openCalendarModal()" role="button" aria-label="Choose date"><span id="dateLabel">Today</span><span class="date-caret">&#9662;</span></div>
     <button type="button" class="icon-btn" onclick="shiftDay(1)" aria-label="Next day">&#8250;</button>
