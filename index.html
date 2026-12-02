@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#0d110e" />
   <meta name="mobile-web-app-capable" content="yes" />
   <title>PlantLog · AI Meal Diary</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <style>
     :root {
@@ -181,7 +182,7 @@
   <div id="apiKeyBanner" class="card" style="display:none; border-color: var(--accent);">
     <div style="font-weight:700; margin-bottom:4px;">Connect your Gemini API Key</div>
     <div style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;">
-      Add your free Google AI Studio key once to run full high-thinking meal analysis directly on your device.
+      Add your free Google AI Studio key once to run meal analysis directly on your device.
     </div>
     <button type="button" class="btn btn-primary" style="width:100%; max-width:none;" onclick="openModal('settingsModal')">Open Settings</button>
   </div>
@@ -346,11 +347,18 @@
     <label for="setApiKey">Google AI Studio API Key</label>
     <input type="password" id="setApiKey" placeholder="AIza..." />
 
-    <label for="setModel">Gemini Model (High Thinking Enabled)</label>
+    <label for="setModel">Primary Gemini Model (Auto-Fallback Enabled)</label>
     <select id="setModel">
-      <option value="gemini-3.8-flash">gemini-3.8-flash (Recommended · Free tier)</option>
-      <option value="gemini-4-hydrogen">gemini-4-hydrogen (Frontier · Free tier)</option>
-      <option value="gemini-3.6-flash">gemini-3.6-flash (Fast · Free tier)</option>
+      <option value="gemini-3.8-flash">gemini-3.8-flash (Recommended)</option>
+      <option value="gemini-4-hydrogen">gemini-4-hydrogen (Frontier)</option>
+      <option value="gemini-3.6-flash">gemini-3.6-flash</option>
+      <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (High availability)</option>
+    </select>
+
+    <label for="setThinking">Reasoning Depth</label>
+    <select id="setThinking">
+      <option value="medium">Medium (Best balance — avoids 503 overload)</option>
+      <option value="high">High (Deepest reasoning — may queue during peak hours)</option>
     </select>
 
     <div class="edit-grid">
@@ -413,7 +421,7 @@
     tx.objectStore(STORE).delete(id);
   }
 
-  const DEFAULT_SETTINGS = { apiKey: "", model: "gemini-3.8-flash", cal: 2100, p: 130, c: 240, f: 65, fib: 35 };
+  const DEFAULT_SETTINGS = { apiKey: "", model: "gemini-3.8-flash", thinking: "medium", cal: 2100, p: 130, c: 240, f: 65, fib: 35 };
   function getSettings() {
     return Object.assign({}, DEFAULT_SETTINGS, JSON.parse(localStorage.getItem("pl_settings") || "{}"));
   }
@@ -563,6 +571,49 @@
     document.getElementById("galleryInput").value = "";
   }
 
+  const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+  async function callGeminiWithFallback(apiKey, primaryModel, thinkingLevel, systemPrompt, parts) {
+    const allModels = ["gemini-3.8-flash", "gemini-4-hydrogen", "gemini-3.6-flash", "gemini-3.5-flash-lite"];
+    const queue = [primaryModel].concat(allModels.filter(m => m !== primaryModel));
+    let lastErr = null;
+
+    for (let idx = 0; idx < queue.length; idx++) {
+      const model = queue[idx];
+      const isLite = model.indexOf("flash-lite") !== -1;
+      const level = isLite ? "minimal" : (idx === 0 ? thinkingLevel : "low");
+
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        setStatus("Analyzing with " + model + (attempt > 1 ? " (retry " + attempt + ")…" : "…"), false);
+        const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(apiKey);
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents: [{ role: "user", parts: parts }],
+            generationConfig: {
+              temperature: 0,
+              maxOutputTokens: 8192,
+              responseMimeType: "application/json",
+              thinkingConfig: { thinkingLevel: level }
+            }
+          })
+        });
+
+        const data = await res.json();
+        if (res.ok) return { data: data, usedModel: model };
+
+        const msg = data?.error?.message || ("API Error " + res.status);
+        lastErr = new Error(msg);
+        const transient = res.status === 503 || res.status === 429 || /high demand|overloaded|temporarily/i.test(msg);
+        if (!transient) throw lastErr;
+        await sleep(1200 * attempt);
+      }
+    }
+    throw lastErr || new Error("All Gemini models are temporarily busy.");
+  }
+
   async function runAnalysis() {
     const cfg = getSettings();
     if (!cfg.apiKey) {
@@ -577,7 +628,6 @@
 
     const btn = document.getElementById("analyzeBtn");
     btn.disabled = true;
-    setStatus("Reasoning through portion weights & vegan ingredients…", false);
     document.getElementById("reviewSection").style.display = "none";
 
     const systemPrompt = [
@@ -600,26 +650,8 @@
     parts.push({ text: note ? ("Meal note: " + note) : "Analyze this meal photo." });
 
     try {
-      const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(cfg.model) + ":generateContent?key=" + encodeURIComponent(cfg.apiKey);
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemPrompt }] },
-          contents: [{ role: "user", parts }],
-          generationConfig: {
-            temperature: 0,
-            maxOutputTokens: 16384,
-            responseMimeType: "application/json",
-            thinkingConfig: { thinkingLevel: "high" }
-          }
-        })
-      });
-
-      const data = await res.json();
-      if (!res.ok) throw new Error(data?.error?.message || ("API Error " + res.status));
-
-      const text = (data.candidates?.[0]?.content?.parts || [])
+      const result = await callGeminiWithFallback(cfg.apiKey, cfg.model, cfg.thinking, systemPrompt, parts);
+      const text = (result.data.candidates?.[0]?.content?.parts || [])
         .filter(p => p.text && !p.thought)
         .map(p => p.text)
         .join("");
@@ -653,7 +685,7 @@
       };
 
       populateReview(draftAnalysis);
-      setStatus(parsed.reasoning_summary || "Analysis complete.", false);
+      setStatus((parsed.reasoning_summary || "Done") + " (" + result.usedModel + ")", false);
     } catch (err) {
       setStatus(err.message || "Analysis failed.", true);
     } finally {
@@ -709,10 +741,10 @@
     }
     const entries = getEntries();
     entries.unshift(Object.assign({
-      id,
+      id: id,
       date: dateKey(selectedDate),
       time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-      photoId
+      photoId: photoId
     }, item));
     setEntries(entries);
     closeModal("logModal");
@@ -825,6 +857,7 @@
     const cfg = getSettings();
     document.getElementById("setApiKey").value = cfg.apiKey;
     document.getElementById("setModel").value = cfg.model;
+    document.getElementById("setThinking").value = cfg.thinking;
     document.getElementById("setCal").value = cfg.cal;
     document.getElementById("setP").value = cfg.p;
     document.getElementById("setC").value = cfg.c;
@@ -835,6 +868,7 @@
     const next = {
       apiKey: document.getElementById("setApiKey").value.trim(),
       model: document.getElementById("setModel").value,
+      thinking: document.getElementById("setThinking").value,
       cal: Number(document.getElementById("setCal").value || 2100),
       p: Number(document.getElementById("setP").value || 130),
       c: Number(document.getElementById("setC").value || 240),
