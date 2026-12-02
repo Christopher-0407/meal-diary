@@ -116,7 +116,7 @@
   <div id="viewToday">
     <div id="apiKeyBanner" class="card" style="display:none;border-color:var(--accent);">
       <div style="font-weight:700;margin-bottom:4px;">Connect your Free Groq API Key</div>
-      <div style="font-size:.84rem;color:var(--muted);margin-bottom:10px;">Create a free key at console.groq.com (gsk_...) and paste it once via the top-right gear icon.</div>
+      <div style="font-size:.84rem;color:var(--muted);">Create a free key at console.groq.com (gsk_...) and paste it once via the top-right gear icon.</div>
     </div>
 
     <div class="card">
@@ -242,7 +242,7 @@
     <div id="reviewSection" style="display:none;margin-top:14px;border-top:1px solid var(--border);padding-top:12px;">
       <div class="edit-grid">
         <div><label for="revName">Meal Name</label><input type="text" id="revName" /></div>
-        <div><label for="revSlot">Meal Slot</label><select id="revSlot"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snacks</option></select></div>
+        <div><label for="revSlot">Meal Slot</label><select id="revSlot"><option>Breakfast</option><option>Lunch</option><option>Supper</option><option>Snack</option></select></div>
       </div>
       <div class="edit-grid-3">
         <div><label for="revCal">Kilocalories</label><input type="number" id="revCal" /></div>
@@ -392,7 +392,13 @@
   function round1(n) { return Math.round((Number(n) || 0) * 10) / 10; }
   function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function dateKey(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
-  function defaultMealSlot() { var h = new Date().getHours(); return h < 11 ? "Breakfast" : h < 15 ? "Lunch" : h < 21 ? "Dinner" : "Snacks"; }
+  function normalizeSlot(s) {
+    if (!s) return "Lunch";
+    if (s === "Dinner") return "Supper";
+    if (s === "Snacks") return "Snack";
+    return s;
+  }
+  function defaultMealSlot() { var h = new Date().getHours(); return h < 11 ? "Breakfast" : h < 15 ? "Lunch" : h < 21 ? "Supper" : "Snack"; }
   function formatDateLabel(d) {
     var k = dateKey(d);
     if (k === dateKey(new Date())) return "Today";
@@ -539,7 +545,7 @@
     };
     recalcFromIngredients(false);
     document.getElementById("revName").value = entry.name || "Meal";
-    document.getElementById("revSlot").value = entry.slot || defaultMealSlot();
+    document.getElementById("revSlot").value = normalizeSlot(entry.slot || defaultMealSlot());
     document.getElementById("revCal").value = Math.round(+entry.calories || 0);
     document.getElementById("revP").value = round1(entry.protein);
     document.getElementById("revC").value = round1(entry.carbs);
@@ -580,7 +586,7 @@
         '<div style="min-width:0;flex:1;cursor:pointer;" data-hist-edit="' + idx + '">' +
         '<div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(e.name) + '</div>' +
         '<div class="ing-sub">' + Math.round(e.calories) + ' kcal · P ' + round1(e.protein) + 'g · C ' + round1(e.carbs) + 'g · F ' + round1(e.fat) + 'g</div>' +
-        '<div class="ing-sub" style="margin-top:2px;">' + esc(e.slot || "Meal") + ' · ' + esc(meta) + '</div>' +
+        '<div class="ing-sub" style="margin-top:2px;">' + esc(normalizeSlot(e.slot || "Meal")) + ' · ' + esc(meta) + '</div>' +
         '</div>' +
         '<button type="button" class="btn btn-secondary" style="padding:7px 11px;font-size:.8rem;" data-hist-edit="' + idx + '">Edit</button>' +
         '<button type="button" class="btn btn-primary" style="padding:8px 13px;font-size:.82rem;" data-hist-add="' + idx + '">+ Add</button>' +
@@ -596,6 +602,7 @@
       var list = getEntries();
       list.unshift(Object.assign({}, src, {
         id: "m_" + Date.now(),
+        slot: normalizeSlot(src.slot),
         photoId: null,
         date: dateKey(selectedDate),
         time: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }),
@@ -717,9 +724,11 @@
 
   function normFood(s) {
     return String(s || "").toLowerCase()
-      .replace(/\b(fusilli|penne|spaghetti|macaroni|rigatoni|farfalle|tagliatelle|linguine|conchiglie|orzo)\b/g, "pasta")
+      .replace(/\b(fusil+i|pen+e|spaghet+i|mac+aroni|rigatoni|farfal+e|tagliatel+e|linguine|conchiglie|orzo)\b/g, "pasta")
       .replace(/\bwhole\s*wheat\b/g, "wholewheat")
       .replace(/\bwhole\s*meal\b/g, "wholemeal")
+      .replace(/\begg\s*plant\b/g, "aubergine")
+      .replace(/\bzucchini\b/g, "courgette")
       .replace(/[^a-z0-9\s]/g, " ")
       .replace(/\s+/g, " ")
       .trim();
@@ -838,13 +847,16 @@
   function buildPrompt(note, isRef) {
     if (isRef) {
       var curList = (draftAnalysis.ingredients || []).map(function(x) { return { name: x.name, grams: x.grams }; });
-      return "Update this vegan ingredient list for the correction. Use standard lowercase food names with 'dried' or 'cooked' where relevant.\nCurrent: " + JSON.stringify(curList) + "\nCorrection: " + note + '\nReply ONLY with JSON:\n{"name":"Title","reasoning_summary":"What changed","ingredients":[{"name":"food name","grams":0,"protein":0.0,"carbs":0.0,"fat":0.0,"fiber":0.0}]}';
+      return "Update this vegan ingredient list for the correction. Use standard lowercase UK food names with 'dried' or 'cooked' where relevant.\nCurrent: " + JSON.stringify(curList) + "\nCorrection: " + note + '\nReply ONLY with JSON:\n{"name":"Title","reasoning_summary":"What changed","ingredients":[{"name":"food name","grams":0,"protein":0.0,"carbs":0.0,"fat":0.0,"fiber":0.0}]}';
     }
     if (logMode === "label") {
       var g = parseFloat(document.getElementById("labelGramsInput").value);
       return "Read the UK nutrition label" + (g > 0 ? (" and scale per-100g values to " + g + "g.") : " (use per-serving if shown, else 100g).") + ' Reply ONLY with JSON:\n{"name":"Product + portion","reasoning_summary":"Label note","ingredients":[{"name":"Product","grams":' + (g > 0 ? g : 100) + ',"calories":0,"protein":0.0,"carbs":0.0,"fat":0.0,"fiber":0.0}]}' + (note ? "\nNote: " + note : "");
     }
-    return 'Identify all vegan ingredients and gram weights (including cooking oils/sauces). Use clean generic names with "dried", "raw", or "cooked" where relevant. Reply ONLY with JSON:\n{"name":"Meal title","reasoning_summary":"1-sentence note","ingredients":[{"name":"food name","grams":0,"protein":0.0,"carbs":0.0,"fat":0.0,"fiber":0.0}]}\n' + (note ? "Meal: " + note : "Analyse the attached meal photo.");
+    var contextLine = currentPhotoDataUrl && note
+      ? ("Use BOTH the attached meal photo and the user's description below:\nMeal: " + note)
+      : (note ? ("Meal: " + note) : "Analyse the attached meal photo.");
+    return 'Identify all vegan ingredients and gram weights (including cooking oils/sauces). Keep any exact weights given by the user. For ingredients without a given weight, estimate a realistic single-serving UK portion weight in grams (from the photo if provided, otherwise typical culinary amounts—do NOT default everything to 100g; e.g. half an aubergine ~130g, half a pepper ~75g, handful of spinach ~40g, 1 tbsp oil ~14g). Use clean UK names with "dried", "raw", or "cooked" where relevant. Reply ONLY with JSON:\n{"name":"Meal title","reasoning_summary":"1-sentence note","ingredients":[{"name":"food name","grams":0,"protein":0.0,"carbs":0.0,"fat":0.0,"fiber":0.0}]}\n' + contextLine;
   }
   async function callGroq(promptText, includeImage) {
     var cfg = getSettings();
@@ -980,7 +992,7 @@
     document.getElementById("addIngForm").style.display = "none"; recalcFromIngredients(false);
   }
   function readEditedReview() {
-    return { name: document.getElementById("revName").value.trim() || "Meal", slot: document.getElementById("revSlot").value || defaultMealSlot(), calories: Math.round(+document.getElementById("revCal").value || 0), protein: round1(document.getElementById("revP").value), carbs: round1(document.getElementById("revC").value), fat: round1(document.getElementById("revF").value), fiber: round1(document.getElementById("revFib").value), ingredients: (draftAnalysis && draftAnalysis.ingredients) || [], note: document.getElementById("mealNoteInput").value.trim() || (draftAnalysis && draftAnalysis.note) || "" };
+    return { name: document.getElementById("revName").value.trim() || "Meal", slot: normalizeSlot(document.getElementById("revSlot").value || defaultMealSlot()), calories: Math.round(+document.getElementById("revCal").value || 0), protein: round1(document.getElementById("revP").value), carbs: round1(document.getElementById("revC").value), fat: round1(document.getElementById("revF").value), fiber: round1(document.getElementById("revFib").value), ingredients: (draftAnalysis && draftAnalysis.ingredients) || [], note: document.getElementById("mealNoteInput").value.trim() || (draftAnalysis && draftAnalysis.note) || "" };
   }
   async function saveAnalyzedMeal() {
     var item = readEditedReview();
@@ -1023,7 +1035,7 @@
     var yKey = dateKey(new Date(selectedDate.getTime() - 86400000)), tKey = dateKey(selectedDate);
     var yEntries = getEntries().filter(function(e) { return e.date === yKey; }); if (!yEntries.length) return;
     var all = getEntries();
-    yEntries.slice().reverse().forEach(function(e, i) { all.unshift(Object.assign({}, e, { id: "m_" + (Date.now() + i), date: tKey, time: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) })); });
+    yEntries.slice().reverse().forEach(function(e, i) { all.unshift(Object.assign({}, e, { id: "m_" + (Date.now() + i), slot: normalizeSlot(e.slot), date: tKey, time: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) })); });
     setEntries(all); render();
   }
   async function render() {
@@ -1050,9 +1062,9 @@
     var listEl = document.getElementById("mealList");
     if (!entries.length) { listEl.innerHTML = '<div class="empty-state">No meals logged for this day.<br/>Tap <b>+ Log Meal</b> or <b>Past Meals</b> above.</div>'; return; }
     listEl.innerHTML = "";
-    var slots = ["Breakfast", "Lunch", "Dinner", "Snacks"];
+    var slots = ["Breakfast", "Lunch", "Supper", "Snack"];
     for (var sIdx = 0; sIdx < slots.length; sIdx++) {
-      var slot = slots[sIdx], group = entries.filter(function(e) { return (e.slot || "Lunch") === slot; });
+      var slot = slots[sIdx], group = entries.filter(function(e) { return normalizeSlot(e.slot || "Lunch") === slot; });
       if (!group.length) continue;
       var sh = document.createElement("div"); sh.className = "slot-header";
       sh.innerHTML = "<span>" + slot + "</span><span>" + Math.round(group.reduce(function(s, x) { return s + (+x.calories || 0); }, 0)) + " kcal</span>";
@@ -1073,7 +1085,7 @@
     var entry = getEntries().find(function(e) { return e.id === entryId; }); if (!entry) return;
     document.getElementById("detTitle").textContent = entry.name;
     document.getElementById("detCal").textContent = Math.round(entry.calories) + " kcal";
-    document.getElementById("detSlotBadge").textContent = entry.slot || "Lunch";
+    document.getElementById("detSlotBadge").textContent = normalizeSlot(entry.slot || "Lunch");
     document.getElementById("detMacros").textContent = "Protein " + round1(entry.protein) + "g · Carbs " + round1(entry.carbs) + "g · Fat " + round1(entry.fat) + "g · Fibre " + round1(entry.fiber) + "g";
     document.getElementById("detNote").textContent = entry.note || "";
     var imgEl = document.getElementById("detPhoto"), photo = entry.photoId ? await getPhoto(entry.photoId) : null;
@@ -1081,8 +1093,8 @@
     document.getElementById("detIngredients").innerHTML = (entry.ingredients || []).length ? entry.ingredients.map(function(i) { return '<div class="ing-row"><div class="ing-top"><div style="font-weight:600;">' + esc(i.name) + '</div><div style="font-weight:700;">' + Math.round(i.calories || 0) + ' kcal</div></div><div class="ing-sub">' + Math.round(i.grams || 0) + 'g · P ' + round1(i.protein) + 'g · C ' + round1(i.carbs) + 'g · F ' + round1(i.fat) + 'g</div></div>'; }).join("") : '<div class="ing-sub">No ingredient breakdown saved.</div>';
     document.getElementById("detEditBtn").onclick = function() { openMealEditor(entry, true); };
     document.getElementById("detDeleteBtn").onclick = async function() { if (entry.photoId) await deletePhoto(entry.photoId); setEntries(getEntries().filter(function(e) { return e.id !== entry.id; })); closeModal("detailModal"); render(); };
-    document.getElementById("detStapleBtn").onclick = function() { var s = getStaples(); s.unshift(Object.assign({}, entry, { id: "s_" + Date.now() })); setStaples(s); alert("Saved to Staples."); };
-    document.getElementById("detLogAgainBtn").onclick = function() { var list = getEntries(); list.unshift(Object.assign({}, entry, { id: "m_" + Date.now(), photoId: null, date: dateKey(selectedDate), time: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }), ingredients: JSON.parse(JSON.stringify(entry.ingredients || [])) })); setEntries(list); closeModal("detailModal"); render(); };
+    document.getElementById("detStapleBtn").onclick = function() { var s = getStaples(); s.unshift(Object.assign({}, entry, { id: "s_" + Date.now(), slot: normalizeSlot(entry.slot) })); setStaples(s); alert("Saved to Staples."); };
+    document.getElementById("detLogAgainBtn").onclick = function() { var list = getEntries(); list.unshift(Object.assign({}, entry, { id: "m_" + Date.now(), slot: normalizeSlot(entry.slot), photoId: null, date: dateKey(selectedDate), time: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }), ingredients: JSON.parse(JSON.stringify(entry.ingredients || [])) })); setEntries(list); closeModal("detailModal"); render(); };
     openModal("detailModal");
   }
 
