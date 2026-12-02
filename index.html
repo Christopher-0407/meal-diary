@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
   <meta name="theme-color" content="#0d110e" />
   <meta name="mobile-web-app-capable" content="yes" />
   <title>PlantLog · AI Meal Diary</title>
@@ -12,16 +12,14 @@
   <style>
     :root{--bg:#0d110e;--surface:#151c17;--surface-2:#1c261f;--border:#263329;--text:#eef4ef;--muted:#8fa393;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.14);--protein:#4cc9f0;--carbs:#f9c74f;--fat:#f9844a;--fibre:#90be6d;--danger:#ff6b6b}
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-    body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.45;padding-bottom:96px}
-    header{position:sticky;top:0;z-index:20;background:rgba(13,17,14,.96);border-bottom:1px solid var(--border);padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
-    .brand{font-weight:800;font-size:1rem;display:flex;align-items:center;gap:7px;justify-self:start;white-space:nowrap}
-    .brand-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex-shrink:0}
-    .date-nav{display:flex;align-items:center;justify-content:center;gap:2px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:2px 6px;justify-self:center;height:40px}
-    .icon-btn{background:transparent;border:none;color:var(--text);cursor:pointer;width:34px;height:34px;border-radius:50%;font-size:1.1rem;line-height:1;padding:0;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;touch-action:manipulation}
-    .icon-btn svg{pointer-events:none;display:block}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.45;padding-bottom:92px}
+    header{position:sticky;top:0;z-index:20;background:rgba(13,17,14,.96);border-bottom:1px solid var(--border);padding:10px 14px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+    .brand{font-weight:800;font-size:1rem;display:flex;align-items:center;gap:7px}
+    .brand-dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+    .date-nav{display:flex;align-items:center;gap:2px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:2px 6px;height:40px}
+    .icon-btn{background:transparent;border:none;color:var(--text);cursor:pointer;width:34px;height:34px;border-radius:50%;font-size:1.1rem;padding:0;display:inline-flex;align-items:center;justify-content:center}
     .settings-btn{justify-self:end;width:40px;height:40px;background:var(--surface);border:1px solid var(--border)}
-    .date-label{font-size:.84rem;font-weight:700;min-width:74px;padding:6px;text-align:center;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;touch-action:manipulation}
-    .date-caret{font-size:.66rem;color:var(--muted)}
+    .date-label{font-size:.84rem;font-weight:700;min-width:74px;padding:6px;text-align:center;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px}
     main{max-width:560px;margin:0 auto;padding:12px 14px}
     .card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px;margin-bottom:12px}
     .cal-hero{display:flex;align-items:center;justify-content:space-between;gap:14px}
@@ -30,7 +28,7 @@
     .ring-wrap{position:relative;width:76px;height:76px;flex-shrink:0}
     .ring-wrap svg{transform:rotate(-90deg);width:76px;height:76px}
     .ring-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:700;color:var(--accent)}
-    .macro-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:14px}
+    .macro-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:14px}
     .macro-pill{background:var(--surface-2);border-radius:12px;padding:8px 7px}
     .macro-name{font-size:.68rem;color:var(--muted);font-weight:700;text-transform:uppercase}
     .macro-val{font-size:.92rem;font-weight:700;margin-top:2px}
@@ -39,22 +37,21 @@
     .bar-fill{height:100%;border-radius:99px}
     .tracker-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
     .check-pill{background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:5px 11px;font-size:.78rem;font-weight:600}
-    .mini-btn{background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:6px 11px;font-size:.76rem;font-weight:700;cursor:pointer;touch-action:manipulation}
-    .section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 2px 8px;font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase}
-    .slot-header{display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;color:var(--muted);margin:12px 2px 6px;text-transform:uppercase}
+    .mini-btn{background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:6px 11px;font-size:.76rem;font-weight:700;cursor:pointer}
+    .section-head,.slot-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:13px 2px 7px;font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase}
     .meal-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:11px;margin-bottom:8px;display:flex;gap:11px;align-items:center;cursor:pointer}
     .meal-thumb{width:54px;height:54px;border-radius:11px;object-fit:cover;background:var(--surface-2);flex-shrink:0}
     .meal-info{flex:1;min-width:0}
     .meal-top{display:flex;justify-content:space-between;gap:8px}
     .meal-name{font-weight:700;font-size:.94rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .meal-kcal{font-weight:800;color:var(--accent);font-size:.9rem;flex-shrink:0}
-    .meal-macros{font-size:.76rem;color:var(--muted);margin-top:2px}
-    .empty-state{text-align:center;padding:28px 14px;color:var(--muted);font-size:.88rem}
+    .meal-macros,.ing-sub{font-size:.75rem;color:var(--muted);margin-top:2px}
+    .empty-state{text-align:center;padding:26px 14px;color:var(--muted);font-size:.88rem}
     .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:25;background:rgba(13,17,14,.97);border-top:1px solid var(--border);padding:8px 10px calc(12px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-around;gap:6px}
-    .nav-tab{background:transparent;border:none;color:var(--muted);font-size:.78rem;font-weight:700;padding:7px 12px;border-radius:12px;cursor:pointer;touch-action:manipulation}
+    .nav-tab{background:transparent;border:none;color:var(--muted);font-size:.78rem;font-weight:700;padding:7px 12px;border-radius:12px;cursor:pointer}
     .nav-tab.active{color:var(--accent);background:var(--accent-dim)}
-    .nav-log-btn{background:var(--accent);color:#062112;border:none;border-radius:999px;font-weight:800;font-size:.88rem;padding:11px 18px;cursor:pointer;touch-action:manipulation}
-    .btn{border:none;border-radius:999px;font-weight:700;font-size:.88rem;padding:11px 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation}
+    .nav-log-btn{background:var(--accent);color:#062112;border:none;border-radius:999px;font-weight:800;font-size:.88rem;padding:11px 18px;cursor:pointer}
+    .btn{border:none;border-radius:999px;font-weight:700;font-size:.88rem;padding:11px 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
     .btn-primary{background:var(--accent);color:#062112}
     .btn-secondary{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
     .btn-danger{background:rgba(255,107,107,.14);color:var(--danger);border:1px solid rgba(255,107,107,.3)}
@@ -64,37 +61,185 @@
     .sheet{background:var(--surface);border-top:1px solid var(--border);border-radius:24px 24px 0 0;width:100%;max-width:560px;max-height:88dvh;overflow-y:auto;padding:16px 16px calc(56px + env(safe-area-inset-bottom,0px))}
     .sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
     .sheet-title{font-size:1.06rem;font-weight:800}
-    label{display:block;font-size:.76rem;font-weight:600;color:var(--muted);margin:10px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    label{display:block;font-size:.76rem;font-weight:600;color:var(--muted);margin:10px 0 4px}
     input,textarea,select{width:100%;background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:12px;padding:9px 11px;font-size:.92rem;font-family:inherit}
-    textarea{resize:vertical;min-height:60px}
+    textarea{resize:vertical;min-height:58px}
     .mode-switch{display:flex;gap:4px;background:var(--surface-2);padding:4px;border-radius:12px;margin-bottom:10px}
-    .mode-btn{flex:1;border:none;background:transparent;color:var(--muted);font-weight:700;font-size:.78rem;padding:8px 6px;border-radius:9px;cursor:pointer;white-space:nowrap}
+    .mode-btn{flex:1;border:none;background:transparent;color:var(--muted);font-weight:700;font-size:.78rem;padding:8px 6px;border-radius:9px;cursor:pointer}
     .mode-btn.active{background:var(--surface);color:var(--accent);border:1px solid var(--border)}
     .photo-box{border:1.5px dashed var(--border);border-radius:14px;background:var(--surface-2);padding:12px;text-align:center;cursor:pointer}
-    .photo-preview{width:100%;max-height:200px;object-fit:cover;border-radius:10px;display:none}
+    .photo-preview{width:100%;max-height:190px;object-fit:cover;border-radius:10px;display:none}
     .photo-actions{display:flex;gap:8px;margin-top:8px}
     .photo-actions .btn{flex:1;padding:8px 10px;font-size:.82rem;border-radius:11px}
     .ing-list{background:var(--surface-2);border-radius:14px;padding:6px 10px;margin-top:6px}
-    .ing-row{padding:9px 0;border-bottom:1px solid var(--border);font-size:.84rem}
+    .ing-row{padding:8px 0;border-bottom:1px solid var(--border);font-size:.84rem}
     .ing-row:last-child{border-bottom:none}
-    .ing-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
-    .ing-bot{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:5px;flex-wrap:wrap}
-    .ing-controls{display:flex;align-items:center;gap:4px}
-    .ing-sub{font-size:.73rem;color:var(--muted)}
-    .src-badge{display:inline-block;font-size:.65rem;font-weight:700;padding:1px 6px;border-radius:999px;margin-left:5px;background:var(--accent-dim);color:var(--accent)}
+    .ing-top,.ing-bot{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+    .ing-bot{margin-top:5px}
+    .src-badge{font-size:.65rem;font-weight:700;padding:1px 6px;border-radius:999px;margin-left:5px;background:var(--accent-dim);color:var(--accent)}
     .src-badge.ai{background:rgba(249,199,79,.16);color:var(--carbs)}
     .src-badge.off{background:rgba(76,201,240,.16);color:var(--protein)}
     .gram-input{width:58px!important;padding:5px 6px!important;font-size:.82rem!important;text-align:right;border-radius:8px!important;background:var(--surface)!important}
-    .edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-    .edit-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+    .edit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    .edit-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
     .status-msg{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:.83rem;background:var(--accent-dim);color:var(--accent);display:none;word-break:break-word}
     .status-msg.error{background:rgba(255,107,107,.14);color:var(--danger)}
     .staple-chip{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:8px}
-    .chart-box{width:100%;overflow-x:auto;margin-top:8px}
-    .stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+    .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
     .stat-tile{background:var(--surface-2);border-radius:12px;padding:10px 8px;text-align:center}
     .stat-num{font-size:1.05rem;font-weight:800;color:var(--accent)}
-    .stat-lbl{font-size:.72rem;color:var(--muted);margin-top:2px}
+    .cal-weekdays,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+    .cal-weekdays{font-size:.72rem;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase}
+    .cal-day{background:var(--surface-2);border:1px solid transparent;color:var(--text);border-radius:12px;height:42px;font-size:.88rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+    .cal-day.empty{background:transparent;pointer-events:none}
+    .cal-day.today{border-color:var(--accent);color:var(--accent)}
+    .cal-day.selected{background:var(--accent);color:#062112;font-weight:800}
+    .cal-dot{width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:0}
+    .cal-day.has-meals .cal-dot{opacity:1}
+    .cal-day.selected .cal-dot{background:#062112}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="brand-dot"></span>PlantLog</div>
+  <div class="date-nav" id="headerDateNav">
+    <button type="button" class="icon-btn" onclick="shiftDay(-1)">‹</button>
+    <div class="date-label" onclick="openCalendarModal()"><span id="dateLabel">Today</span><span style="font-size:.66rem;color:var(--muted);">▾</span></div>
+    <button type="button" class="icon-btn" onclick="shiftDay(1)">›</button>
+  </div>
+  <button type="button" class="icon-btn settings-btn" onclick="openModal('settingsModal')" aria-label="Settings">⚙</button>
+</header>
+
+<main>
+  <div id="bootWarn" class="card" style="border-color:var(--danger);color:var(--danger);font-size:.85rem;">Loading PlantLog v15…</div>
+  <script>window.onerror=function(m,s,l){var b=document.getElementById("bootWarn");if(b){b.style.display="block";b.textContent="Error (line "+l+"): "+m;}};</script>
+
+  <div id="viewToday">
+    <div id="apiKeyBanner" class="card" style="display:none;border-color:var(--accent);">
+      <div style="font-weight:700;margin-bottom:4px;">Connect your Free Groq API Key</div>
+      <div style="font-size:.84rem;color:var(--muted);">Create a free key at console.groq.com (gsk_...) and paste it once via the top-right gear icon.</div>
+    </div>
+    <div class="card">
+      <div class="cal-hero">
+        <div>
+          <div class="cal-big"><span id="totCal">0</span> <span style="font-size:.95rem;color:var(--muted);">kcal</span></div>
+          <div class="cal-sub" id="calRemaining">0 kcal remaining</div>
+        </div>
+        <div class="ring-wrap">
+          <svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="31" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="7"/><circle id="calRing" cx="38" cy="38" r="31" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-dasharray="194.8" stroke-dashoffset="194.8"/></svg>
+          <div class="ring-pct" id="calPct">0%</div>
+        </div>
+      </div>
+      <div class="macro-grid">
+        <div class="macro-pill"><div class="macro-name">Protein</div><div class="macro-val" id="totP">0g</div><div class="macro-goal" id="goalP">/ 130g</div><div class="bar-bg"><div class="bar-fill" id="barP" style="background:var(--protein);width:0%"></div></div></div>
+        <div class="macro-pill"><div class="macro-name">Carbs</div><div class="macro-val" id="totC">0g</div><div class="macro-goal" id="goalC">/ 240g</div><div class="bar-bg"><div class="bar-fill" id="barC" style="background:var(--carbs);width:0%"></div></div></div>
+        <div class="macro-pill"><div class="macro-name">Fat</div><div class="macro-val" id="totF">0g</div><div class="macro-goal" id="goalF">/ 65g</div><div class="bar-bg"><div class="bar-fill" id="barF" style="background:var(--fat);width:0%"></div></div></div>
+        <div class="macro-pill"><div class="macro-name">Fibre</div><div class="macro-val" id="totFib">0g</div><div class="macro-goal" id="goalFib">/ 35g</div><div class="bar-bg"><div class="bar-fill" id="barFib" style="background:var(--fibre);width:0%"></div></div></div>
+      </div>
+    </div>
+    <div class="section-head">
+      <span id="mealCountLabel">Meals (0)</span>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+        <button type="button" class="mini-btn" id="copyYesterdayBtn" style="display:none;" onclick="copyYesterdayMeals()">Copy Yesterday</button>
+        <button type="button" class="mini-btn" onclick="openLogModal('history')">Past Meals</button>
+        <button type="button" class="mini-btn" onclick="openLogModal('label')">Scan Label</button>
+      </div>
+    </div>
+    <div id="mealList" onclick="handleMealListClick(event)"></div>
+  </div>
+
+  <div id="viewTrends" style="display:none;">
+    <div class="card">
+      <div class="tracker-row">
+        <div style="font-weight:800;font-size:1rem;">Nutrition Trends</div>
+        <div class="mode-switch" style="margin:0;width:150px;">
+          <button type="button" class="mode-btn active" id="trBtn7" onclick="setTrendDays(7)">7 Days</button>
+          <button type="button" class="mode-btn" id="trBtn30" onclick="setTrendDays(30)">30 Days</button>
+        </div>
+      </div>
+      <div class="stat-grid" id="trendSummaryGrid"></div>
+      <div class="ing-sub" style="margin-top:12px;">Daily Kilocalories (dashed line = target)</div>
+      <div style="width:100%;overflow-x:auto;margin-top:8px;" id="calChartBox"></div>
+    </div>
+    <div class="card">
+      <div class="tracker-row">
+        <div style="font-weight:800;font-size:1rem;">Body Weight Trend</div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="ing-sub" id="weightDateLbl">Today:</span>
+          <input type="number" step="0.1" id="dailyWeightInput" placeholder="kg" class="gram-input" style="width:72px!important;" onchange="saveDailyWeight()"/>
+        </div>
+      </div>
+      <div class="ing-sub" style="margin-top:4px;" id="weightTrendSubtitle">Enter your weight above to track your trend.</div>
+      <div style="width:100%;overflow-x:auto;margin-top:8px;" id="weightChartBox"></div>
+    </div>
+  </div>
+
+  <div id="viewStaples" style="display:none;">
+    <div class="card">
+      <div class="tracker-row">
+        <div><div style="font-weight:800;font-size:1rem;">Saved Vegan Staples</div><div class="ing-sub">One-tap logging with locked label macros.</div></div>
+        <button type="button" class="btn btn-primary" style="padding:8px 13px;font-size:.82rem;" onclick="openLogModal('label')">+ Scan Label</button>
+      </div>
+    </div>
+    <div id="staplesList" onclick="handleStapleClick(event)"></div>
+  </div>
+</main>
+
+<nav class="bottom-nav">
+  <button type="button" class="nav-tab" id="tabStaples" onclick="switchTab('staples')">Staples</button>
+  <button type="button" class="nav-tab" id="tabTrends" onclick="switchTab('trends')">Trends</button>
+  <button type="button" class="nav-log-btn" onclick="openLogModal('meal')">+ Log Meal</button>
+  <button type="button" class="nav-tab active" id="tabToday" onclick="switchTab('today')">Today</button>
+</nav>
+
+<div class="backdrop" id="calendarModal" onclick="if(event.target===this)closeModal('calendarModal')">
+  <div class="sheet">
+    <div class="sheet-head"><div class="sheet-title">Select Date</div><div style="display:flex;gap:6px;"><button type="button" class="mini-btn" onclick="jumpCalendarToday()">Today</button><button type="button" class="icon-btn" onclick="closeModal('calendarModal')">✕</button></div></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <button type="button" class="btn btn-secondary" style="padding:6px 13px;border-radius:12px;" onclick="shiftCalendarMonth(-1)">‹</button>
+      <div style="font-weight:800;" id="calMonthTitle"></div>
+      <button type="button" class="btn btn-secondary" style="padding:6px 13px;border-radius:12px;" onclick="shiftCalendarMonth(1)">›</button>
+    </div>
+    <div class="cal-weekdays"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div></div>
+    <div class="cal-grid" id="calGrid" onclick="handleCalendarGridClick(event)"></div>
+  </div>
+</div>
+
+<div class="backdrop" id="logModal" onclick="if(event.target===this)closeModal('logModal')">
+  <div class="sheet">
+    <div class="sheet-head"><div class="sheet-title" id="logModalTitle">Log Meal</div><button type="button" class="icon-btn" onclick="closeModal('logModal')">✕</button></div>
+    <div class="mode-switch" id="logModeSwitch">
+      <button type="button" class="mode-btn active" id="modeMealBtn" onclick="setLogMode('meal')">Photo / Text</button>
+      <button type="button" class="mode-btn" id="modeLabelBtn" onclick="setLogMode('label')">Nutrition Label</button>
+      <button type="button" class="mode-btn" id="modeHistoryBtn" onclick="setLogMode('history')">Past Meals</button>
+    </div>
+    <div id="historySection" style="display:none;">
+      <input type="text" id="historySearchInput" placeholder="Search previous meals..." oninput="renderHistoryList()"/>
+      <div id="historyList" style="margin-top:10px;" onclick="handleHistoryClick(event)"></div>
+    </div>
+    <div id="captureSection">
+      <div class="photo-box" onclick="pickFile('galleryInput')">
+        <img id="photoPreview" class="photo-preview" alt=""/>
+        <div id="photoPlaceholder"><div style="font-weight:600;font-size:.88rem;" id="photoPromptTitle">Add a meal photo (optional)</div><div class="ing-sub" id="photoPromptSub">Or describe your meal below</div></div>
+      </div>
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="handleImageSelect(this.files[0])"/>
+      <input type="file" id="galleryInput" accept="image/*" style="display:none" onchange="handleImageSelect(this.files[0])"/>
+      <div class="photo-actions">
+        <button type="button" class="btn btn-secondary" onclick="pickFile('cameraInput')">Take Photo</button>
+        <button type="button" class="btn btn-secondary" onclick="pickFile('galleryInput')">Choose Photo</button>
+        <button type="button" class="btn btn-secondary" id="clearPhotoBtn" style="display:none;flex:.6;" onclick="clearSelectedPhoto()">Clear</button>
+      </div>
+      <div id="labelPortionWrap" style="display:none;">
+        <label for="labelGramsInput">Portion weight eaten (g) - blank for 1 serving / 100g</label>
+        <input type="number" id="labelGramsInput" placeholder="e.g. 75"/>
+      </div>
+      <label for="mealNoteInput" id="noteLabel">Meal description / weights / calories</label>
+      <textarea id="mealNoteInput" placeholder="e.g. 55g dried pasta, 115g seitan, or Lounge meal (1300kcal total)"></textarea>
+      <button type="button" class="btn btn-primary" id="analyzeBtn" style="width:100%;margin-top:12px;" onclick="runAnalysis()">Analyse Meal</button>
+    </div>
+    <div id="analyzeStatus" class="status-msg"></div>
+    <div id="reviewSection" style="display:none;margin-top:14px;border-top:1px solid var(--border);padding-top:12px;">
+      <div class="edit-ed);margin-top:2px}
     .cal-nav-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
     .cal-month-title{font-size:1rem;font-weight:800;text-align:center;flex:1}
     .cal-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:.72rem;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase}
