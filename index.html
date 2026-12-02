@@ -81,7 +81,7 @@
     .ing-sub{font-size:.73rem;color:var(--muted)}
     .src-badge{display:inline-block;font-size:.65rem;font-weight:700;padding:1px 6px;border-radius:999px;margin-left:5px;vertical-align:middle;background:var(--accent-dim);color:var(--accent)}
     .src-badge.ai{background:rgba(249,199,79,.16);color:var(--carbs)}
-    .src-badge.usda,.src-badge.off{background:rgba(76,201,240,.16);color:var(--protein)}
+    .src-badge.off{background:rgba(76,201,240,.16);color:var(--protein)}
     .gram-input{width:64px!important;padding:5px 6px!important;font-size:.82rem!important;text-align:right;border-radius:8px!important;background:var(--surface)!important}
     .edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
     .edit-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
@@ -197,15 +197,15 @@
 </main>
 
 <nav class="bottom-nav">
-  <button type="button" class="nav-tab active" id="tabToday" onclick="switchTab('today')">Today</button>
-  <button type="button" class="nav-log-btn" onclick="openLogModal('meal')">+ Log Meal</button>
-  <button type="button" class="nav-tab" id="tabTrends" onclick="switchTab('trends')">Trends</button>
   <button type="button" class="nav-tab" id="tabStaples" onclick="switchTab('staples')">Staples</button>
+  <button type="button" class="nav-tab" id="tabTrends" onclick="switchTab('trends')">Trends</button>
+  <button type="button" class="nav-log-btn" onclick="openLogModal('meal')">+ Log Meal</button>
+  <button type="button" class="nav-tab active" id="tabToday" onclick="switchTab('today')">Today</button>
 </nav>
 
 <div class="backdrop" id="logModal" onclick="if(event.target===this)closeModal('logModal')">
   <div class="sheet">
-    <div class="sheet-head"><div class="sheet-title" id="logModalTitle">Log Meal</div><button type="button" class="icon-btn" onclick="closeModal('logModal')">&#10005;</button></div>
+    <div class="sheet-head"><div class="sheet-title" id="logModalTitle">Log Meal</div><button type="button" class="icon-btn" onclick="closeModal('logModal')">✕</button></div>
     <div class="mode-switch">
       <button type="button" class="mode-btn active" id="modeMealBtn" onclick="setLogMode('meal')">Meal Photo / Text</button>
       <button type="button" class="mode-btn" id="modeLabelBtn" onclick="setLogMode('label')">Nutrition Label</button>
@@ -230,7 +230,7 @@
     </div>
     <label for="mealNoteInput" id="noteLabel">Meal description / weights / cooking oils</label>
     <textarea id="mealNoteInput" placeholder="e.g. 55g dried pasta, 115g seitan, 1 tsp rapeseed oil"></textarea>
-    <button type="button" class="btn btn-primary" id="analyzeBtn" style="width:100%;margin-top:12px;" onclick="runAnalysis()">Analyse Meal</button>
+    <button type="button" class="btn btn-primary" id="analyzeBtn" style="width:100%;margin-top:12px;">Analyse Meal</button>
     <div id="analyzeStatus" class="status-msg"></div>
 
     <div id="reviewSection" style="display:none;margin-top:14px;border-top:1px solid var(--border);padding-top:12px;">
@@ -279,7 +279,7 @@
 
 <div class="backdrop" id="detailModal" onclick="if(event.target===this)closeModal('detailModal')">
   <div class="sheet">
-    <div class="sheet-head"><div class="sheet-title" id="detTitle">Meal Details</div><button type="button" class="icon-btn" onclick="closeModal('detailModal')">&#10005;</button></div>
+    <div class="sheet-head"><div class="sheet-title" id="detTitle">Meal Details</div><button type="button" class="icon-btn" onclick="closeModal('detailModal')">✕</button></div>
     <img id="detPhoto" style="width:100%;max-height:230px;object-fit:cover;border-radius:14px;display:none;margin-bottom:10px;" />
     <div class="card" style="background:var(--surface-2);margin-bottom:10px;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -301,10 +301,10 @@
 
 <div class="backdrop" id="settingsModal" onclick="if(event.target===this)closeModal('settingsModal')">
   <div class="sheet">
-    <div class="sheet-head"><div class="sheet-title">Settings</div><button type="button" class="icon-btn" onclick="closeModal('settingsModal')">&#10005;</button></div>
+    <div class="sheet-head"><div class="sheet-title">Settings</div><button type="button" class="icon-btn" onclick="closeModal('settingsModal')">✕</button></div>
     <label for="setApiKey">OpenRouter API Key</label>
     <input type="password" id="setApiKey" placeholder="sk-or-v1-..." />
-    <label for="setModel">Ingredient &amp; Vision Model</label>
+    <label for="setModel">Ingredient & Vision Model</label>
     <select id="setModel">
       <option value="nvidia/nemotron-3.5-super-vl:free">nvidia/nemotron-3.5-super-vl:free (120B Vision · Free)</option>
       <option value="nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free">nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free (30B Omni · Free)</option>
@@ -315,8 +315,6 @@
       <option value="openai/gpt-6-luna">openai/gpt-6-luna (Paid Credits)</option>
       <option value="anthropic/claude-sonnet-5.5">anthropic/claude-sonnet-5.5 (Paid Credits)</option>
     </select>
-    <label for="setFdcKey">USDA FoodData Central Key (optional)</label>
-    <input type="text" id="setFdcKey" placeholder="DEMO_KEY (built-in free)" />
     <div class="card" style="background:var(--surface-2);margin-top:12px;padding:11px;">
       <div style="font-weight:700;font-size:.86rem;margin-bottom:6px;">Macro Target Calculator</div>
       <div class="edit-grid-3">
@@ -329,7 +327,7 @@
         <div><label style="margin-top:2px;">Activity</label><select id="calcAct"><option value="1.375">Light (1-3x)</option><option value="1.55" selected>Moderate (3-5x)</option><option value="1.725">Active (6-7x)</option></select></div>
         <div><label style="margin-top:2px;">Goal</label><select id="calcGoal"><option value="-400">Cut (-400)</option><option value="0" selected>Maintain</option><option value="300">Lean Bulk (+300)</option></select></div>
       </div>
-      <button type="button" class="btn btn-secondary" style="width:100%;margin-top:8px;padding:8px;font-size:.82rem;" onclick="calculateMacros()">Calculate &amp; Fill Targets</button>
+      <button type="button" class="btn btn-secondary" style="width:100%;margin-top:8px;padding:8px;font-size:.82rem;" onclick="calculateMacros()">Calculate & Fill Targets</button>
     </div>
     <div class="edit-grid">
       <div><label for="setCal">Daily Kilocalories</label><input type="number" id="setCal" /></div>
@@ -358,7 +356,7 @@
   function safeArr(k) { try { var v = JSON.parse(localStorage.getItem(k) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   function safeObj(k) { try { var v = JSON.parse(localStorage.getItem(k) || "{}"); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch (e) { return {}; } }
 
-  var DEFAULT_SETTINGS = { apiKey: "", fdcKey: "", model: "nvidia/nemotron-3.5-super-vl:free", cal: 2100, p: 130, c: 240, f: 65, fib: 35 };
+  var DEFAULT_SETTINGS = { apiKey: "", model: "nvidia/nemotron-3.5-super-vl:free", cal: 2100, p: 130, c: 240, f: 65, fib: 35 };
   var VALID_MODELS = [
     "nvidia/nemotron-3.5-super-vl:free",
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
@@ -406,7 +404,7 @@
 
   var selectedDate = new Date(), currentPhotoDataUrl = null, draftAnalysis = null, logMode = "meal", trendDays = 7;
   function round1(n) { return Math.round((Number(n) || 0) * 10) / 10; }
-  function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function esc(s) { return String(s || "").replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">").replace(/"/g, """); }
   function dateKey(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function defaultMealSlot() { var h = new Date().getHours(); return h < 11 ? "Breakfast" : h < 15 ? "Lunch" : h < 21 ? "Dinner" : "Snacks"; }
   function formatDateLabel(d) {
@@ -420,13 +418,13 @@
     el.className = isError ? "status-msg error" : "status-msg";
     el.innerHTML = esc(msg) + (showSettingsBtn ? '<div style="margin-top:8px;"><button type="button" class="btn btn-secondary" style="padding:6px 12px;font-size:.8rem;" onclick="openModal(\'settingsModal\')">Open Settings</button></div>' : "");
     el.style.display = "block";
+    try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
   }
   function openModal(id) {
     document.querySelectorAll(".backdrop.open").forEach(function(el) { el.classList.remove("open"); });
     if (id === "settingsModal") {
       var cfg = getSettings();
       document.getElementById("setApiKey").value = cfg.apiKey;
-      document.getElementById("setFdcKey").value = cfg.fdcKey || "";
       document.getElementById("setModel").value = cfg.model;
       document.getElementById("setCal").value = cfg.cal;
       document.getElementById("setP").value = cfg.p;
@@ -584,7 +582,7 @@
   }
 
   function parseLocalTextExact(note) {
-    var parts = String(note || "").split(/,|\band\b|\+|;|\n/i).map(function(s) { return s.trim(); }).filter(Boolean);
+    var parts = String(note || "").split(/[,+;&\n]|\b(?:and|with)\b/i).map(function(s) { return s.trim(); }).filter(Boolean);
     if (!parts.length) return { items: [], allMatched: false };
     var items = [], allMatched = true;
     for (var i = 0; i < parts.length; i++) {
@@ -609,29 +607,6 @@
     return { items: items, allMatched: allMatched && items.length > 0 };
   }
 
-  async function lookupUsda(q, fdcKey) {
-    var ctrl = new AbortController(), timer = setTimeout(function() { ctrl.abort(); }, 6000);
-    try {
-      var url = "https://api.nal.usda.gov/fdc/v1/foods/search?api_key=" + encodeURIComponent(fdcKey || "DEMO_KEY") + "&query=" + encodeURIComponent(q) + "&pageSize=3&dataType=Foundation,SR%20Legacy";
-      var res = await fetch(url, { signal: ctrl.signal });
-      clearTimeout(timer);
-      if (!res.ok) return null;
-      var data = await res.json();
-      var food = data && data.foods && data.foods[0];
-      if (!food || !Array.isArray(food.foodNutrients)) return null;
-      var p100 = 0, c100 = 0, f100 = 0, fib100 = 0;
-      food.foodNutrients.forEach(function(n) {
-        var id = n.nutrientId, num = String(n.nutrientNumber || ""), val = Number(n.value) || 0;
-        if (id === 1003 || num === "203") p100 = val;
-        if (id === 1005 || num === "205") c100 = val;
-        if (id === 1004 || num === "204") f100 = val;
-        if (id === 1079 || num === "291") fib100 = val;
-      });
-      if (p100 + c100 + f100 <= 0) return null;
-      return { p100: p100, c100: c100, f100: f100, fib100: fib100, source: "USDA" };
-    } catch (e) { clearTimeout(timer); return null; }
-  }
-
   async function lookupOff(q) {
     var ctrl = new AbortController(), timer = setTimeout(function() { ctrl.abort(); }, 6000);
     try {
@@ -653,12 +628,11 @@
     } catch (e) { clearTimeout(timer); return null; }
   }
 
-  async function resolveIngredientMacros(rawItem, fdcKey) {
+  async function resolveIngredientMacros(rawItem) {
     var name = String(rawItem.name || "Ingredient").trim();
     var g = Math.max(1, Math.round(+rawItem.grams || 0));
     var q = normFood(name);
     var hit = matchStaple(q) || matchUkDb(q);
-    if (!hit && q.length >= 3) hit = await lookupUsda(q, fdcKey);
     if (!hit && q.length >= 3) hit = await lookupOff(q);
     if (!hit) {
       var fp = round1(rawItem.protein), fc = round1(rawItem.carbs), ff = round1(rawItem.fat), ffib = round1(rawItem.fiber);
@@ -854,9 +828,9 @@
           return { name: x.name || "Product", grams: g, protein: p, carbs: c, fat: f, fiber: fib, calories: cal > 0 ? cal : Math.round(+x.calories || 0), baseP: p / g, baseC: c / g, baseF: f / g, baseFib: fib / g, source: "Label" };
         });
       } else {
-        setStatus("Looking up macros in UK DB / USDA...", false, false);
+        setStatus("Looking up macros in UK DB / Open Food Facts...", false, false);
         for (var i = 0; i < rawList.length; i++) {
-          ings.push(await resolveIngredientMacros(rawList[i], cfg.fdcKey));
+          ings.push(await resolveIngredientMacros(rawList[i]));
         }
       }
       return { parsed: parsed, ings: ings, usedModel: data.model || model };
@@ -867,13 +841,18 @@
   }
 
   async function runAnalysis() {
-    var note = document.getElementById("mealNoteInput").value.trim();
+    var noteEl = document.getElementById("mealNoteInput");
+    noteEl.blur();
+    var note = noteEl.value.trim();
     if (!currentPhotoDataUrl && !note) { setStatus("Add a photo or enter details first.", true, false); return; }
+    document.getElementById("reviewSection").style.display = "none";
+
     var localParsed = (!currentPhotoDataUrl && logMode === "meal") ? parseLocalTextExact(note) : { items: [], allMatched: false };
     if (localParsed.allMatched) {
       draftAnalysis = { name: note, note: "Matched directly from UK DB / Staples (no API call used)", ingredients: localParsed.items };
       recalcFromIngredients(true);
-      setStatus("Resolved directly from UK DB / Staples (0 API tokens used).", false, false);
+      var totKcal = Math.round(localParsed.items.reduce(function(s, x) { return s + x.calories; }, 0));
+      setStatus("Resolved from UK DB / Staples: " + totKcal + " kcal (0 API tokens used).", false, false);
       return;
     }
     if (!getSettings().apiKey) {
@@ -886,7 +865,7 @@
       openModal("settingsModal");
       return;
     }
-    var btn = document.getElementById("analyzeBtn"); btn.disabled = true; document.getElementById("reviewSection").style.display = "none";
+    var btn = document.getElementById("analyzeBtn"); btn.disabled = true;
     try {
       var out = await callOpenRouter(buildPrompt(note, false), true);
       draftAnalysis = { name: out.parsed.name || note || "Logged Meal", note: out.parsed.reasoning_summary || note, ingredients: out.ings };
@@ -902,6 +881,8 @@
       }
     } finally { btn.disabled = false; }
   }
+  document.getElementById("analyzeBtn").addEventListener("click", function(e) { e.preventDefault(); runAnalysis(); });
+
   async function runRefinement() {
     var corr = document.getElementById("refineInput").value.trim(); if (!corr || !draftAnalysis) return;
     var btn = document.getElementById("refineBtn"); btn.disabled = true;
@@ -922,7 +903,7 @@
     document.getElementById("revFib").value = round1(ings.reduce(function(s, x) { return s + x.fiber; }, 0));
     document.getElementById("revIngredients").innerHTML = ings.length ? ings.map(function(i, idx) {
       var src = i.source || "DB";
-      var cls = src === "AI" ? "src-badge ai" : (src === "USDA" ? "src-badge usda" : (src === "OFF" ? "src-badge off" : "src-badge"));
+      var cls = src === "AI" ? "src-badge ai" : (src === "OFF" ? "src-badge off" : "src-badge");
       return '<div class="ing-row"><div style="flex:1;min-width:0;"><div style="font-weight:600;">' + esc(i.name) + '<span class="' + cls + '">' + esc(src) + '</span></div><div class="ing-sub">P ' + i.protein + 'g \u00b7 C ' + i.carbs + 'g \u00b7 F ' + i.fat + 'g \u00b7 ' + i.calories + ' kcal</div></div>' +
         '<input type="number" class="gram-input" value="' + i.grams + '" data-gram-idx="' + idx + '" /><span style="font-size:.75rem;color:var(--muted);">g</span><button type="button" class="mini-btn" style="color:var(--danger);padding:4px 8px;" data-del-idx="' + idx + '">X</button></div>';
     }).join("") : '<div class="ing-sub">No ingredients listed.</div>';
@@ -980,7 +961,7 @@
     document.getElementById("setCal").value = cal; document.getElementById("setP").value = p; document.getElementById("setC").value = Math.max(50, Math.round((cal - p * 4 - f * 9) / 4)); document.getElementById("setF").value = f; document.getElementById("setFib").value = Math.round((cal / 1000) * 16);
   }
   function saveSettings() {
-    localStorage.setItem("pl_settings", JSON.stringify({ apiKey: document.getElementById("setApiKey").value.trim(), fdcKey: document.getElementById("setFdcKey").value.trim(), model: document.getElementById("setModel").value, cal: +document.getElementById("setCal").value || 2100, p: +document.getElementById("setP").value || 130, c: +document.getElementById("setC").value || 240, f: +document.getElementById("setF").value || 65, fib: +document.getElementById("setFib").value || 35 }));
+    localStorage.setItem("pl_settings", JSON.stringify({ apiKey: document.getElementById("setApiKey").value.trim(), model: document.getElementById("setModel").value, cal: +document.getElementById("setCal").value || 2100, p: +document.getElementById("setP").value || 130, c: +document.getElementById("setC").value || 240, f: +document.getElementById("setF").value || 65, fib: +document.getElementById("setFib").value || 35 }));
     closeModal("settingsModal"); render();
   }
   function exportBackup() { var blob = new Blob([JSON.stringify({ entries: getEntries(), staples: getStaples(), daily: getAllDaily() }, null, 2)], { type: "application/json" }); var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "plantlog-" + dateKey(new Date()) + ".json"; a.click(); }
