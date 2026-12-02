@@ -95,11 +95,11 @@
 <header>
   <div class="brand"><span class="brand-dot"></span>PlantLog</div>
   <div class="date-nav" id="headerDateNav">
-    <button type="button" class="icon-btn" id="prevDayBtn">&lsaquo;</button>
+    <button type="button" class="icon-btn" id="prevDayBtn">‹</button>
     <div class="date-label" id="dateLabel">Today</div>
-    <button type="button" class="icon-btn" id="nextDayBtn">&rsaquo;</button>
+    <button type="button" class="icon-btn" id="nextDayBtn">›</button>
   </div>
-  <button type="button" class="icon-btn" onclick="openModal('settingsModal')">&#9881;</button>
+  <button type="button" class="icon-btn" onclick="openModal('settingsModal')">⚙</button>
 </header>
 
 <main>
@@ -193,7 +193,7 @@
 
 <div class="backdrop" id="logModal">
   <div class="sheet">
-    <div class="sheet-head"><div class="sheet-title" id="logModalTitle">Log Meal</div><button type="button" class="icon-btn" onclick="closeModal('logModal')">&#10005;</button></div>
+    <div class="sheet-head"><div class="sheet-title" id="logModalTitle">Log Meal</div><button type="button" class="icon-btn" onclick="closeModal('logModal')">✕</button></div>
     <div class="mode-switch">
       <button type="button" class="mode-btn active" id="modeMealBtn" onclick="setLogMode('meal')">Meal Photo / Text</button>
       <button type="button" class="mode-btn" id="modeLabelBtn" onclick="setLogMode('label')">Nutrition Label</button>
@@ -267,7 +267,7 @@
 
 <div class="backdrop" id="detailModal">
   <div class="sheet">
-    <div class="sheet-head"><div class="sheet-title" id="detTitle">Meal Details</div><button type="button" class="icon-btn" onclick="closeModal('detailModal')">&#10005;</button></div>
+    <div class="sheet-head"><div class="sheet-title" id="detTitle">Meal Details</div><button type="button" class="icon-btn" onclick="closeModal('detailModal')">✕</button></div>
     <img id="detPhoto" style="width:100%;max-height:230px;object-fit:cover;border-radius:14px;display:none;margin-bottom:10px;" />
     <div class="card" style="background:var(--surface-2);margin-bottom:10px;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -289,12 +289,14 @@
 
 <div class="backdrop" id="settingsModal">
   <div class="sheet">
-    <div class="sheet-head"><div class="sheet-title">Settings</div><button type="button" class="icon-btn" onclick="closeModal('settingsModal')">&#10005;</button></div>
+    <div class="sheet-head"><div class="sheet-title">Settings</div><button type="button" class="icon-btn" onclick="closeModal('settingsModal')">✕</button></div>
     <label for="setApiKey">OpenRouter API Key</label>
     <input type="password" id="setApiKey" placeholder="sk-or-v1-..." />
-    <label for="setModel">Vision &amp; Nutrition Model</label>
+    <label for="setModel">Vision & Nutrition Model</label>
     <select id="setModel">
       <option value="nvidia/nemotron-3.5-super-vl:free">nvidia/nemotron-3.5-super-vl:free (120B Vision · Free)</option>
+      <option value="google/gemma-4-26b-a4b-it:free">google/gemma-4-26b-a4b-it:free (26B Fast Vision · Free)</option>
+      <option value="nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free">nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free (30B Omni · Free)</option>
       <option value="google/gemma-4-31b-it:free">google/gemma-4-31b-it:free (31B Vision · Free)</option>
       <option value="google/gemma-4-31b-it">google/gemma-4-31b-it (Paid Credits)</option>
       <option value="deepseek/deepseek-v4.1-flash">deepseek/deepseek-v4.1-flash (Paid Credits)</option>
@@ -313,7 +315,7 @@
         <div><label style="margin-top:2px;">Activity</label><select id="calcAct"><option value="1.375">Light (1-3x)</option><option value="1.55" selected>Moderate (3-5x)</option><option value="1.725">Active (6-7x)</option></select></div>
         <div><label style="margin-top:2px;">Goal</label><select id="calcGoal"><option value="-400">Cut (-400)</option><option value="0" selected>Maintain</option><option value="300">Lean Bulk (+300)</option></select></div>
       </div>
-      <button type="button" class="btn btn-secondary" style="width:100%;margin-top:8px;padding:8px;font-size:.82rem;" onclick="calculateMacros()">Calculate &amp; Fill Targets</button>
+      <button type="button" class="btn btn-secondary" style="width:100%;margin-top:8px;padding:8px;font-size:.82rem;" onclick="calculateMacros()">Calculate & Fill Targets</button>
     </div>
     <div class="edit-grid">
       <div><label for="setCal">Daily Kilocalories</label><input type="number" id="setCal" /></div>
@@ -343,7 +345,7 @@
   function safeObj(k) { try { var v = JSON.parse(localStorage.getItem(k) || "{}"); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch (e) { return {}; } }
 
   var DEFAULT_SETTINGS = { apiKey: "", model: "nvidia/nemotron-3.5-super-vl:free", cal: 2100, p: 130, c: 240, f: 65, fib: 35 };
-  var VALID_MODELS = ["nvidia/nemotron-3.5-super-vl:free", "google/gemma-4-31b-it:free", "google/gemma-4-31b-it", "deepseek/deepseek-v4.1-flash", "openai/gpt-6-luna", "anthropic/claude-sonnet-5.5"];
+  var VALID_MODELS = ["nvidia/nemotron-3.5-super-vl:free", "google/gemma-4-26b-a4b-it:free", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", "google/gemma-4-31b-it:free", "google/gemma-4-31b-it", "deepseek/deepseek-v4.1-flash", "openai/gpt-6-luna", "anthropic/claude-sonnet-5.5"];
   function getSettings() {
     var cfg = Object.assign({}, DEFAULT_SETTINGS, safeObj("pl_settings"));
     if (cfg.apiKey && cfg.apiKey.indexOf("sk-or-") !== 0) cfg.apiKey = "";
@@ -381,7 +383,7 @@
 
   var selectedDate = new Date(), currentPhotoDataUrl = null, draftAnalysis = null, logMode = "meal", trendDays = 7;
   function round1(n) { return Math.round((Number(n) || 0) * 10) / 10; }
-  function esc(s) { return String(s || "").replace(/[&<>"']/g, function(m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]; }); }
+  function esc(s) { return String(s || "").replace(/[&<>"']/g, function(m) { return { "&": "&", "<": "<", ">": ">", '"': """, "'": "'" }[m]; }); }
   function dateKey(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function defaultMealSlot() { var h = new Date().getHours(); return h < 11 ? "Breakfast" : h < 15 ? "Lunch" : h < 21 ? "Dinner" : "Snacks"; }
   function formatDateLabel(d) {
@@ -606,19 +608,20 @@
   }
 
   async function callOpenRouter(promptText, includeImage) {
-    var cfg = getSettings(), freeFallbacks = ["nvidia/nemotron-3.5-super-vl:free", "google/gemma-4-31b-it:free"];
+    var cfg = getSettings();
+    var freeFallbacks = ["nvidia/nemotron-3.5-super-vl:free", "google/gemma-4-26b-a4b-it:free", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", "google/gemma-4-31b-it:free"];
     var queue = cfg.model.slice(-5) === ":free" ? [cfg.model].concat(freeFallbacks.filter(function(m) { return m !== cfg.model; })) : [cfg.model];
     var userContent = includeImage && currentPhotoDataUrl ? [{ type: "text", text: promptText }, { type: "image_url", image_url: { url: currentPhotoDataUrl } }] : promptText;
     var lastErr = null;
     for (var i = 0; i < queue.length; i++) {
       var model = queue[i];
       setStatus("Analysing with " + model + (i > 0 ? " (fallback)..." : "..."), false);
-      var ctrl = new AbortController(), timer = setTimeout(function() { ctrl.abort(); }, 22000);
+      var ctrl = new AbortController(), timer = setTimeout(function() { ctrl.abort(); }, 60000);
       try {
         var res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
           method: "POST", signal: ctrl.signal,
           headers: { "Authorization": "Bearer " + cfg.apiKey, "Content-Type": "application/json", "HTTP-Referer": "https://christopher-0407.github.io/meal-diary/", "X-Title": "PlantLog" },
-          body: JSON.stringify({ model: model, temperature: 0, max_tokens: 2400, messages: [{ role: "user", content: userContent }] })
+          body: JSON.stringify({ model: model, temperature: 0, max_tokens: 2400, reasoning: { enabled: false }, messages: [{ role: "user", content: userContent }] })
         });
         clearTimeout(timer);
         var data = await res.json();
@@ -637,7 +640,7 @@
         return { parsed: parsed, ings: ings, usedModel: data.model || model };
       } catch (e) {
         clearTimeout(timer);
-        lastErr = e.name === "AbortError" ? new Error(model + " timed out after 22s") : e;
+        lastErr = e.name === "AbortError" ? new Error(model + " timed out after 60s") : e;
       }
     }
     throw lastErr || new Error("All models failed to respond.");
@@ -747,7 +750,7 @@
 <script>
   if (!window.__plReady) {
     var b = document.getElementById("bootWarn");
-    if (b) { b.style.display = "block"; b.textContent = "Paste incomplete - index.html was clipped before </html>. See the alternative upload method."; }
+    if (b) { b.style.display = "block"; b.textContent = "Paste incomplete - index.html was clipped before </html>."; }
   }
 </script>
 </body>
