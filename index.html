@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -13,7 +13,7 @@
     :root {
       --bg: #0d110e; --surface: #151c17; --surface-2: #1c261f; --border: #263329;
       --text: #eef4ef; --muted: #8fa393; --accent: #3ddc84; --accent-dim: rgba(61,220,132,0.14);
-      --protein: #4cc9f0; --carbs: #f9c74f; --fat: #f9844a; --fiber: #90be6d; --water: #38bdf8; --danger: #ff6b6b;
+      --protein: #4cc9f0; --carbs: #f9c74f; --fat: #f9844a; --fibre: #90be6d; --water: #38bdf8; --danger: #ff6b6b;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.45; padding-bottom: 92px; }
@@ -117,7 +117,6 @@
 </header>
 
 <main>
-  <!-- TODAY VIEW -->
   <div id="viewToday">
     <div id="apiKeyBanner" class="card" style="display:none; border-color:var(--accent);">
       <div style="font-weight:700; margin-bottom:4px;">Connect your OpenRouter API Key</div>
@@ -143,18 +142,17 @@
         <div class="macro-pill"><div class="macro-name">Protein</div><div class="macro-val" id="totP">0g</div><div class="macro-goal" id="goalP">/ 130g</div><div class="bar-bg"><div class="bar-fill" id="barP" style="background:var(--protein); width:0%"></div></div></div>
         <div class="macro-pill"><div class="macro-name">Carbs</div><div class="macro-val" id="totC">0g</div><div class="macro-goal" id="goalC">/ 240g</div><div class="bar-bg"><div class="bar-fill" id="barC" style="background:var(--carbs); width:0%"></div></div></div>
         <div class="macro-pill"><div class="macro-name">Fat</div><div class="macro-val" id="totF">0g</div><div class="macro-goal" id="goalF">/ 65g</div><div class="bar-bg"><div class="bar-fill" id="barF" style="background:var(--fat); width:0%"></div></div></div>
-        <div class="macro-pill"><div class="macro-name">Fiber</div><div class="macro-val" id="totFib">0g</div><div class="macro-goal" id="goalFib">/ 35g</div><div class="bar-bg"><div class="bar-fill" id="barFib" style="background:var(--fiber); width:0%"></div></div></div>
+        <div class="macro-pill"><div class="macro-name">Fibre</div><div class="macro-val" id="totFib">0g</div><div class="macro-goal" id="goalFib">/ 35g</div><div class="bar-bg"><div class="bar-fill" id="barFib" style="background:var(--fibre); width:0%"></div></div></div>
       </div>
     </div>
 
-    <!-- HYDRATION, ESSENTIALS & WEIGHT STRIP -->
     <div class="card" style="padding:12px 14px;">
       <div class="tracker-row">
         <div style="font-size:0.84rem; font-weight:700;">💧 Water: <span id="waterVal" style="color:var(--water);">0</span> / <span id="waterGoalLbl">2500</span> ml</div>
         <div style="display:flex; gap:6px;">
           <button type="button" class="mini-btn" onclick="adjustWater(-250)">-250</button>
-          <button type="button" class="mini-btn water" onclick="adjustWater(250)">+250ml</button>
-          <button type="button" class="mini-btn water" onclick="adjustWater(500)">+500ml</button>
+          <button type="button" class="mini-btn water" onclick="adjustWater(250)">+250 ml</button>
+          <button type="button" class="mini-btn water" onclick="adjustWater(500)">+500 ml</button>
         </div>
       </div>
       <div class="bar-bg" style="margin-top:7px;"><div class="bar-fill" id="waterBar" style="background:var(--water); width:0%"></div></div>
@@ -179,7 +177,6 @@
     <div id="mealList"></div>
   </div>
 
-  <!-- TRENDS VIEW -->
   <div id="viewTrends" style="display:none;">
     <div class="card">
       <div class="tracker-row">
@@ -195,13 +192,12 @@
     </div>
 
     <div class="card">
-      <div style="font-weight:800; font-size:1rem;">Body Weight & 7-Day Moving Avg</div>
+      <div style="font-weight:800; font-size:1rem;">Body Weight Trend</div>
       <div style="font-size:0.78rem; color:var(--muted); margin-top:2px;" id="weightTrendSubtitle">Log your weight on the Today tab to track trends.</div>
       <div class="chart-box" id="weightChartBox"></div>
     </div>
   </div>
 
-  <!-- STAPLES VIEW -->
   <div id="viewStaples" style="display:none;">
     <div class="card" style="padding:12px 14px;">
       <div class="tracker-row">
@@ -223,7 +219,6 @@
   <button type="button" class="nav-tab" id="tabStaples" onclick="switchTab('staples')"><span>★</span>Staples</button>
 </nav>
 
-<!-- LOG MEAL / SCAN LABEL MODAL -->
 <div class="backdrop" id="logModal">
   <div class="sheet">
     <div class="sheet-head"><div class="sheet-title" id="logModalTitle">Log Meal</div><button type="button" class="icon-btn" onclick="closeModal('logModal')">✕</button></div>
@@ -255,9 +250,9 @@
     </div>
 
     <label for="mealNoteInput" id="noteLabel">Meal description / weights / cooking oils</label>
-    <textarea id="mealNoteInput" placeholder="e.g. 55g dried fusilli, 115g cooked seitan, pan-fried in 1 tsp olive oil"></textarea>
+    <textarea id="mealNoteInput" placeholder="e.g. 55g dried fusilli, 115g cooked seitan, pan-fried in 1 tsp rapeseed oil"></textarea>
 
-    <button type="button" class="btn btn-primary" id="analyzeBtn" style="width:100%; margin-top:12px;" onclick="runAnalysis()">Analyze Meal</button>
+    <button type="button" class="btn btn-primary" id="analyzeBtn" style="width:100%; margin-top:12px;" onclick="runAnalysis()">Analyse Meal</button>
     <div id="analyzeStatus" class="status-msg"></div>
 
     <div id="reviewSection" style="display:none; margin-top:14px; border-top:1px solid var(--border); padding-top:12px;">
@@ -279,11 +274,11 @@
         <div><label for="revP">Protein (g)</label><input type="number" step="0.1" id="revP" /></div>
         <div><label for="revC">Carbs (g)</label><input type="number" step="0.1" id="revC" /></div>
         <div><label for="revF">Fat (g)</label><input type="number" step="0.1" id="revF" /></div>
-        <div><label for="revFib">Fiber (g)</label><input type="number" step="0.1" id="revFib" /></div>
+        <div><label for="revFib">Fibre (g)</label><input type="number" step="0.1" id="revFib" /></div>
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
-        <label style="margin:0;">Ingredients (tap grams to scale or ✕ to remove)</label>
+        <label style="margin:0;">Ingredients (edit grams to scale or ✕ to remove)</label>
         <button type="button" class="mini-btn" onclick="toggleAddIngForm()">+ Add Item</button>
       </div>
 
@@ -294,7 +289,7 @@
           <input type="number" step="0.1" id="newIngP" placeholder="Protein (g)" />
           <input type="number" step="0.1" id="newIngC" placeholder="Carbs (g)" />
           <input type="number" step="0.1" id="newIngF" placeholder="Fat (g)" />
-          <input type="number" step="0.1" id="newIngFib" placeholder="Fiber (g)" />
+          <input type="number" step="0.1" id="newIngFib" placeholder="Fibre (g)" />
         </div>
         <button type="button" class="btn btn-primary" style="width:100%; margin-top:8px; padding:8px; font-size:0.84rem;" onclick="addCustomIngredient()">Add to Breakdown</button>
       </div>
@@ -315,7 +310,6 @@
   </div>
 </div>
 
-<!-- MEAL DETAIL MODAL -->
 <div class="backdrop" id="detailModal">
   <div class="sheet">
     <div class="sheet-head"><div class="sheet-title" id="detTitle">Meal Details</div><button type="button" class="icon-btn" onclick="closeModal('detailModal')">✕</button></div>
@@ -338,7 +332,6 @@
   </div>
 </div>
 
-<!-- SETTINGS MODAL -->
 <div class="backdrop" id="settingsModal">
   <div class="sheet">
     <div class="sheet-head"><div class="sheet-title">Settings</div><button type="button" class="icon-btn" onclick="closeModal('settingsModal')">✕</button></div>
@@ -365,16 +358,13 @@
         <div><label style="margin-top:2px;">Age</label><input type="number" id="calcAge" value="30" /></div>
       </div>
       <div class="edit-grid-3" style="margin-top:4px;">
-        <div>
-          <label style="margin-top:2px;">Sex</label>
-          <select id="calcSex"><option value="m">Male</option><option value="f">Female</option></select>
-        </div>
+        <div><label style="margin-top:2px;">Sex</label><select id="calcSex"><option value="m">Male</option><option value="f">Female</option></select></div>
         <div>
           <label style="margin-top:2px;">Activity</label>
           <select id="calcAct">
-            <option value="1.375">Light (1-3x)</option>
-            <option value="1.55" selected>Moderate (3-5x)</option>
-            <option value="1.725">Active (6-7x)</option>
+            <option value="1.375">Light (1–3x)</option>
+            <option value="1.55" selected>Moderate (3–5x)</option>
+            <option value="1.725">Active (6–7x)</option>
           </select>
         </div>
         <div>
@@ -394,7 +384,7 @@
       <div><label for="setP">Protein Goal (g)</label><input type="number" id="setP" /></div>
       <div><label for="setC">Carbs Goal (g)</label><input type="number" id="setC" /></div>
       <div><label for="setF">Fat Goal (g)</label><input type="number" id="setF" /></div>
-      <div><label for="setFib">Fiber Goal (g)</label><input type="number" id="setFib" /></div>
+      <div><label for="setFib">Fibre Goal (g)</label><input type="number" id="setFib" /></div>
       <div><label for="setWater">Water Goal (ml)</label><input type="number" id="setWater" /></div>
     </div>
 
@@ -412,12 +402,12 @@
 
 <script>
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js").catch(function() {});
+    navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister())).catch(() => {});
   }
 
   function safeRead(key, fallback) {
     try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
-    catch (e) { return fallback; }
+    catch { return fallback; }
   }
 
   const DB_NAME = "PlantLogDB", STORE = "photos";
@@ -432,12 +422,12 @@
   async function savePhoto(id, dataUrl) {
     if (!dataUrl) return;
     const db = await openDB();
-    return new Promise((res) => { const tx = db.transaction(STORE, "readwrite"); tx.objectStore(STORE).put(dataUrl, id); tx.oncomplete = res; });
+    return new Promise(res => { const tx = db.transaction(STORE, "readwrite"); tx.objectStore(STORE).put(dataUrl, id); tx.oncomplete = res; });
   }
   async function getPhoto(id) {
     if (!id) return null;
     const db = await openDB();
-    return new Promise((res) => { const req = db.transaction(STORE, "readonly").objectStore(STORE).get(id); req.onsuccess = () => res(req.result || null); req.onerror = () => res(null); });
+    return new Promise(res => { const req = db.transaction(STORE, "readonly").objectStore(STORE).get(id); req.onsuccess = () => res(req.result || null); req.onerror = () => res(null); });
   }
   async function deletePhoto(id) {
     if (!id) return;
@@ -455,47 +445,34 @@
     return cfg;
   }
   const getEntries = () => safeRead("pl_entries", []);
-  const setEntries = (l) => localStorage.setItem("pl_entries", JSON.stringify(l));
+  const setEntries = l => localStorage.setItem("pl_entries", JSON.stringify(l));
   const getStaples = () => safeRead("pl_staples", []);
-  const setStaples = (l) => localStorage.setItem("pl_staples", JSON.stringify(l));
+  const setStaples = l => localStorage.setItem("pl_staples", JSON.stringify(l));
   const getAllDaily = () => safeRead("pl_daily", {});
-  function getDaily(k) {
-    const all = getAllDaily();
-    return Object.assign({ waterMl: 0, checked: [], weightKg: null }, all[k] || {});
-  }
-  function setDaily(k, obj) {
-    const all = getAllDaily();
-    all[k] = obj;
-    localStorage.setItem("pl_daily", JSON.stringify(all));
-  }
+  const getDaily = k => Object.assign({ waterMl: 0, checked: [], weightKg: null }, getAllDaily()[k] || {});
+  function setDaily(k, obj) { const all = getAllDaily(); all[k] = obj; localStorage.setItem("pl_daily", JSON.stringify(all)); }
 
-  let selectedDate = new Date(), currentPhotoDataUrl = null, draftAnalysis = null, currentTab = "today", logMode = "meal", trendDays = 7;
-  const round1 = (n) => Math.round((Number(n) || 0) * 10) / 10;
-  const escapeHtml = (s) => String(s || "").replace(/[&<>"']/g, m => ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "'" }[m]));
-  const dateKey = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  let selectedDate = new Date(), currentPhotoDataUrl = null, draftAnalysis = null, logMode = "meal", trendDays = 7;
+  const round1 = n => Math.round((Number(n) || 0) * 10) / 10;
+  const escapeHtml = s => String(s || "").replace(/[&<>"']/g, m => ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "'" }[m]));
+  const dateKey = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   function formatDateLabel(d) {
     const k = dateKey(d);
     if (k === dateKey(new Date())) return "Today";
     if (k === dateKey(new Date(Date.now() - 86400000))) return "Yesterday";
-    return d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
   }
   function defaultMealSlot() {
     const h = new Date().getHours();
-    if (h < 11) return "Breakfast";
-    if (h < 15) return "Lunch";
-    if (h < 21) return "Dinner";
-    return "Snacks";
+    return h < 11 ? "Breakfast" : h < 15 ? "Lunch" : h < 21 ? "Dinner" : "Snacks";
   }
 
   function switchTab(tab) {
-    currentTab = tab;
     document.getElementById("viewToday").style.display = tab === "today" ? "block" : "none";
     document.getElementById("viewTrends").style.display = tab === "trends" ? "block" : "none";
     document.getElementById("viewStaples").style.display = tab === "staples" ? "block" : "none";
     document.getElementById("headerDateNav").style.visibility = tab === "today" ? "visible" : "hidden";
-    ["Today", "Trends", "Staples"].forEach(t => {
-      document.getElementById("tab" + t).classList.toggle("active", tab === t.toLowerCase());
-    });
+    ["Today", "Trends", "Staples"].forEach(t => document.getElementById("tab" + t).classList.toggle("active", tab === t.toLowerCase()));
     if (tab === "today") render();
     if (tab === "trends") renderTrends();
     if (tab === "staples") renderStaples();
@@ -504,15 +481,7 @@
   function adjustWater(delta) {
     const k = dateKey(selectedDate), d = getDaily(k);
     d.waterMl = Math.max(0, (Number(d.waterMl) || 0) + delta);
-    setDaily(k, d);
-    render();
-  }
-  function toggleEssential(name) {
-    const k = dateKey(selectedDate), d = getDaily(k);
-    const idx = d.checked.indexOf(name);
-    if (idx === -1) d.checked.push(name); else d.checked.splice(idx, 1);
-    setDaily(k, d);
-    render();
+    setDaily(k, d); render();
   }
   function saveDailyWeight() {
     const k = dateKey(selectedDate), d = getDaily(k);
@@ -520,32 +489,32 @@
     d.weightKg = !isNaN(val) && val > 20 ? round1(val) : null;
     setDaily(k, d);
   }
-
   function copyYesterdayMeals() {
-    const yKey = dateKey(new Date(selectedDate.getTime() - 86400000));
-    const tKey = dateKey(selectedDate);
+    const yKey = dateKey(new Date(selectedDate.getTime() - 86400000)), tKey = dateKey(selectedDate);
     const yEntries = getEntries().filter(e => e.date === yKey);
     if (!yEntries.length) return;
     const all = getEntries();
-    yEntries.slice().reverse().forEach((e, idx) => {
-      all.unshift(Object.assign({}, e, { id: "m_" + (Date.now() + idx), date: tKey, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) }));
-    });
-    setEntries(all);
-    render();
+    yEntries.slice().reverse().forEach((e, i) => all.unshift(Object.assign({}, e, { id: "m_" + (Date.now() + i), date: tKey, time: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) })));
+    setEntries(all); render();
   }
 
+  document.getElementById("essentialsPills").addEventListener("click", e => {
+    const btn = e.target.closest("[data-ess]");
+    if (!btn) return;
+    const name = btn.getAttribute("data-ess"), k = dateKey(selectedDate), d = getDaily(k);
+    const idx = d.checked.indexOf(name);
+    if (idx === -1) d.checked.push(name); else d.checked.splice(idx, 1);
+    setDaily(k, d); render();
+  });
+
   async function render() {
-    const cfg = getSettings();
-    const k = dateKey(selectedDate);
-    const daily = getDaily(k);
+    const cfg = getSettings(), k = dateKey(selectedDate), daily = getDaily(k);
     document.getElementById("apiKeyBanner").style.display = cfg.apiKey ? "none" : "block";
     document.getElementById("dateLabel").textContent = formatDateLabel(selectedDate);
 
-    const allEntries = getEntries();
-    const entries = allEntries.filter(e => e.date === k);
+    const allEntries = getEntries(), entries = allEntries.filter(e => e.date === k);
     const yKey = dateKey(new Date(selectedDate.getTime() - 86400000));
-    const hasYest = allEntries.some(e => e.date === yKey);
-    document.getElementById("copyYesterdayBtn").style.display = hasYest ? "inline-block" : "none";
+    document.getElementById("copyYesterdayBtn").style.display = allEntries.some(e => e.date === yKey) ? "inline-block" : "none";
 
     let cal = 0, p = 0, c = 0, f = 0, fib = 0;
     entries.forEach(e => { cal += +e.calories || 0; p += +e.protein || 0; c += +e.carbs || 0; f += +e.fat || 0; fib += +e.fiber || 0; });
@@ -569,7 +538,7 @@
     document.getElementById("dailyWeightInput").value = daily.weightKg || "";
     document.getElementById("essentialsPills").innerHTML = cfg.essentials.map(name => {
       const active = daily.checked.includes(name);
-      return '<button type="button" class="check-pill' + (active ? ' active' : '') + '" onclick="toggleEssential(\'' + escapeHtml(name).replace(/'/g, "\\'") + '\')">' + (active ? '✓ ' : '+ ') + escapeHtml(name) + '</button>';
+      return '<button type="button" class="check-pill' + (active ? ' active' : '') + '" data-ess="' + escapeHtml(name) + '">' + (active ? '✓ ' : '+ ') + escapeHtml(name) + '</button>';
     }).join("");
 
     document.getElementById("mealCountLabel").textContent = "Meals (" + entries.length + ")";
@@ -580,14 +549,12 @@
     }
 
     listEl.innerHTML = "";
-    const slots = ["Breakfast", "Lunch", "Dinner", "Snacks"];
-    for (const slot of slots) {
+    for (const slot of ["Breakfast", "Lunch", "Dinner", "Snacks"]) {
       const group = entries.filter(e => (e.slot || "Lunch") === slot);
       if (!group.length) continue;
-      const slotKcal = Math.round(group.reduce((s, x) => s + (+x.calories || 0), 0));
       const sh = document.createElement("div");
       sh.className = "slot-header";
-      sh.innerHTML = '<span>' + slot + '</span><span>' + slotKcal + ' kcal</span>';
+      sh.innerHTML = '<span>' + slot + '</span><span>' + Math.round(group.reduce((s, x) => s + (+x.calories || 0), 0)) + ' kcal</span>';
       listEl.appendChild(sh);
 
       for (const entry of group) {
@@ -611,90 +578,67 @@
   }
 
   function renderTrends() {
-    const cfg = getSettings(), entries = getEntries(), allDaily = getAllDaily();
-    const days = [];
+    const cfg = getSettings(), entries = getEntries(), allDaily = getAllDaily(), days = [];
     for (let i = trendDays - 1; i >= 0; i--) {
-      const d = new Date(Date.now() - i * 86400000);
-      const k = dateKey(d);
-      const dayEntries = entries.filter(e => e.date === k);
-      const cal = dayEntries.reduce((s, x) => s + (+x.calories || 0), 0);
-      const p = dayEntries.reduce((s, x) => s + (+x.protein || 0), 0);
-      const fib = dayEntries.reduce((s, x) => s + (+x.fiber || 0), 0);
-      days.push({ k, label: d.toLocaleDateString(undefined, { day: "numeric", month: "short" }), cal, p, fib, weight: allDaily[k]?.weightKg || null });
+      const d = new Date(Date.now() - i * 86400000), k = dateKey(d), dayEntries = entries.filter(e => e.date === k);
+      days.push({
+        label: d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }),
+        cal: dayEntries.reduce((s, x) => s + (+x.calories || 0), 0),
+        p: dayEntries.reduce((s, x) => s + (+x.protein || 0), 0),
+        fib: dayEntries.reduce((s, x) => s + (+x.fiber || 0), 0),
+        weight: allDaily[k]?.weightKg || null
+      });
     }
-
-    const activeDays = days.filter(d => d.cal > 0);
-    const n = activeDays.length || 1;
-    const avgCal = Math.round(activeDays.reduce((s, d) => s + d.cal, 0) / n);
-    const avgP = round1(activeDays.reduce((s, d) => s + d.p, 0) / n);
-    const avgFib = round1(activeDays.reduce((s, d) => s + d.fib, 0) / n);
-
+    const active = days.filter(d => d.cal > 0), n = active.length || 1;
     document.getElementById("trendSummaryGrid").innerHTML =
-      '<div class="stat-tile"><div class="stat-num">' + avgCal + '</div><div class="stat-lbl">Avg kcal/day</div></div>' +
-      '<div class="stat-tile"><div class="stat-num" style="color:var(--protein);">' + avgP + 'g</div><div class="stat-lbl">Avg Protein</div></div>' +
-      '<div class="stat-tile"><div class="stat-num" style="color:var(--fiber);">' + avgFib + 'g</div><div class="stat-lbl">Avg Fiber</div></div>';
+      '<div class="stat-tile"><div class="stat-num">' + Math.round(active.reduce((s, d) => s + d.cal, 0) / n) + '</div><div class="stat-lbl">Avg kcal/day</div></div>' +
+      '<div class="stat-tile"><div class="stat-num" style="color:var(--protein);">' + round1(active.reduce((s, d) => s + d.p, 0) / n) + 'g</div><div class="stat-lbl">Avg Protein</div></div>' +
+      '<div class="stat-tile"><div class="stat-num" style="color:var(--fibre);">' + round1(active.reduce((s, d) => s + d.fib, 0) / n) + 'g</div><div class="stat-lbl">Avg Fibre</div></div>';
 
     const maxCal = Math.max(cfg.cal * 1.15, ...days.map(d => d.cal), 500);
-    const w = Math.max(320, trendDays * 22), h = 150, padB = 22, chartH = h - padB;
-    const goalY = chartH - (cfg.cal / maxCal) * chartH;
+    const w = Math.max(320, trendDays * 22), h = 150, chartH = h - 22, goalY = chartH - (cfg.cal / maxCal) * chartH;
     const barW = Math.max(6, Math.floor((w - 16) / trendDays) - 4);
-
-    let svg = '<svg width="100%" viewBox="0 0 ' + w + ' ' + h + '">';
-    svg += '<line x1="0" y1="' + goalY.toFixed(1) + '" x2="' + w + '" y2="' + goalY.toFixed(1) + '" stroke="#8fa393" stroke-dasharray="4 4" stroke-width="1" />';
+    let svg = '<svg width="100%" viewBox="0 0 ' + w + ' ' + h + '"><line x1="0" y1="' + goalY.toFixed(1) + '" x2="' + w + '" y2="' + goalY.toFixed(1) + '" stroke="#8fa393" stroke-dasharray="4 4" stroke-width="1" />';
     days.forEach((d, idx) => {
-      const bh = (d.cal / maxCal) * chartH;
-      const x = 8 + idx * ((w - 16) / trendDays);
-      const y = chartH - bh;
+      const bh = (d.cal / maxCal) * chartH, x = 8 + idx * ((w - 16) / trendDays), y = chartH - bh;
       const fill = d.cal === 0 ? "#263329" : (d.cal > cfg.cal * 1.08 ? "#f9844a" : "#3ddc84");
       svg += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW + '" height="' + Math.max(2, bh).toFixed(1) + '" rx="3" fill="' + fill + '" />';
-      if (trendDays === 7 || idx % 5 === 0) {
-        svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (h - 5) + '" fill="#8fa393" font-size="9" text-anchor="middle">' + d.label.split(" ")[0] + '</text>';
-      }
+      if (trendDays === 7 || idx % 5 === 0) svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (h - 5) + '" fill="#8fa393" font-size="9" text-anchor="middle">' + d.label.split(" ")[0] + '</text>';
     });
-    svg += '</svg>';
-    document.getElementById("calChartBox").innerHTML = svg;
+    document.getElementById("calChartBox").innerHTML = svg + '</svg>';
 
-    const wPoints = days.map((d, idx) => ({ idx, label: d.label, w: d.weight })).filter(x => x.w !== null);
-    const wBox = document.getElementById("weightChartBox");
+    const wPoints = days.filter(x => x.weight !== null), wBox = document.getElementById("weightChartBox");
     if (wPoints.length < 2) {
-      document.getElementById("weightTrendSubtitle").textContent = wPoints.length === 1 ? ("Latest logged: " + wPoints[0].w + " kg (log 2+ days for trendline)") : "Log your weight on the Today tab to see your trend.";
-      wBox.innerHTML = "";
-      return;
+      document.getElementById("weightTrendSubtitle").textContent = wPoints.length === 1 ? ("Latest logged: " + wPoints[0].weight + " kg (log 2+ days for trendline)") : "Log your weight on the Today tab to see your trend.";
+      wBox.innerHTML = ""; return;
     }
-    const latest = wPoints[wPoints.length - 1].w, first = wPoints[0].w, diff = round1(latest - first);
+    const latest = wPoints[wPoints.length - 1].weight, diff = round1(latest - wPoints[0].weight);
     document.getElementById("weightTrendSubtitle").textContent = "Latest: " + latest + " kg (" + (diff > 0 ? "+" + diff : diff) + " kg over period)";
-    const minW = Math.min(...wPoints.map(p => p.w)) - 0.5, maxW = Math.max(...wPoints.map(p => p.w)) + 0.5;
-    const wW = 340, wH = 130;
-    const coords = wPoints.map((pt, i) => {
-      const x = 20 + (i / (wPoints.length - 1)) * (wW - 40);
-      const y = 16 + ((maxW - pt.w) / (maxW - minW || 1)) * (wH - 36);
-      return { x, y, w: pt.w, label: pt.label };
-    });
-    const poly = coords.map(c => c.x.toFixed(1) + "," + c.y.toFixed(1)).join(" ");
-    let wSvg = '<svg width="100%" viewBox="0 0 ' + wW + ' ' + wH + '">';
-    wSvg += '<polyline fill="none" stroke="#4cc9f0" stroke-width="2.5" points="' + poly + '" />';
-    coords.forEach(c => {
-      wSvg += '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="3.5" fill="#4cc9f0" />';
-      wSvg += '<text x="' + c.x.toFixed(1) + '" y="' + (c.y - 7).toFixed(1) + '" fill="#eef4ef" font-size="9" text-anchor="middle">' + c.w + '</text>';
-    });
-    wSvg += '</svg>';
-    wBox.innerHTML = wSvg;
+    const minW = Math.min(...wPoints.map(p => p.weight)) - 0.5, maxW = Math.max(...wPoints.map(p => p.weight)) + 0.5, wW = 340, wH = 130;
+    const coords = wPoints.map((pt, i) => ({ x: 20 + (i / (wPoints.length - 1)) * (wW - 40), y: 16 + ((maxW - pt.weight) / (maxW - minW || 1)) * (wH - 36), w: pt.weight }));
+    let wSvg = '<svg width="100%" viewBox="0 0 ' + wW + ' ' + wH + '"><polyline fill="none" stroke="#4cc9f0" stroke-width="2.5" points="' + coords.map(c => c.x.toFixed(1) + "," + c.y.toFixed(1)).join(" ") + '" />';
+    coords.forEach(c => { wSvg += '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="3.5" fill="#4cc9f0" /><text x="' + c.x.toFixed(1) + '" y="' + (c.y - 7).toFixed(1) + '" fill="#eef4ef" font-size="9" text-anchor="middle">' + c.w + '</text>'; });
+    wBox.innerHTML = wSvg + '</svg>';
   }
 
   function renderStaples() {
     const list = getStaples(), box = document.getElementById("staplesList");
     box.innerHTML = !list.length
-      ? '<div class="empty-state">No saved staples yet.<br/>Scan a nutrition label or save any analyzed meal with <b>★ Save Staple</b>.</div>'
-      : list.map(s => '<div class="staple-chip"><div style="min-width:0; flex:1;"><div style="font-weight:700;">' + escapeHtml(s.name) + '</div><div class="ing-sub">' + Math.round(s.calories) + ' kcal · P ' + round1(s.protein) + 'g · C ' + round1(s.carbs) + 'g · F ' + round1(s.fat) + 'g</div></div><button type="button" class="btn btn-danger" style="padding:7px 11px;" onclick="deleteStaple(\'' + s.id + '\')">✕</button><button type="button" class="btn btn-primary" style="padding:8px 13px;" onclick="logStaple(\'' + s.id + '\')">+ Log</button></div>').join("");
+      ? '<div class="empty-state">No saved staples yet.<br/>Scan a nutrition label or save any analysed meal with <b>★ Save Staple</b>.</div>'
+      : list.map(s => '<div class="staple-chip"><div style="min-width:0; flex:1;"><div style="font-weight:700;">' + escapeHtml(s.name) + '</div><div class="ing-sub">' + Math.round(s.calories) + ' kcal · P ' + round1(s.protein) + 'g · C ' + round1(s.carbs) + 'g · F ' + round1(s.fat) + 'g</div></div><button type="button" class="btn btn-danger" style="padding:7px 11px;" data-del-staple="' + s.id + '">✕</button><button type="button" class="btn btn-primary" style="padding:8px 13px;" data-log-staple="' + s.id + '">+ Log</button></div>').join("");
   }
-  function logStaple(id) {
-    const s = getStaples().find(x => x.id === id); if (!s) return;
-    const entries = getEntries();
-    entries.unshift(Object.assign({}, s, { id: "m_" + Date.now(), photoId: null, slot: defaultMealSlot(), date: dateKey(selectedDate), time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) }));
-    setEntries(entries);
-    switchTab("today");
-  }
-  function deleteStaple(id) { setStaples(getStaples().filter(x => x.id !== id)); renderStaples(); }
+  document.getElementById("staplesList").addEventListener("click", e => {
+    const logBtn = e.target.closest("[data-log-staple]");
+    if (logBtn) {
+      const s = getStaples().find(x => x.id === logBtn.getAttribute("data-log-staple"));
+      if (!s) return;
+      const entries = getEntries();
+      entries.unshift(Object.assign({}, s, { id: "m_" + Date.now(), photoId: null, slot: defaultMealSlot(), date: dateKey(selectedDate), time: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) }));
+      setEntries(entries); switchTab("today"); return;
+    }
+    const delBtn = e.target.closest("[data-del-staple]");
+    if (delBtn) { setStaples(getStaples().filter(x => x.id !== delBtn.getAttribute("data-del-staple"))); renderStaples(); }
+  });
 
   function setLogMode(mode) {
     logMode = mode;
@@ -705,14 +649,14 @@
     document.getElementById("photoPromptSub").textContent = mode === "label" ? "Reads UK/EU per-100g & per-serving panels" : "Or describe your meal below";
     document.getElementById("labelPortionWrap").style.display = mode === "label" ? "block" : "none";
     document.getElementById("noteLabel").textContent = mode === "label" ? "Product name / brand (optional)" : "Meal description / weights / cooking oils";
-    document.getElementById("mealNoteInput").placeholder = mode === "label" ? "e.g. Tofoo Naked Tofu or Alpro High Protein Soya" : "e.g. 55g dried fusilli, 115g cooked seitan, pan-fried in 1 tsp olive oil";
-    document.getElementById("analyzeBtn").textContent = mode === "label" ? "Read Nutrition Label" : "Analyze Meal";
+    document.getElementById("mealNoteInput").placeholder = mode === "label" ? "e.g. Tofoo Naked Tofu or Alpro High Protein Soya" : "e.g. 55g dried fusilli, 115g cooked seitan, pan-fried in 1 tsp rapeseed oil";
+    document.getElementById("analyzeBtn").textContent = mode === "label" ? "Read Nutrition Label" : "Analyse Meal";
   }
 
   function handleImageSelect(file) {
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = (e) => {
+    reader.onload = e => {
       const img = new Image();
       img.onload = () => {
         const MAX = 1400; let w = img.width, h = img.height;
@@ -743,7 +687,7 @@
   function extractJsonObject(raw) {
     const cleaned = String(raw || "").replace(/<think>[\s\S]*?<\/think>/gi, "").replace(/```json|```/gi, "").trim();
     const s = cleaned.indexOf("{"), e = cleaned.lastIndexOf("}");
-    if (s === -1 || e <= s) throw new Error("Model returned no JSON. Try again.");
+    if (s === -1 || e <= s) throw new Error("Model returned no JSON. Please try again.");
     return JSON.parse(cleaned.slice(s, e + 1));
   }
 
@@ -763,9 +707,7 @@
       return [
         "You are a precision UK nutrition label reader.",
         "Read the nutrition facts panel in the image (and/or product note).",
-        eatenG > 0
-          ? ("Scale the per-100g nutrition values accurately to the user's eaten portion of " + eatenG + "g.")
-          : "Use the per-serving column if shown, otherwise use 100g.",
+        eatenG > 0 ? ("Scale the per-100g nutrition values accurately to the user's eaten portion of " + eatenG + "g.") : "Use the per-serving column if shown, otherwise use 100g.",
         "Compute calories as round(4*protein + 4*carbs + 9*fat).",
         "Respond ONLY with a single valid JSON object:",
         '{"density_and_math_scratchpad":"Per-100g label figures and scaling math","name":"Product name + portion","reasoning_summary":"1-sentence label & portion note","ingredients":[{"name":"Product","grams":' + (eatenG > 0 ? eatenG : 100) + ',"calories":0,"protein":0.0,"carbs":0.0,"fat":0.0,"fiber":0.0}]}',
@@ -775,39 +717,29 @@
     return [
       "You are a precision UK vegan sports nutritionist (McCance & Widdowson / USDA values).",
       "1. Assume 100% vegan plant-based ingredients unless packaging states otherwise.",
-      "2. In 'density_and_math_scratchpad', write out your visual portion-to-gram estimate AND the exact per-100g P/C/F/Fiber lookup and multiplication for EVERY ingredient BEFORE filling the ingredients array.",
+      "2. In 'density_and_math_scratchpad', write out your visual portion-to-gram estimate AND the exact per-100g P/C/F/Fibre lookup and multiplication for EVERY ingredient BEFORE filling the ingredients array.",
       "3. Include hidden plant-based cooking oils, sauces, dressings, and tahini as separate ingredients whenever cooking method or sheen indicates them.",
       "4. Compute each ingredient's calories as round(4*protein + 4*carbs + 9*fat).",
       "Respond ONLY with a single valid JSON object:",
       '{"density_and_math_scratchpad":"Step-by-step per-100g math","name":"Concise meal title","reasoning_summary":"1-sentence portion & oil assumption note","ingredients":[{"name":"Ingredient","grams":0,"calories":0,"protein":0.0,"carbs":0.0,"fat":0.0,"fiber":0.0}]}',
       "",
-      note ? ("Meal to analyze: " + note) : "Analyze the attached meal photo."
+      note ? ("Meal to analyse: " + note) : "Analyse the attached meal photo."
     ].join("\n");
   }
 
   async function callOpenRouter(promptText, includeImage) {
     const cfg = getSettings();
     const freeFallbacks = ["openrouter/free", "google/gemma-4-31b-it:free", "nvidia/nemotron-3.5-super-vl:free"];
-    const queue = (cfg.model.endsWith(":free") || cfg.model === "openrouter/free")
-      ? [cfg.model].concat(freeFallbacks.filter(m => m !== cfg.model))
-      : [cfg.model];
-
-    const userContent = includeImage && currentPhotoDataUrl
-      ? [{ type: "text", text: promptText }, { type: "image_url", image_url: { url: currentPhotoDataUrl } }]
-      : promptText;
+    const queue = (cfg.model.endsWith(":free") || cfg.model === "openrouter/free") ? [cfg.model].concat(freeFallbacks.filter(m => m !== cfg.model)) : [cfg.model];
+    const userContent = includeImage && currentPhotoDataUrl ? [{ type: "text", text: promptText }, { type: "image_url", image_url: { url: currentPhotoDataUrl } }] : promptText;
 
     let lastErr = null;
     for (let i = 0; i < queue.length; i++) {
       const model = queue[i];
-      setStatus("Analyzing with " + model + (i > 0 ? " (fallback)…" : "…"), false);
+      setStatus("Analysing with " + model + (i > 0 ? " (fallback)…" : "…"), false);
       const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
         method: "POST",
-        headers: {
-          "Authorization": "Bearer " + cfg.apiKey,
-          "Content-Type": "application/json",
-          "HTTP-Referer": "https://christopher-0407.github.io/meal-diary/",
-          "X-Title": "PlantLog"
-        },
+        headers: { "Authorization": "Bearer " + cfg.apiKey, "Content-Type": "application/json", "HTTP-Referer": "https://christopher-0407.github.io/meal-diary/", "X-Title": "PlantLog" },
         body: JSON.stringify({ model, temperature: 0, max_tokens: 4096, messages: [{ role: "user", content: userContent }] })
       });
       const data = await res.json();
@@ -821,14 +753,9 @@
       try {
         const parsed = extractJsonObject(msgObj.content || msgObj.reasoning || "");
         const ings = (Array.isArray(parsed.ingredients) ? parsed.ingredients : []).map(x => {
-          const g = Math.max(1, Math.round(+x.grams || 0));
-          const p = round1(x.protein), c = round1(x.carbs), f = round1(x.fat), fib = round1(x.fiber);
+          const g = Math.max(1, Math.round(+x.grams || 0)), p = round1(x.protein), c = round1(x.carbs), f = round1(x.fat), fib = round1(x.fiber);
           const cal = Math.round(4 * p + 4 * c + 9 * f);
-          return {
-            name: x.name || "Ingredient", grams: g, protein: p, carbs: c, fat: f, fiber: fib,
-            calories: cal > 0 ? cal : Math.round(+x.calories || 0),
-            baseP: p / g, baseC: c / g, baseF: f / g, baseFib: fib / g
-          };
+          return { name: x.name || "Ingredient", grams: g, protein: p, carbs: c, fat: f, fiber: fib, calories: cal > 0 ? cal : Math.round(+x.calories || 0), baseP: p / g, baseC: c / g, baseF: f / g, baseFib: fib / g };
         });
         return { parsed, ings, usedModel: data.model || model };
       } catch (e) { lastErr = e; }
@@ -841,34 +768,29 @@
     if (!cfg.apiKey) { openModal("settingsModal"); return; }
     const note = document.getElementById("mealNoteInput").value.trim();
     if (!currentPhotoDataUrl && !note) { setStatus("Add a photo or enter details first.", true); return; }
-
-    const btn = document.getElementById("analyzeBtn");
-    btn.disabled = true;
+    const btn = document.getElementById("analyzeBtn"); btn.disabled = true;
     document.getElementById("reviewSection").style.display = "none";
     try {
       const { parsed, ings, usedModel } = await callOpenRouter(buildPrompt(note, false), true);
       draftAnalysis = { name: parsed.name || note || "Logged Meal", note: parsed.reasoning_summary || note, ingredients: ings };
       recalcFromIngredients(true);
       setStatus((parsed.reasoning_summary || "Done") + " (" + usedModel + ")", false);
-    } catch (err) {
-      setStatus(err.message || "Analysis failed.", true);
-    } finally { btn.disabled = false; }
+    } catch (err) { setStatus(err.message || "Analysis failed.", true); }
+    finally { btn.disabled = false; }
   }
 
   async function runRefinement() {
     const corr = document.getElementById("refineInput").value.trim();
     if (!corr || !draftAnalysis) return;
-    const btn = document.getElementById("refineBtn");
-    btn.disabled = true;
+    const btn = document.getElementById("refineBtn"); btn.disabled = true;
     try {
       const { parsed, ings, usedModel } = await callOpenRouter(buildPrompt(corr, true), false);
       draftAnalysis = { name: parsed.name || draftAnalysis.name, note: parsed.reasoning_summary || draftAnalysis.note, ingredients: ings };
       document.getElementById("refineInput").value = "";
       recalcFromIngredients(true);
       setStatus((parsed.reasoning_summary || "Refined") + " (" + usedModel + ")", false);
-    } catch (err) {
-      setStatus(err.message || "Refinement failed.", true);
-    } finally { btn.disabled = false; }
+    } catch (err) { setStatus(err.message || "Refinement failed.", true); }
+    finally { btn.disabled = false; }
   }
 
   function recalcFromIngredients(resetNameAndSlot) {
@@ -877,38 +799,29 @@
       document.getElementById("revName").value = draftAnalysis.name;
       document.getElementById("revSlot").value = defaultMealSlot();
     }
-    const totCal = ings.reduce((s, x) => s + x.calories, 0);
-    const totP = round1(ings.reduce((s, x) => s + x.protein, 0));
-    const totC = round1(ings.reduce((s, x) => s + x.carbs, 0));
-    const totF = round1(ings.reduce((s, x) => s + x.fat, 0));
-    const totFib = round1(ings.reduce((s, x) => s + x.fiber, 0));
+    document.getElementById("revCal").value = Math.round(ings.reduce((s, x) => s + x.calories, 0));
+    document.getElementById("revP").value = round1(ings.reduce((s, x) => s + x.protein, 0));
+    document.getElementById("revC").value = round1(ings.reduce((s, x) => s + x.carbs, 0));
+    document.getElementById("revF").value = round1(ings.reduce((s, x) => s + x.fat, 0));
+    document.getElementById("revFib").value = round1(ings.reduce((s, x) => s + x.fiber, 0));
 
-    document.getElementById("revCal").value = Math.round(totCal);
-    document.getElementById("revP").value = totP;
-    document.getElementById("revC").value = totC;
-    document.getElementById("revF").value = totF;
-    document.getElementById("revFib").value = totFib;
-
-    const box = document.getElementById("revIngredients");
-    box.innerHTML = ings.length
+    document.getElementById("revIngredients").innerHTML = ings.length
       ? ings.map((i, idx) =>
-          '<div class="ing-row">' +
-            '<div style="flex:1; min-width:0;">' +
-              '<div style="font-weight:600;">' + escapeHtml(i.name) + '</div>' +
-              '<div class="ing-sub">P ' + i.protein + 'g · C ' + i.carbs + 'g · F ' + i.fat + 'g · ' + i.calories + ' kcal</div>' +
-            '</div>' +
-            '<input type="number" class="gram-input" value="' + i.grams + '" onchange="updateIngredientGrams(' + idx + ', this.value)" />' +
-            '<span style="font-size:0.75rem; color:var(--muted);">g</span>' +
-            '<button type="button" class="mini-btn" style="color:var(--danger); padding:4px 8px;" onclick="removeIngredient(' + idx + ')">✕</button>' +
-          '</div>'
+          '<div class="ing-row"><div style="flex:1; min-width:0;"><div style="font-weight:600;">' + escapeHtml(i.name) + '</div>' +
+          '<div class="ing-sub">P ' + i.protein + 'g · C ' + i.carbs + 'g · F ' + i.fat + 'g · ' + i.calories + ' kcal</div></div>' +
+          '<input type="number" class="gram-input" value="' + i.grams + '" data-gram-idx="' + idx + '" />' +
+          '<span style="font-size:0.75rem; color:var(--muted);">g</span>' +
+          '<button type="button" class="mini-btn" style="color:var(--danger); padding:4px 8px;" data-del-idx="' + idx + '">✕</button></div>'
         ).join("")
       : '<div class="ing-sub">No ingredients listed.</div>';
     document.getElementById("reviewSection").style.display = "block";
   }
 
-  function updateIngredientGrams(idx, val) {
-    const ing = draftAnalysis?.ingredients?.[idx];
-    const g = Math.max(0, Math.round(Number(val) || 0));
+  document.getElementById("revIngredients").addEventListener("change", e => {
+    const inp = e.target.closest("[data-gram-idx]");
+    if (!inp) return;
+    const ing = draftAnalysis?.ingredients?.[+inp.getAttribute("data-gram-idx")];
+    const g = Math.max(0, Math.round(+inp.value || 0));
     if (!ing) return;
     ing.grams = g;
     ing.protein = round1((ing.baseP || 0) * g);
@@ -917,12 +830,14 @@
     ing.fiber = round1((ing.baseFib || 0) * g);
     ing.calories = Math.round(4 * ing.protein + 4 * ing.carbs + 9 * ing.fat);
     recalcFromIngredients(false);
-  }
-  function removeIngredient(idx) {
-    if (!draftAnalysis?.ingredients) return;
-    draftAnalysis.ingredients.splice(idx, 1);
+  });
+  document.getElementById("revIngredients").addEventListener("click", e => {
+    const btn = e.target.closest("[data-del-idx]");
+    if (!btn || !draftAnalysis?.ingredients) return;
+    draftAnalysis.ingredients.splice(+btn.getAttribute("data-del-idx"), 1);
     recalcFromIngredients(false);
-  }
+  });
+
   function toggleAddIngForm() {
     const el = document.getElementById("addIngForm");
     el.style.display = el.style.display === "none" ? "block" : "none";
@@ -931,13 +846,9 @@
     const name = document.getElementById("newIngName").value.trim();
     const g = Math.max(1, Math.round(+document.getElementById("newIngGrams").value || 0));
     if (!name) return;
-    const p = round1(document.getElementById("newIngP").value);
-    const c = round1(document.getElementById("newIngC").value);
-    const f = round1(document.getElementById("newIngF").value);
-    const fib = round1(document.getElementById("newIngFib").value);
-    const cal = Math.round(4 * p + 4 * c + 9 * f);
-    if (!draftAnalysis) draftAnalysis = { name: name, note: "", ingredients: [] };
-    draftAnalysis.ingredients.push({ name, grams: g, protein: p, carbs: c, fat: f, fiber: fib, calories: cal, baseP: p / g, baseC: c / g, baseF: f / g, baseFib: fib / g });
+    const p = round1(document.getElementById("newIngP").value), c = round1(document.getElementById("newIngC").value), f = round1(document.getElementById("newIngF").value), fib = round1(document.getElementById("newIngFib").value);
+    if (!draftAnalysis) draftAnalysis = { name, note: "", ingredients: [] };
+    draftAnalysis.ingredients.push({ name, grams: g, protein: p, carbs: c, fat: f, fiber: fib, calories: Math.round(4 * p + 4 * c + 9 * f), baseP: p / g, baseC: c / g, baseF: f / g, baseFib: fib / g });
     ["newIngName", "newIngGrams", "newIngP", "newIngC", "newIngF", "newIngFib"].forEach(id => document.getElementById(id).value = "");
     document.getElementById("addIngForm").style.display = "none";
     recalcFromIngredients(false);
@@ -962,10 +873,8 @@
     let photoId = null;
     if (currentPhotoDataUrl) { photoId = "p_" + Date.now(); await savePhoto(photoId, currentPhotoDataUrl); }
     const entries = getEntries();
-    entries.unshift(Object.assign({ id: "m_" + Date.now(), date: dateKey(selectedDate), time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), photoId }, item));
-    setEntries(entries);
-    closeModal("logModal");
-    switchTab("today");
+    entries.unshift(Object.assign({ id: "m_" + Date.now(), date: dateKey(selectedDate), time: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }), photoId }, item));
+    setEntries(entries); closeModal("logModal"); switchTab("today");
   }
 
   function saveCurrentAsStaple() {
@@ -981,7 +890,7 @@
     document.getElementById("detTitle").textContent = entry.name;
     document.getElementById("detCal").textContent = Math.round(entry.calories) + " kcal";
     document.getElementById("detSlotBadge").textContent = entry.slot || "Lunch";
-    document.getElementById("detMacros").textContent = "Protein " + round1(entry.protein) + "g · Carbs " + round1(entry.carbs) + "g · Fat " + round1(entry.fat) + "g · Fiber " + round1(entry.fiber) + "g";
+    document.getElementById("detMacros").textContent = "Protein " + round1(entry.protein) + "g · Carbs " + round1(entry.carbs) + "g · Fat " + round1(entry.fat) + "g · Fibre " + round1(entry.fiber) + "g";
     document.getElementById("detNote").textContent = entry.note || "";
     const imgEl = document.getElementById("detPhoto"), photo = entry.photoId ? await getPhoto(entry.photoId) : null;
     if (photo) { imgEl.src = photo; imgEl.style.display = "block"; } else { imgEl.style.display = "none"; }
@@ -990,28 +899,20 @@
       : '<div class="ing-sub">No ingredient breakdown saved.</div>';
     document.getElementById("detDeleteBtn").onclick = async () => { if (entry.photoId) await deletePhoto(entry.photoId); setEntries(getEntries().filter(e => e.id !== entry.id)); closeModal("detailModal"); render(); };
     document.getElementById("detStapleBtn").onclick = () => { const s = getStaples(); s.unshift(Object.assign({}, entry, { id: "s_" + Date.now() })); setStaples(s); alert("Saved to Staples."); };
-    document.getElementById("detLogAgainBtn").onclick = () => { const list = getEntries(); list.unshift(Object.assign({}, entry, { id: "m_" + Date.now(), date: dateKey(selectedDate), time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) })); setEntries(list); closeModal("detailModal"); render(); };
+    document.getElementById("detLogAgainBtn").onclick = () => { const list = getEntries(); list.unshift(Object.assign({}, entry, { id: "m_" + Date.now(), date: dateKey(selectedDate), time: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) })); setEntries(list); closeModal("detailModal"); render(); };
     openModal("detailModal");
   }
 
   function calculateMacros() {
-    const w = +document.getElementById("calcW").value || 75;
-    const h = +document.getElementById("calcH").value || 175;
-    const age = +document.getElementById("calcAge").value || 30;
-    const sex = document.getElementById("calcSex").value;
-    const act = +document.getElementById("calcAct").value || 1.55;
-    const goal = +document.getElementById("calcGoal").value || 0;
+    const w = +document.getElementById("calcW").value || 75, h = +document.getElementById("calcH").value || 175, age = +document.getElementById("calcAge").value || 30;
+    const sex = document.getElementById("calcSex").value, act = +document.getElementById("calcAct").value || 1.55, goal = +document.getElementById("calcGoal").value || 0;
     const bmr = 10 * w + 6.25 * h - 5 * age + (sex === "m" ? 5 : -161);
-    const cal = Math.round(bmr * act + goal);
-    const p = Math.round(w * 1.9);
-    const f = Math.round((cal * 0.27) / 9);
-    const c = Math.max(50, Math.round((cal - p * 4 - f * 9) / 4));
-    const fib = Math.round((cal / 1000) * 16);
+    const cal = Math.round(bmr * act + goal), p = Math.round(w * 1.9), f = Math.round((cal * 0.27) / 9);
     document.getElementById("setCal").value = cal;
     document.getElementById("setP").value = p;
-    document.getElementById("setC").value = c;
+    document.getElementById("setC").value = Math.max(50, Math.round((cal - p * 4 - f * 9) / 4));
     document.getElementById("setF").value = f;
-    document.getElementById("setFib").value = fib;
+    document.getElementById("setFib").value = Math.round((cal / 1000) * 16);
   }
 
   function saveSettings() {
@@ -1027,25 +928,23 @@
       waterGoal: +document.getElementById("setWater").value || 2500,
       essentials: essRaw.length ? essRaw : DEFAULT_SETTINGS.essentials
     }));
-    closeModal("settingsModal");
-    render();
+    closeModal("settingsModal"); render();
   }
 
   function exportBackup() {
     const blob = new Blob([JSON.stringify({ entries: getEntries(), staples: getStaples(), daily: getAllDaily() }, null, 2)], { type: "application/json" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "plantlog-" + dateKey(new Date()) + ".json"; a.click();
   }
-  document.getElementById("importFile").addEventListener("change", (e) => {
+  document.getElementById("importFile").addEventListener("change", e => {
     const file = e.target.files[0]; if (!file) return;
     const reader = new FileReader();
-    reader.onload = (ev) => {
+    reader.onload = ev => {
       try {
         const d = JSON.parse(ev.target.result);
         if (Array.isArray(d.entries)) setEntries(d.entries);
         if (Array.isArray(d.staples)) setStaples(d.staples);
         if (d.daily && typeof d.daily === "object") localStorage.setItem("pl_daily", JSON.stringify(d.daily));
-        alert("Backup restored.");
-        render();
+        alert("Backup restored."); render();
       } catch { alert("Invalid backup."); }
     };
     reader.readAsText(file);
