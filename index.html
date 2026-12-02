@@ -189,9 +189,9 @@
   </div>
 
   <div id="apiKeyBanner" class="card" style="display:none; border-color: var(--accent);">
-    <div style="font-weight:700; margin-bottom:4px;">Connect your Groq API Key</div>
+    <div style="font-weight:700; margin-bottom:4px;">Connect your AI Provider Key</div>
     <div style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;">
-      Paste your Groq API key (gsk_...) once to analyze meals in ~1 second.
+      Add your Groq or free OpenRouter API key once in Settings.
     </div>
     <button type="button" class="btn btn-primary" style="width:100%; max-width:none;" onclick="openModal('settingsModal')">Open Settings</button>
   </div>
@@ -280,7 +280,7 @@
     <textarea id="mealNoteInput" placeholder="e.g. 50g seitan with 20g hummus, or 'pan-fried in 1 tsp olive oil'"></textarea>
 
     <div style="display:flex; gap:8px; margin-top:14px;">
-      <button type="button" class="btn btn-primary" id="analyzeBtn" style="max-width:none;" onclick="runAnalysis()">Analyze with Groq</button>
+      <button type="button" class="btn btn-primary" id="analyzeBtn" style="max-width:none;" onclick="runAnalysis()">Analyze Meal</button>
     </div>
 
     <div id="analyzeStatus" class="status-msg"></div>
@@ -339,7 +339,7 @@
       <button type="button" class="icon-btn" onclick="closeModal('staplesModal')">✕</button>
     </div>
     <div style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">
-      Locked meals &amp; ingredients log in one tap with exact, zero-variance macros.
+      Locked meals & ingredients log in one tap with exact, zero-variance macros.
     </div>
     <div id="staplesList"></div>
   </div>
@@ -353,15 +353,17 @@
       <button type="button" class="icon-btn" onclick="closeModal('settingsModal')">✕</button>
     </div>
 
-    <label for="setApiKey">Groq API Key</label>
-    <input type="password" id="setApiKey" placeholder="gsk_..." />
-
-    <label for="setModel">Groq Model</label>
-    <select id="setModel">
-      <option value="qwen/qwen3.8-27b">qwen/qwen3.8-27b (Vision + Text · Recommended)</option>
-      <option value="openai/gpt-oss-120b">openai/gpt-oss-120b (Text Reasoning · Auto-uses Qwen for photos)</option>
-      <option value="openai/gpt-oss-20b">openai/gpt-oss-20b (Ultra-fast Text)</option>
+    <label for="setProvider">AI Provider</label>
+    <select id="setProvider" onchange="onProviderChange()">
+      <option value="groq">Groq (Fast · Uses gsk_... key)</option>
+      <option value="openrouter">OpenRouter (Free 120B Vision + Deep Reasoning · Uses sk-or-... key)</option>
     </select>
+
+    <label for="setApiKey" id="apiKeyLabel">API Key</label>
+    <input type="password" id="setApiKey" placeholder="gsk_... or sk-or-v1-..." />
+
+    <label for="setModel">Model (Extended Reasoning Enabled)</label>
+    <select id="setModel"></select>
 
     <div class="edit-grid">
       <div><label for="setCal">Daily Calories (kcal)</label><input type="number" id="setCal" /></div>
@@ -398,6 +400,31 @@
     await deferredInstallPrompt.userChoice;
     deferredInstallPrompt = null;
     document.getElementById("installBanner").style.display = "none";
+  }
+
+  const PROVIDER_MODELS = {
+    groq: [
+      { value: "qwen/qwen3.8-27b", label: "qwen/qwen3.8-27b (Vision + Deep Reasoning)" },
+      { value: "openai/gpt-oss-120b", label: "openai/gpt-oss-120b (High Reasoning · Qwen for photos)" }
+    ],
+    openrouter: [
+      { value: "nvidia/nemotron-3.5-super-vl:free", label: "nvidia/nemotron-3.5-super-vl:free (120B Vision · Free)" },
+      { value: "google/gemma-4-31b-it:free", label: "google/gemma-4-31b-it:free (31B Vision · Free)" },
+      { value: "openrouter/free", label: "openrouter/free (Auto-best Free Multimodal)" },
+      { value: "openai/gpt-5-mini", label: "openai/gpt-5-mini (Paid OpenRouter Credits)" }
+    ]
+  };
+
+  function populateModelSelect(provider, selectedModel) {
+    const sel = document.getElementById("setModel");
+    const list = PROVIDER_MODELS[provider] || PROVIDER_MODELS.groq;
+    sel.innerHTML = list.map(m => '<option value="' + m.value + '">' + m.label + '</option>').join("");
+    if (selectedModel && list.some(m => m.value === selectedModel)) sel.value = selectedModel;
+    document.getElementById("apiKeyLabel").textContent = provider === "openrouter" ? "OpenRouter API Key (sk-or-v1-...)" : "Groq API Key (gsk_...)";
+    document.getElementById("setApiKey").placeholder = provider === "openrouter" ? "sk-or-v1-..." : "gsk_...";
+  }
+  function onProviderChange() {
+    populateModelSelect(document.getElementById("setProvider").value, null);
   }
 
   const DB_NAME = "PlantLogDB";
@@ -437,12 +464,11 @@
     tx.objectStore(STORE).delete(id);
   }
 
-  const DEFAULT_SETTINGS = { apiKey: "", model: "qwen/qwen3.8-27b", cal: 2100, p: 130, c: 240, f: 65, fib: 35 };
+  const DEFAULT_SETTINGS = { provider: "groq", apiKey: "", model: "qwen/qwen3.8-27b", cal: 2100, p: 130, c: 240, f: 65, fib: 35 };
   function getSettings() {
     const saved = JSON.parse(localStorage.getItem("pl_settings") || "{}");
     const cfg = Object.assign({}, DEFAULT_SETTINGS, saved);
-    if (cfg.apiKey && cfg.apiKey.startsWith("AIza")) cfg.apiKey = "";
-    if (!cfg.model || cfg.model.startsWith("gemini-")) cfg.model = "qwen/qwen3.8-27b";
+    if (cfg.apiKey && cfg.apiKey.startsWith("sk-or-")) cfg.provider = "openrouter";
     return cfg;
   }
   function getEntries() {
@@ -550,7 +576,7 @@
 
   function round1(n) { return Math.round((Number(n) || 0) * 10) / 10; }
   function escapeHtml(s) {
-    return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "'" }[m]));
   }
 
   function handleImageSelect(file) {
@@ -591,6 +617,14 @@
     document.getElementById("galleryInput").value = "";
   }
 
+  function extractJsonObject(raw) {
+    const cleaned = String(raw || "").replace(/<think>[\s\S]*?<\/think>/gi, "").replace(/```json|```/gi, "").trim();
+    const start = cleaned.indexOf("{");
+    const end = cleaned.lastIndexOf("}");
+    if (start === -1 || end === -1 || end <= start) throw new Error("Model did not return valid JSON.");
+    return JSON.parse(cleaned.slice(start, end + 1));
+  }
+
   async function runAnalysis() {
     const cfg = getSettings();
     if (!cfg.apiKey) {
@@ -607,70 +641,99 @@
     btn.disabled = true;
     document.getElementById("reviewSection").style.display = "none";
 
+    const isOpenRouter = cfg.provider === "openrouter";
     const hasImage = Boolean(currentPhotoDataUrl);
-    const model = hasImage ? "qwen/qwen3.8-27b" : cfg.model;
-    setStatus("Analyzing with " + model + "…", false);
+    let model = cfg.model;
+    if (!isOpenRouter && hasImage && model.indexOf("gpt-oss") !== -1) {
+      model = "qwen/qwen3.8-27b";
+    }
+
+    setStatus("Deep thinking with " + model + "…", false);
 
     const systemPrompt = [
-      "You are a precision vegan sports nutritionist and food analyst.",
-      "Analyze the user's meal photo and/or text note carefully:",
+      "You are a precision UK vegan sports nutritionist and food analyst (using McCance & Widdowson / USDA standard values).",
+      "Follow these steps strictly:",
       "1. Assume 100% vegan plant-based ingredients unless packaging explicitly states otherwise.",
-      "2. Decompose the meal into every individual ingredient FIRST, estimating realistic cooked or raw gram weights from plate/bowl geometry and standard food densities (or using exact weights/labels provided by the user).",
-      "3. Explicitly include hidden plant-based cooking fats (olive oil, rapeseed/vegetable oil, sesame oil, coconut oil, vegan spread), sauces, dressings, tahini, and marinades as separate ingredients when cooking method or surface sheen indicates them.",
-      "4. For every ingredient, ensure calories match Atwater energy: calories = round(4*protein + 4*carbs + 9*fat).",
-      "5. Compute total meal calories, protein, carbs, fat, and fiber as the exact sum of the ingredient list.",
-      "Respond ONLY with a valid JSON object in this exact key order:",
-      '{"name":"Concise meal title","reasoning_summary":"1-sentence portion & oil assumption note","ingredients":[{"name":"Ingredient","grams":0,"calories":0,"protein":0.0,"carbs":0.0,"fat":0.0,"fiber":0.0}],"calories":0,"protein":0.0,"carbs":0.0,"fat":0.0,"fiber":0.0}'
+      "2. In 'density_and_math_scratchpad', explicitly write out your visual volume-to-gram estimate AND the exact per-100g P/C/F/Fiber reference values and multiplication for EVERY ingredient BEFORE filling the ingredients array. (Example: 'Prepared wheat seitan ~24g P, 6g C, 2g F, 1g fib per 100g -> 50g = 12g P, 3g C, 1g F, 0.5g fib. Classic hummus ~7.5g P, 14g C, 18g F, 5g fib per 100g -> 20g = 1.5g P, 2.8g C, 3.6g F, 1g fib.')",
+      "3. Explicitly include hidden plant-based cooking fats (olive oil, rapeseed oil, sesame oil, vegan spread), sauces, dressings, and tahini as separate ingredients whenever cooking method or sheen indicates them.",
+      "4. Compute each ingredient's calories strictly as round(4*protein + 4*carbs + 9*fat).",
+      "Respond ONLY with a single valid JSON object (no markdown fences) in this exact key order:",
+      '{"density_and_math_scratchpad":"Step-by-step per-100g lookup and multiplication","name":"Concise meal title","reasoning_summary":"1-sentence portion & oil assumption note","ingredients":[{"name":"Ingredient","grams":0,"calories":0,"protein":0.0,"carbs":0.0,"fat":0.0,"fiber":0.0}]}'
     ].join("\n");
 
     const userContent = hasImage
       ? [
-          { type: "text", text: note ? ("Analyze this meal photo as JSON. Note: " + note) : "Analyze this meal photo as JSON." },
+          { type: "text", text: note ? ("Analyze this meal photo carefully. User note: " + note) : "Analyze this meal photo carefully." },
           { type: "image_url", image_url: { url: currentPhotoDataUrl } }
         ]
-      : ("Analyze this meal as JSON: " + note);
+      : ("Analyze this meal carefully: " + note);
+
+    const endpoint = isOpenRouter
+      ? "https://openrouter.ai/api/v1/chat/completions"
+      : "https://api.groq.com/openai/v1/chat/completions";
+
+    const headers = {
+      "Authorization": "Bearer " + cfg.apiKey,
+      "Content-Type": "application/json"
+    };
+    if (isOpenRouter) {
+      headers["HTTP-Referer"] = "https://christopher-0407.github.io/meal-diary/";
+      headers["X-Title"] = "PlantLog";
+    }
+
+    const body = {
+      model: model,
+      temperature: 0,
+      max_tokens: 4096,
+      messages: [
+        { role: "system", content: systemPrompt },
+        { role: "user", content: userContent }
+      ]
+    };
+
+    if (isOpenRouter) {
+      body.reasoning = { effort: "high" };
+    } else {
+      body.response_format = { type: "json_object" };
+      body.reasoning_effort = model.indexOf("qwen/") === 0 ? "default" : "high";
+    }
 
     try {
-      const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      const res = await fetch(endpoint, {
         method: "POST",
-        headers: {
-          "Authorization": "Bearer " + cfg.apiKey,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          model: model,
-          temperature: 0,
-          max_tokens: 4096,
-          response_format: { type: "json_object" },
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: userContent }
-          ]
-        })
+        headers: headers,
+        body: JSON.stringify(body)
       });
 
       const data = await res.json();
-      if (!res.ok) throw new Error(data?.error?.message || ("Groq API Error " + res.status));
+      if (!res.ok) throw new Error(data?.error?.message || ("API Error " + res.status));
 
-      let rawText = data.choices?.[0]?.message?.content || "";
-      rawText = rawText.replace(/<think>[\s\S]*?<\/think>/gi, "").replace(/^```json\s*|\s*```$/g, "").trim();
+      const rawText = data.choices?.[0]?.message?.content || "";
+      const parsed = extractJsonObject(rawText);
+      const rawIngs = Array.isArray(parsed.ingredients) ? parsed.ingredients : [];
 
-      const parsed = JSON.parse(rawText);
-      const ings = Array.isArray(parsed.ingredients) ? parsed.ingredients : [];
+      const ings = rawIngs.map(x => {
+        const p = round1(x.protein);
+        const c = round1(x.carbs);
+        const f = round1(x.fat);
+        const fib = round1(x.fiber);
+        const exactCal = Math.round(4 * p + 4 * c + 9 * f);
+        return {
+          name: x.name || "Ingredient",
+          grams: Math.round(Number(x.grams || 0)),
+          protein: p,
+          carbs: c,
+          fat: f,
+          fiber: fib,
+          calories: exactCal > 0 ? exactCal : Math.round(Number(x.calories || 0))
+        };
+      });
 
-      let totCal = Number(parsed.calories || 0);
-      let totP = Number(parsed.protein || 0);
-      let totC = Number(parsed.carbs || 0);
-      let totF = Number(parsed.fat || 0);
-      let totFib = Number(parsed.fiber || 0);
-
-      if (ings.length > 0) {
-        totCal = ings.reduce((s, x) => s + Math.round(Number(x.calories || 0)), 0);
-        totP = round1(ings.reduce((s, x) => s + Number(x.protein || 0), 0));
-        totC = round1(ings.reduce((s, x) => s + Number(x.carbs || 0), 0));
-        totF = round1(ings.reduce((s, x) => s + Number(x.fat || 0), 0));
-        totFib = round1(ings.reduce((s, x) => s + Number(x.fiber || 0), 0));
-      }
+      const totCal = ings.reduce((s, x) => s + x.calories, 0);
+      const totP = round1(ings.reduce((s, x) => s + x.protein, 0));
+      const totC = round1(ings.reduce((s, x) => s + x.carbs, 0));
+      const totF = round1(ings.reduce((s, x) => s + x.fat, 0));
+      const totFib = round1(ings.reduce((s, x) => s + x.fiber, 0));
 
       draftAnalysis = {
         name: parsed.name || note || "Logged Meal",
@@ -854,8 +917,9 @@
 
   function loadSettingsForm() {
     const cfg = getSettings();
+    document.getElementById("setProvider").value = cfg.provider;
+    populateModelSelect(cfg.provider, cfg.model);
     document.getElementById("setApiKey").value = cfg.apiKey;
-    document.getElementById("setModel").value = cfg.model;
     document.getElementById("setCal").value = cfg.cal;
     document.getElementById("setP").value = cfg.p;
     document.getElementById("setC").value = cfg.c;
@@ -864,6 +928,7 @@
   }
   function saveSettings() {
     const next = {
+      provider: document.getElementById("setProvider").value,
       apiKey: document.getElementById("setApiKey").value.trim(),
       model: document.getElementById("setModel").value,
       cal: Number(document.getElementById("setCal").value || 2100),
